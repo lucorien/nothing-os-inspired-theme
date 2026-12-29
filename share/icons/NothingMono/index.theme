@@ -1,0 +1,22 @@
+[Icon Theme]
+Name=Nothing Mono
+Comment=Round monochrome application icons and folders for dark desktops
+Comment[pl]=Monochromatyczne ikony aplikacji dla ciemnego pulpitu
+Inherits=breeze-dark,breeze,hicolor
+Directories=scalable/apps,scalable/places
+Example=org.kde.dolphin
+FollowsColorScheme=true
+
+[scalable/apps]
+Size=48
+Type=Scalable
+MinSize=8
+MaxSize=512
+Context=Applications
+
+[scalable/places]
+Size=48
+Type=Scalable
+MinSize=8
+MaxSize=512
+Context=Places

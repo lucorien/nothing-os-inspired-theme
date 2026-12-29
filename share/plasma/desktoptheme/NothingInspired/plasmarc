@@ -1,0 +1,17 @@
+[Settings]
+FallbackTheme=default
+
+[AdaptiveTransparency]
+enabled=true
+
+[BlurBehindEffect]
+enabled=true
+
+[ContrastEffect]
+enabled=false
+
+[Wallpaper]
+defaultWallpaperTheme=NothingOrbit
+defaultFileSuffix=.png
+defaultWidth=3440
+defaultHeight=1440

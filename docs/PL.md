@@ -1,0 +1,86 @@
+# Nothing OS Inspired Theme 0.3.1
+
+[English](../README.md) · KDE Plasma 6 · Bazzite
+
+![Podgląd menu i okna plików](glass.jpg)
+
+Na podglądzie widać rzeczywisty widok QML menu z przykładową listą aplikacji. Okno Dolphina, rozmycie i układ paska to wizualizacja.
+
+## Aktualizacja z 0.3.0
+
+Otwórz folder **Nothing-KDE-0.3.1** z nowego archiwum. W Konsoli wykonaj bez sudo
+
+```bash
+bash install.sh
+```
+
+Wyloguj się i zaloguj ponownie. Jeśli masz już włączony **Nothing Start**, nie musisz ponownie wybierać widżetu. Ustawienia przezroczystości, panelu i tapety pozostają bez zmian.
+
+![Menu opcji sesji w Nothing Start](session.png)
+
+## Aktualizacja z 0.2.3
+
+1. Wypakuj archiwum do nowego folderu **Nothing-KDE-0.3.1**. W Dolphinie otwórz folder, w którym widzisz plik `install.sh` tej wersji.
+2. Otwórz tam Konsolę i uruchom bez sudo
+
+   ```bash
+   bash install.sh --glass
+   ```
+
+3. Wyloguj się z KDE i zaloguj ponownie.
+4. Kliknij prawym przyciskiem Start. Wybierz **Pokaż zamienniki** lub **Pokaż alternatywy** i wskaż **Nothing Start**. W wersji angielskiej ta funkcja nazywa się **Show Alternatives**. Możesz też najpierw użyć trybu edycji i dodać widżet Nothing Start obok poprzedniego, by go sprawdzić.
+5. W ustawieniach efektów pulpitu włącz **Rozmycie**, jeśli jest wyłączone. W ustawieniach stylu Plazmy powinien być wybrany **Nothing Inspired**.
+
+Polecenie `--glass` zachowuje tapetę, wybrany zestaw ikon, skróty i układ panelu. Nowe menu wybierasz ręcznie. Bez kroku 4 pozostanie standardowe menu KDE z dotychczasowymi kategoriami.
+
+## Nowy Start
+
+Na górze widzisz nazwę konta i wyszukiwarkę. Poniżej są tylko **Ulubione** oraz **Wszystkie aplikacje**. Wpisywanie tekstu przeszukuje zainstalowane aplikacje także z widoku Ulubione. Wyszukiwarka obsługuje zapytania bez polskich znaków. Enter otwiera wynik, strzałki przenoszą zaznaczenie, a Esc czyści pole lub zamyka menu.
+
+Kliknij aplikację prawym przyciskiem, aby dodać ją do ulubionych lub ją odpiąć. Dostępny jest też skrót Shift+F10. Lista pochodzi z modelu ulubionych Plazmy. Kolejność może się zmienić po przełączeniu widżetu. Jeśli lista jest pusta, wybierz Wszystkie aplikacje i dodaj skróty prawym przyciskiem.
+
+Na dole są **Uśpij**, **Uruchom ponownie** i **Wyłącz**, o ile bieżąca sesja obsługuje te funkcje. Strzałka obok przycisku Wyłącz otwiera menu **Zablokuj**, **Wyloguj** i **Przełącz użytkownika**. Esc zamyka menu. Niedostępne akcje są wyszarzone. Wylogowanie, restart i wyłączenie wywołują potwierdzenie KDE. Menu używa wewnętrznych modułów Kicker i Sessions. Jeśli Twoja wersja Plazmy nie wczyta widżetu, wybierz poprzedni program uruchamiający w tym samym menu zamienników.
+
+## Przezroczystość
+
+| Element | Przezroczystość |
+| --- | ---: |
+| Panel | 56% |
+| Tła okrągłych ikon | 48% |
+| Tło menu i okien podręcznych Plazmy | 32% |
+| Tła widżetów Plazmy | 36% |
+| Tła podpowiedzi | 22% |
+| Dolphin i Ustawienia systemowe | 14% całego okna |
+
+KWin zmienia krycie całego okna Dolphina i Ustawień systemowych, łącznie z ikonami oraz tekstem. Skrypt nie wymusza rozmycia w obu programach. Nie zmienia wyglądu innych aplikacji ani gier. Na czarnej tapecie efekt jest subtelny. Aby go ocenić, przesuń okno nad jasny fragment tapety.
+
+Żeby wyłączyć przezroczystość obu programów i zachować wygląd Startu oraz panelu, wykonaj
+
+```bash
+bash install.sh --no-glass
+```
+
+Możesz również odznaczyć **Nothing Glass** w **Ustawienia systemowe → Zarządzanie oknami → Skrypty KWin**. Otwórz okna ponownie lub wyloguj się i zaloguj.
+
+## Inne opcje
+
+| Polecenie | Działanie |
+| --- | --- |
+| `bash install.sh` | Dodaje lub aktualizuje tylko pliki. |
+| `bash install.sh --dry-run` | Sprawdza konflikty i wyświetla dziewięć ścieżek. |
+| `bash install.sh --apply` | Włącza motyw globalny, tapetę 3440 × 1440, przezroczystość okien i naprawę skrótów. |
+| `bash install.sh --apply-16x9` | Włącza te same funkcje z tapetą 2560 × 1440. |
+| `bash install.sh --fix` | Włącza styl Plazmy, zestaw Nothing Mono i naprawę rozpoznanych skrótów. Zachowuje tapetę. |
+| `bash install.sh --start-classic` | Ustawia ikonę z czterema polami. |
+| `bash install.sh --start-dots` | Ustawia ikonę z dziewięcioma kropkami. |
+| `bash install.sh --restore-icons` | Cofa zapisane podmiany ikon i skrótów. |
+
+Opcje `--apply` i `--apply-16x9` mogą zmienić tapetę na wszystkich monitorach. W każdym wariancie uproszczone menu wybierz w zamiennikach. Zegar **Nothing Dot Clock** dodasz z listy widżetów. Kliknięcie przełącza go na kalendarz na 15 sekund. Kolory **Nothing Red** i **Nothing Ice** są dostępne w ustawieniach systemowych.
+
+## Kopie i powrót do poprzedniego wyglądu
+
+Instalator rozpoznaje niezmienione wydania 0.2.0–0.2.3 i 0.3.0 oraz wcześniejszą poprawkę sieci. Zamieniane elementy trafiają domyślnie do `~/.local/state/nothing-inspired/before-0.3.1.*`. Jeśli skrypt zgłosi różnice w plikach, nie kasuj własnych modyfikacji. Sprawdź najpierw, czy uruchamiasz skrypt z nowego folderu.
+
+Opcje naprawy ikon mogą utworzyć lokalną kopię systemowego skrótu lub skrótu Flatpaka. Kopie mogą przesłaniać nowsze wersje skrótów aplikacji. Aby je odświeżyć, uruchom kolejno `--restore-icons` i `--fix`. Dane potrzebne do wycofania podmian znajdują się w `~/.local/state/nothing-inspired/icons/`, o ile nie zmieniono katalogu XDG.
+
+Przed usunięciem motywu przywróć poprzedni Start w zamiennikach, usuń z pulpitu widżety Nothing Start i Nothing Dot Clock, wybierz inny motyw i tapety pulpitu oraz blokady. Wykonaj `bash install.sh --uninstall` z folderu zainstalowanej wersji. Skrypt przeniesie zgodne pliki do katalogu odzyskiwania. Ręcznie ustawione preferencje wyglądu trzeba przywrócić osobno.

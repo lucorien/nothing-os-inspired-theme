@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.nothinginspired.start",
+        "Name": "Nothing Start",
+        "Description": "Favorites, installed apps, search and power controls.",
+        "Description[pl]": "Ulubione, wszystkie aplikacje, wyszukiwanie i zasilanie.",
+        "Category": "Application Launchers",
+        "Icon": "nothing-start-classic",
+        "Authors": [{"Name": "Nothing OS Inspired Theme contributors"}],
+        "Version": "0.3.1",
+        "License": "MIT"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

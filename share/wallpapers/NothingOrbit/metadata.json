@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Nothing OS Inspired Theme contributors"
+            }
+        ],
+        "Id": "NothingOrbit",
+        "Name": "Orbit",
+        "Description": "A white arc and a red dot against dark machined surfaces.",
+        "Description[pl]": "Biały łuk i czerwony punkt na ciemnej, żłobionej powierzchni.",
+        "License": "MIT",
+        "Version": "0.3.1"
+    }
+}

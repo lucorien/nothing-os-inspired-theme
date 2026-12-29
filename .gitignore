@@ -1,0 +1,8 @@
+*~
+.DS_Store
+.directory
+__pycache__/
+*.pyc
+*.zip
+*.qmlc
+/dist/

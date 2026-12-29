@@ -1,0 +1,342 @@
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls.Basic as Controls
+import org.kde.kirigami as Kirigami
+import "AppIcons.js" as Icons
+
+FocusScope {
+    id: view
+    property string userName: ""
+    property var favorites: []
+    property var applications: []
+    property bool canLock: true
+    property bool canLogout: true
+    property bool canSwitchUser: true
+    property bool canSleep: true
+    property bool canRestart: true
+    property bool canPowerOff: true
+    property bool polish: Qt.locale().name.split("_")[0] === "pl"
+    property bool all: false
+    property alias query: search.text
+    readonly property string term: Icons.normalized(query.trim())
+    readonly property bool inFavorites: !all && !term.length
+    readonly property var visibleApps: {
+        if (inFavorites) return favorites
+        if (!term.length) return applications
+        return applications.filter(item => Icons.normalized(item.label).includes(term))
+    }
+    signal runApp(int row, bool fromFavorites)
+    signal changeFavorite(string key, bool add)
+    signal power(string action)
+    signal dismiss()
+    implicitWidth: 552
+    implicitHeight: 528
+    Layout.minimumWidth: 448
+    Layout.minimumHeight: 380
+    Layout.preferredWidth: implicitWidth
+    Layout.preferredHeight: implicitHeight
+    readonly property alias sessionMenu: actions
+    function begin() {
+        if (actions.visible) actions.close()
+        all = false
+        search.clear()
+        grid.currentIndex = 0
+        grid.positionViewAtBeginning()
+        Qt.callLater(function() { if (view.visible) search.forceActiveFocus() })
+    }
+    function choose(showAll) {
+        all = showAll
+        search.clear()
+        search.forceActiveFocus()
+    }
+    function launch(index) {
+        const item = visibleApps[index]
+        if (item) runApp(item.row, inFavorites)
+    }
+    function pinAction(index) {
+        const item = visibleApps[index]
+        if (!item || !item.key) return
+        const present = favorites.find(entry => entry.key === item.key || entry.label === item.label)
+        pin.keyId = present ? present.key : item.key
+        pin.adding = !present
+        context.popup()
+    }
+    onVisibleAppsChanged: {
+        grid.currentIndex = visibleApps.length ? 0 : -1
+        grid.positionViewAtBeginning()
+    }
+    Component.onCompleted: begin()
+    Keys.onEscapePressed: {
+        if (search.text) search.clear()
+        else view.dismiss()
+    }
+    Keys.onPressed: event => {
+        if ((event.modifiers & Qt.ControlModifier) && event.key === Qt.Key_F) {
+            search.forceActiveFocus()
+            search.selectAll()
+            event.accepted = true
+        } else if (!search.activeFocus && event.text.length > 0 && event.text >= " " &&
+                   !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
+            search.forceActiveFocus()
+            search.insert(search.cursorPosition, event.text)
+            event.accepted = true
+        }
+    }
+    RowLayout {
+        id: top
+        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14 }
+        height: 44; spacing: 11
+        Rectangle {
+            Layout.preferredWidth: 40; Layout.preferredHeight: 40; radius: 20
+            color: "#343436"; border.color: "#56ffffff"
+            Text {
+                anchors.centerIn: parent
+                text: view.userName.slice(0,1).toUpperCase()
+                color: "#ffffff"; font.pixelSize: 18; font.weight: Font.Medium
+            }
+        }
+        Text {
+            text: view.userName
+            font.pixelSize: 16; font.weight: Font.DemiBold
+            color: "#ffffff"; elide: Text.ElideRight
+            Layout.maximumWidth: view.width * 0.26
+            Layout.rightMargin: 13
+        }
+        Controls.TextField {
+            id: search
+            objectName: "search"
+            Layout.fillWidth: true; Layout.preferredHeight: 42
+            color: "#ffffff"; placeholderTextColor: "#c5c5ca"
+            font.pixelSize: 14; leftPadding: 43; rightPadding: 38
+            placeholderText: view.polish ? "Szukaj aplikacji" : "Search applications"
+            Accessible.name: placeholderText
+            selectByMouse: true
+            selectionColor: "#737376"; selectedTextColor: "white"
+            background: Rectangle {
+                radius: height / 2; color: "#78040406"
+                border.color: search.activeFocus ? "#6dffffff" : "#34ffffff"
+                Image {
+                    source: "../images/search.png"; width: 18; height: 18; sourceSize: Qt.size(36,36)
+                    anchors { left: parent.left; leftMargin: 15; verticalCenter: parent.verticalCenter }
+                }
+            }
+            Controls.AbstractButton {
+                width: 34; height: 34
+                visible: search.text.length > 0
+                anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                Accessible.name: view.polish ? "Wyczyść" : "Clear"
+                onClicked: { search.clear(); search.forceActiveFocus() }
+                contentItem: Text { text: "×"; color: "white"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font.pixelSize: 20 }
+            }
+            onAccepted: view.launch(Math.max(0,grid.currentIndex))
+            Keys.onDownPressed: if (grid.count) { grid.forceActiveFocus(); grid.currentIndex = 0 }
+            Keys.onEscapePressed: {
+                if (text) clear()
+                else view.dismiss()
+            }
+        }
+    }
+    Rectangle {
+        id: tabs
+        anchors { top: top.bottom; topMargin: 16; left: top.left; right: top.right }
+        height: 46; radius: 23; color: "#65030306"; border.color: "#1dffffff"
+        MenuButton {
+            objectName: "favorites"
+            x: 4; y: 4; height: 38; width: (parent.width-12) / 2
+            text: view.polish ? "Ulubione" : "Favorites"
+            badge: true; selected: view.inFavorites
+            onClicked: view.choose(false)
+        }
+        MenuButton {
+            objectName: "all"
+            x: parent.width / 2 + 2; y: 4; height: 38; width: (parent.width-12) / 2
+            text: view.polish ? "Wszystkie aplikacje" : "All applications"
+            badge: true; selected: !view.inFavorites
+            onClicked: view.choose(true)
+        }
+    }
+    GridView {
+        id: grid
+        objectName: "appGrid"
+        anchors { top: tabs.bottom; topMargin: 11; bottom: footer.top; bottomMargin: 10; left: parent.left; right: parent.right; leftMargin: 10; rightMargin: 10 }
+        property int columns: Math.max(4, Math.floor(width / 112))
+        cellWidth: width / columns
+        cellHeight: Math.max(102, Math.floor(height/3))
+        clip: true
+        keyNavigationWraps: false
+        boundsBehavior: Flickable.StopAtBounds
+        model: view.visibleApps
+        highlightMoveDuration: 0
+        activeFocusOnTab: true
+        Controls.ScrollBar.vertical: Controls.ScrollBar { width: 5; policy: Controls.ScrollBar.AsNeeded }
+        Keys.onPressed: event => {
+            if (event.key === Qt.Key_Up && currentIndex < columns) {
+                search.forceActiveFocus()
+                event.accepted = true
+            } else if (event.key === Qt.Key_Enter || event.key === Qt.Key_Return) {
+                view.launch(currentIndex)
+                event.accepted = true
+            } else if (event.key === Qt.Key_Menu ||
+                       (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
+                view.pinAction(currentIndex)
+                event.accepted = true
+            }
+        }
+        delegate: Item {
+            id: cell
+            required property int index
+            required property var modelData
+            width: grid.cellWidth; height: grid.cellHeight
+            readonly property string customIcon: Icons.resolve(modelData.label)
+            Accessible.role: Accessible.Button
+            Accessible.name: modelData.label
+            Accessible.onPressAction: view.launch(index)
+            Rectangle {
+                anchors.fill: parent; anchors.margins: 3; radius: 17
+                color: pointer.pressed ? "#40ffffff" : pointer.containsMouse ||
+                       (grid.activeFocus && grid.currentIndex === cell.index) ? "#24ffffff" : "transparent"
+                border.color: grid.activeFocus && grid.currentIndex === cell.index ? "#99ffffff" : "transparent"
+            }
+            Item {
+                id: logo
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: 10
+                width: Math.min(58, grid.cellHeight - 48); height: width
+                Image {
+                    id: localAsset
+                    anchors.fill: parent
+                    visible: status === Image.Ready
+                    mipmap: true
+                    source: cell.customIcon ? Qt.resolvedUrl("../images/" + cell.customIcon + ".png") : ""
+                }
+                Kirigami.Icon {
+                    anchors.fill: parent
+                    visible: !localAsset.visible
+                    source: visible ? cell.modelData.glyph : ""
+                }
+                scale: pointer.pressed ? 0.94 : 1
+                Behavior on scale { NumberAnimation { duration: 85 } }
+            }
+            Text {
+                anchors { top: logo.bottom; topMargin: 5; left: parent.left; right: parent.right; leftMargin: 6; rightMargin: 6 }
+                text: cell.modelData.label; color: "#ffffff"; font.pixelSize: 13
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight; maximumLineCount: 2; wrapMode: Text.Wrap
+                textFormat: Text.PlainText
+            }
+            MouseArea {
+                id: pointer
+                anchors.fill: parent; hoverEnabled: true
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onClicked: mouse => {
+                    if (mouse.button === Qt.RightButton) view.pinAction(cell.index)
+                    else view.launch(cell.index)
+                }
+            }
+        }
+    }
+    Text {
+        anchors.centerIn: grid; width: grid.width - 40
+        visible: grid.count === 0
+        text: view.inFavorites ? (view.polish ? "Dodaj ulubione prawym przyciskiem\nw zakładce Wszystkie aplikacje." : "Right-click an app in All applications\nto add it to Favorites.") :
+              (view.polish ? "Brak aplikacji" : "No applications found")
+        horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+        color: "#f7f7f7"; font.pixelSize: 14
+    }
+    Controls.Menu {
+        id: context
+        Controls.MenuItem {
+            id: pin
+            property bool adding: true
+            property string keyId
+            text: adding ? (view.polish ? "Dodaj do ulubionych" : "Add to favorites") :
+                           (view.polish ? "Usuń z ulubionych" : "Remove from favorites")
+            onTriggered: view.changeFavorite(keyId,adding)
+        }
+    }
+    Item {
+        id: footer
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+        height: 64
+        Rectangle { x: 14; width: parent.width-28; height: 1; color: "#32ffffff" }
+        Row {
+            anchors.centerIn: parent; spacing: view.width < 490 ? 2 : 12
+            MenuButton {
+                visible: view.canSleep; symbol: "sleep"; textSize: 13
+                text: view.polish ? "Uśpij" : "Sleep"
+                onClicked: view.power("sleep")
+            }
+            MenuButton {
+                visible: view.canRestart; symbol: "restart"; textSize: 13
+                text: view.polish ? "Uruchom ponownie" : "Restart"
+                onClicked: view.power("restart")
+            }
+            MenuButton {
+                visible: view.canPowerOff; symbol: "power"; textSize: 13; prominent: true
+                text: view.polish ? "Wyłącz" : "Shut down"
+                onClicked: view.power("off")
+            }
+            Controls.AbstractButton {
+                id: more
+                objectName: "sessionButton"
+                width: 40; height: 40
+                hoverEnabled: true
+                text: view.polish ? "Opcje sesji" : "Session options"
+                Accessible.name: text
+                Accessible.role: Accessible.ButtonMenu
+                Controls.ToolTip.text: text
+                Controls.ToolTip.delay: 650
+                Controls.ToolTip.visible: hovered && !actions.visible
+                onClicked: actions.visible ? actions.close() : actions.open()
+                Keys.onUpPressed: actions.open()
+                background: Rectangle {
+                    radius: 20
+                    color: more.down || actions.visible ? "#38ffffff" : more.hovered ? "#2effffff" : "#17ffffff"
+                    border.color: more.visualFocus ? "#ff7578" : "#40ffffff"
+                }
+                contentItem: Item {
+                    Image {
+                        anchors.centerIn: parent
+                        source: "../images/more.png"
+                        width: 20; height: 20
+                        mipmap: true
+                        rotation: actions.visible ? 90 : 0
+                        Behavior on rotation { NumberAnimation { duration: 110 } }
+                    }
+                }
+                Controls.Menu {
+                    id: actions
+                    parent: more
+                    x: more.width - width
+                    y: -height - 9
+                    width: 226
+                    padding: 6
+                    closePolicy: Controls.Popup.CloseOnEscape | Controls.Popup.CloseOnPressOutsideParent
+                    background: Rectangle {
+                        color: "#f2141417"
+                        border.color: "#52ffffff"
+                        radius: 16
+                    }
+                    SessionOption {
+                        symbol: "lock"
+                        text: view.polish ? "Zablokuj" : "Lock"
+                        enabled: view.canLock
+                        onTriggered: if (enabled) view.power("lock")
+                    }
+                    SessionOption {
+                        symbol: "logout"
+                        text: view.polish ? "Wyloguj" : "Log out"
+                        enabled: view.canLogout
+                        onTriggered: if (enabled) view.power("logout")
+                    }
+                    SessionOption {
+                        symbol: "switch"
+                        text: view.polish ? "Przełącz użytkownika" : "Switch user"
+                        enabled: view.canSwitchUser
+                        onTriggered: if (enabled) view.power("switch")
+                    }
+                }
+            }
+        }
+    }
+}
