@@ -70,7 +70,7 @@ def validate_assets():
              "youtube-music antigravity transmission org.kde.spectacle nothing-gamepad nothing-bomb")
     assert set((favorites+" "+panel).split()) <= names
     app_icons = icon_dir/'scalable/apps'
-    assert len({p.read_bytes() for p in app_icons.glob('*.svg')}) == 38
+    assert len({p.read_bytes() for p in app_icons.glob('*.svg')}) == 108
     for icon in app_icons.glob('*.svg'):
         root = ET.parse(icon).getroot()
         assert root[0].get('fill-opacity') == '0.52', icon

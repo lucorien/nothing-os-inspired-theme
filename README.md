@@ -33,6 +33,12 @@ The links below open the upscaled **4K UHD** images and separately framed **3440
 | [3840 × 2160](share/wallpapers/NothingOrbit/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](share/wallpapers/NothingOrbitWhite/contents/images/3840x2160.jpg?raw=true) |
 | [3440 × 1440](share/wallpapers/NothingOrbit/contents/images/3440x1440.png?raw=true) | [3440 × 1440](share/wallpapers/NothingOrbitWhite/contents/images/3440x1440.jpg?raw=true) |
 
+## Nothing Mono
+
+108 monochrome glyphs cover 300 icon names, including KDE utilities, Flatpaks and Steam games. Run `bash install.sh --fix` to apply the icons and handle supported shortcuts that bypass the theme. Sign out and back in to refresh the panel.
+
+![Nothing Mono icon gallery](docs/mono.png)
+
 ## Adaptive icon backgrounds
 
 Open Nothing Start settings → **Appearance** → **Match icon backgrounds to the KDE accent** and apply. Select the wallpaper accent in KDE Colors to follow wallpaper changes. A fixed accent gives a fixed tint. This opt-in setting affects favorites, all apps and search results. Panel icons and original artwork stay unchanged.

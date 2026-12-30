@@ -22,12 +22,14 @@ REC = STATE/"changes.json"
 # Match exact normalized names only. A game or website with a similar name
 # should never inherit its launcher's icon.
 NAMES = {
+    "bazzite-documentation": ["bazzite-documentation"], "bbrew": ["bbrew"],
+    "discourse": ["discourse"], "kde-build": ["kde-build"],
     "firefox": ["Firefox", "Mozilla Firefox", "Firefox Web Browser"],
     "steam": ["Steam", "Steam (Native)", "Steam (Runtime)"],
     "lutris": ["Lutris"], "systemsettings": ["System Settings", "Ustawienia systemowe"],
     "io.github.kolunmi.Bazaar": ["Bazaar"], "bazzite-portal": ["Bazzite Portal"],
     "org.kde.konsole": ["Konsole","Konsola","Ptyxis"], "org.kde.dolphin": ["Dolphin"],
-    "ignition": ["Ignition"], "8bitdo": ["8bitdo Ultimate Software","8bitdo Ultimate Software V2",
+    "ignition": ["Ignition"], "8bitdo": ["8bitdo Ultimate Software Online","8bitdo Ultimate Software","8bitdo Ultimate Software V2",
         "8bitdo Ultimate Software 2","8bitdo Ultimate Software V2.0","8bitdo Ultimate Software 1","8bitdo Ultimate Software V2.exe","8bitdo Ultimate Software.exe"],
     "nadare": ["Nadare","Nadare Launcher"], "silver-palace": ["Silver Palace","Silver Palace (Nadare)"],
     "jellyfin": ["Jellyfin","Jellyfin Media Player","Jellyfin Desktop"],
