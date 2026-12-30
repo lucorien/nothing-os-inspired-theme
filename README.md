@@ -10,9 +10,9 @@ Nothing Start with sample apps and an illustrative panel. The installer adds bot
 
 ## Wallpapers
 
-| Axis | Halo |
+| Axis | Axis White |
 |:---:|:---:|
-| ![Axis](docs/Axis.jpg) | ![Halo](docs/Halo.jpg) |
+| ![Axis](docs/Axis.jpg) | ![Axis White](docs/Halo.jpg) |
 | [3840 × 2160](share/wallpapers/NothingAxis/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](share/wallpapers/NothingHalo/contents/images/3840x2160.jpg?raw=true) |
 | [3440 × 1440](share/wallpapers/NothingAxis/contents/images/3440x1440.jpg?raw=true) | [3440 × 1440](share/wallpapers/NothingHalo/contents/images/3440x1440.jpg?raw=true) |
 

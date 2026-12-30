@@ -8,9 +8,9 @@ Podgląd Nothing Start z przykładowymi aplikacjami i wizualizacją panelu. Obie
 
 ## Tapety
 
-| Axis | Halo |
+| Axis | Axis White |
 |:---:|:---:|
-| ![Axis](Axis.jpg) | ![Halo](Halo.jpg) |
+| ![Axis](Axis.jpg) | ![Axis White](Halo.jpg) |
 | [3840 × 2160](../share/wallpapers/NothingAxis/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](../share/wallpapers/NothingHalo/contents/images/3840x2160.jpg?raw=true) |
 | [3440 × 1440](../share/wallpapers/NothingAxis/contents/images/3440x1440.jpg?raw=true) | [3440 × 1440](../share/wallpapers/NothingHalo/contents/images/3440x1440.jpg?raw=true) |
 
