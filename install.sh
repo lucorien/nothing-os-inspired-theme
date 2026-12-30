@@ -5,9 +5,9 @@ set -euo pipefail
 usage() {
     cat <<'HELP'
 bash install.sh                 Install files only
-bash install.sh --frost         Create optional Kvantum profile for Dolphin (see README)
+bash install.sh --frost         Enable blur and require Qt 6 Kvantum + KvMojave
 bash install.sh --glass         Update files, select Plasma style, enable Dolphin/Settings transparency
-bash install.sh --no-glass      Turn off Dolphin/Settings transparency only
+bash install.sh --no-glass      Restore previous blur and style, disable window opacity
 bash install.sh --fix           Upgrade files, set Plasma style and icons, keep wallpaper
 bash install.sh --start-classic Upgrade files and change only the Start button to four panes
 bash install.sh --start-dots    Upgrade files and change only the Start button to nine dots
@@ -33,7 +33,6 @@ case "$mode" in
 esac
 (( EUID != 0 )) || stop 'Use your own account, without sudo.'
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-if [[ "$mode" == --frost ]]; then exec python3 tools/frost.py; fi
 src="$PWD/share"
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
 state="${XDG_STATE_HOME:-$HOME/.local/state}"
@@ -72,7 +71,21 @@ set_glass() {
     fi
     printf 'Nothing Glass = %s. Sign out and back in to refresh existing windows.\n' "$value"
 }
+enable_blur() {
+    local result
+    result="$(python3 tools/frost.py "$mode")" || stop 'Could not enable blur. Use --no-glass to restore.'
+    case "$result" in
+        frost) set_glass false; echo 'NothingFrost enabled for Dolphin. Qt style: Kvantum Dark.' ;;
+        fallback) set_glass true ;;
+        *) stop 'Unexpected blur configuration result.' ;;
+    esac
+}
+if [[ "$mode" == --frost ]]; then
+    enable_blur
+    exit 0
+fi
 if [[ "$mode" == --no-glass ]]; then
+    python3 tools/frost.py --restore
     set_glass false
     exit 0
 fi
@@ -135,6 +148,7 @@ if [[ "$mode" == --uninstall ]]; then
     if [[ -e "$state/nothing-inspired/icons/changes.json" ]]; then
         python3 tools/integrate.py restore || stop "Review the icon restore warning before removing files."
     fi
+    python3 tools/frost.py --restore
     if [[ -d "$data/kwin/scripts/nothingglass" ]] && command -v kreadconfig6 >/dev/null &&
         [[ "$(kreadconfig6 --file kwinrc --group Plugins --key nothingglassEnabled)" == true ]]; then
         set_glass false
@@ -185,6 +199,8 @@ if [[ "$mode" == --start-classic || "$mode" == --start-dots ]]; then
     exec python3 tools/integrate.py "${mode#--}"
 fi
 if [[ "$mode" == --apply || "$mode" == --apply-16x9 ]]; then
+    NOTHING_PRIOR_STYLE="$(kreadconfig6 --file kdeglobals --group KDE --key widgetStyle --default __nothing_absent__)"
+    export NOTHING_PRIOR_STYLE
     plasma-apply-lookandfeel -a "$theme" ||
         stop 'Files installed. Select Nothing OS Inspired Theme in Global Theme settings.'
     plasma-apply-wallpaperimage "$data/wallpapers/NothingOrbit/contents/images/$size.png" ||
@@ -202,7 +218,7 @@ else
     printf 'Select Nothing OS Inspired Theme in Global Theme settings and Orbit as your wallpaper.\n'
 fi
 if [[ "$mode" == --glass || "$mode" == --apply || "$mode" == --apply-16x9 ]]; then
-    set_glass true
+    enable_blur
     printf 'Po ponownym zalogowaniu kliknij Start prawym przyciskiem, pokaż zamienniki i wybierz Nothing Start.\n'
     printf 'After signing in again, right-click the launcher, open Alternatives and select Nothing Start.\n'
     if [[ "$mode" == --glass ]]; then exit 0; fi
@@ -211,6 +227,6 @@ printf 'Add Nothing Dot Clock from the desktop widget picker.\n'
 printf 'Optional launcher icon: %s\n' "$data/icons/NothingMono/scalable/apps/nothing-start-classic.svg"
 
 if [[ "$mode" == --fix || "$mode" == --apply || "$mode" == --apply-16x9 ]]; then
-    printf 'Panel edit mode > Opacity > Translucent. Enable Blur in Desktop Effects.\n'
+    printf 'Panel edit mode > Opacity > Translucent.\n'
     python3 tools/integrate.py apply
 fi

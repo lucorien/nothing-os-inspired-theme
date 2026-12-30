@@ -8,11 +8,11 @@ A black and white desktop theme for KDE Plasma 6 with a red accent, a floating p
 
 _The preview uses the actual Nothing Start QML view with sample app data. The Dolphin window, blur and panel placement are illustrative. Displayed names and favorites depend on your account._
 
-## Optional Dolphin background blur
+## Blur by default
 
-Requires host Qt 6 Kvantum with KvMojave and the KDE Blur effect. Run `bash install.sh --frost` to build NothingFrost locally from Tsu Jan’s installed KvMojave assets. Assign NothingFrost to `dolphin` in Kvantum Manager. Run `bash install.sh --no-glass` to disable whole-window opacity for Dolphin and Settings. Sign back in and test with `QT_STYLE_OVERRIDE=kvantum dolphin` before opening other Dolphin windows.
+`--glass`, `--apply` and `--apply-16x9` enable KWin Blur. With host Qt 6 Kvantum and KvMojave installed, they select **Kvantum Dark for compatible Qt applications** and assign NothingFrost to Dolphin only. This profile uses installed KvMojave assets by Tsu Jan. QML views may remain opaque. Without those dependencies, Plasma blur stays enabled and Dolphin and Settings use whole-window opacity. Use `--frost` to require the dependencies. Sign out and back in.
 
-Selecting Kvantum as the KDE application style makes the engine persistent for all compatible Qt apps. Profile assignments are per app. QML views may stay opaque. Using --glass or --apply again enables whole-window opacity. To revert, restore your application style, remove the assignment and move ~/.config/Kvantum/NothingFrost aside. This independent profile survives --uninstall.
+`--no-glass` disables the opacity script and restores managed blur, application style and assignments if unchanged. The generated profile stays in ~/.config/Kvantum/NothingFrost. Files-only installation does not activate effects.
 
 ## From 0.3.0 to 0.3.1
 
@@ -30,7 +30,7 @@ bash install.sh --glass
 
 Sign out and back in. Right-click the panel launcher, open **Show Alternatives** and choose **Nothing Start**. If the launcher is missing from this list, use **Edit Mode → Add Widgets** to find it. You can try it alongside Kickoff first. Do not remove your old button until the new one works. Enable **Blur** in Desktop Effects for the Plasma surfaces.
 
-This option updates the files, sets the Plasma style and enables **Nothing Glass** for Dolphin and System Settings. It leaves the global icon theme, wallpaper, application entries and panel configuration alone. Selecting the new menu is a separate step. To keep Kickoff, simply leave it selected.
+This option updates the files, sets the Plasma style and enables blur as described above. It leaves the global icon theme, wallpaper, application entries and panel configuration alone. Selecting the new menu is a separate step. To keep Kickoff, simply leave it selected.
 
 ## Nothing Start
 
@@ -47,9 +47,9 @@ Sleep, restart and shut down are displayed when the session supports them. Logou
 | Plasma dialog and launcher backgrounds | 68% | Content |
 | Plasma widget backgrounds | 64% | Content |
 | Tooltips | 78% | Content |
-| Dolphin and System Settings | 86% | KWin applies opacity to the entire window, including text and icons. |
+| Dolphin and System Settings (fallback) | 86% | KWin applies opacity to the entire window, including text and icons. |
 
-The window script targets normal Dolphin and System Settings windows. Existing lower opacity values are respected. It does not force blur inside application windows. It skips unrelated applications, games and dialogs. To disable the effect, use `bash install.sh --no-glass` or uncheck **Nothing Glass** in **System Settings → Window Management → KWin Scripts**. Sign out and back in or reopen the windows. The Plasma style and launcher remain in place.
+The fallback window script targets normal Dolphin and System Settings windows. Existing lower opacity values are respected. It does not force blur inside application windows. It skips unrelated applications, games and dialogs. To disable the effect, use `bash install.sh --no-glass` or uncheck **Nothing Glass** in **System Settings → Window Management → KWin Scripts**. Sign out and back in or reopen the windows. The Plasma style and launcher remain in place.
 
 ## Installation options
 
@@ -57,7 +57,7 @@ Choose one command. Installation is local and offline. The installer uses Bash, 
 
 | Command | Result |
 | --- | --- |
-| `bash install.sh --glass` | Upgrade without changing the wallpaper or the selected launcher. Enable translucent Plasma surfaces and the window script. |
+| `bash install.sh --glass` | Upgrade without changing the wallpaper or the selected launcher. Enable blur. |
 | `bash install.sh --apply` | Install the global theme, select the 3440 × 1440 Orbit wallpaper and enable the glass and icon options. |
 | `bash install.sh --apply-16x9` | Apply with the 2560 × 1440 wallpaper. |
 | `bash install.sh` | Install or update files only. |
@@ -66,7 +66,7 @@ Choose one command. Installation is local and offline. The installer uses Bash, 
 | `bash install.sh --start-classic` | Update files and set the launcher button to four white panes. |
 | `bash install.sh --start-dots` | Update files and set the launcher button to nine white dots. |
 | `bash install.sh --restore-icons` | Undo managed launcher and shortcut changes. |
-| `bash install.sh --no-glass` | Disable the window script only. |
+| `bash install.sh --no-glass` | Restore blur settings and disable window opacity. |
 
 Use **Edit Mode** to center the panel, fit it to its contents and select **Opacity → Translucent**. Start with a height of 52 px. Apply options can replace the wallpaper across screens. To use different wallpapers per monitor, choose the files-only option and configure your screens manually. **Nothing Red** and **Nothing Ice** are the two included color schemes.
 

@@ -6,16 +6,13 @@
 
 Na podglądzie widać rzeczywisty widok QML menu z przykładową listą aplikacji. Okno Dolphina, rozmycie i układ paska to wizualizacja.
 
-## Rozmycie tła w Dolphinie (opcjonalne)
+## Domyślne rozmycie
 
-Wymaga Kvantum dla Qt 6 z motywem KvMojave w systemie gospodarza i włączonego efektu **Rozmycie** w KDE. Profil korzysta z lokalnej kopii zasobów KvMojave autorstwa Tsu Jana.
+`--glass`, `--apply` i `--apply-16x9` włączają efekt Rozmycie w KWin. Jeśli w systemie jest Kvantum dla Qt 6 z KvMojave, instalator wybiera **Kvantum Dark dla zgodnych aplikacji Qt** i przypisuje NothingFrost tylko do Dolphina. Profil korzysta z lokalnych zasobów KvMojave autorstwa Tsu Jana. Widoki QML mogą pozostać nieprzezroczyste.
 
-1. Uruchom `bash install.sh --frost`. Tworzy profil NothingFrost bez zmiany aktywnego stylu.
-2. W Kvantum Manager przypisz NothingFrost do aplikacji `dolphin`. Możesz też dodać np. `kate`.
-3. Uruchom `bash install.sh --no-glass`, aby wyłączyć przezroczystość całych okien Dolphina i Ustawień. Po ponownym zalogowaniu przetestuj `QT_STYLE_OVERRIDE=kvantum dolphin` przed otwarciem innych okien Dolphina.
-4. Jeżeli chcesz używać Kvantum na stałe, wybierz go w **Stylu programów** KDE. Ten wybór dotyczy wszystkich zgodnych aplikacji Qt. Sam profil pozostaje przypisany do wybranych programów.
+Bez tych zależności działa rozmycie Plazmy i przezroczystość całych okien Dolphina i Ustawień. Opcja `--frost` wymaga obu zależności. Samo kopiowanie plików bez parametrów nie aktywuje efektów. Po zmianach wyloguj się i zaloguj ponownie.
 
-Ponowne użycie --glass lub --apply przywraca przezroczystość całych okien. Aby cofnąć zmiany, przywróć poprzedni styl, usuń przypisanie w Kvantum Manager i przenieś folder NothingFrost z ~/.config/Kvantum do kopii zapasowej. Profil jest niezależny od --uninstall. Widoki QML mogą pozostać nieprzezroczyste.
+`--no-glass` wyłącza skrypt przezroczystości i przywraca poprzednie ustawienia rozmycia, stylu oraz przypisań, o ile nie zostały później zmienione. Profil pozostaje w ~/.config/Kvantum/NothingFrost.
 
 ## Aktualizacja z 0.3.0
 
@@ -61,9 +58,9 @@ Na dole są **Uśpij**, **Uruchom ponownie** i **Wyłącz**, o ile bieżąca ses
 | Tło menu i okien podręcznych Plazmy | 32% |
 | Tła widżetów Plazmy | 36% |
 | Tła podpowiedzi | 22% |
-| Dolphin i Ustawienia systemowe | 14% całego okna |
+| Dolphin i Ustawienia systemowe (bez Kvantum) | 14% całego okna |
 
-KWin zmienia krycie całego okna Dolphina i Ustawień systemowych, łącznie z ikonami oraz tekstem. Skrypt nie wymusza rozmycia w obu programach. Nie zmienia wyglądu innych aplikacji ani gier. Na czarnej tapecie efekt jest subtelny. Aby go ocenić, przesuń okno nad jasny fragment tapety.
+W trybie zastępczym KWin zmienia krycie całego okna Dolphina i Ustawień systemowych, łącznie z ikonami oraz tekstem. Skrypt nie wymusza rozmycia w obu programach. Nie zmienia wyglądu innych aplikacji ani gier. Na czarnej tapecie efekt jest subtelny. Aby go ocenić, przesuń okno nad jasny fragment tapety.
 
 Żeby wyłączyć przezroczystość obu programów i zachować wygląd Startu oraz panelu, wykonaj
 

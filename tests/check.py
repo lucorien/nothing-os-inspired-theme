@@ -203,11 +203,13 @@ def check_install():
         stub('plasma-changeicons','#!/bin/sh\nprintf "%s" "$1" > "$HOME/theme"\n')
         stub('kreadconfig6','''#!/bin/sh
 case "$*" in
+   *blurEnabled*) if test -f "$HOME/blur"; then cat "$HOME/blur"; else echo false; fi;;
    *nothingglassEnabled*) if test -f "$HOME/glass"; then cat "$HOME/glass"; else echo false; fi;;
    *) cat "$HOME/theme";;
 esac
 ''')
         stub('kwriteconfig6','''#!/bin/sh
+if test "$6" = blurEnabled; then printf "%s" "$7" > "$HOME/blur"; exit 0; fi
 test "$2" = kwinrc && test "$6" = nothingglassEnabled || exit 1
 printf "%s" "$9" > "$HOME/glass"
 ''')
@@ -252,6 +254,7 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
         button = base/'button'
         for _ in range(2):
             run('--glass')
+            assert (base/'blur').read_text() == 'true'
             assert (base/'glass').read_text() == 'true'
             assert (base/'theme').read_text() == 'breeze-dark'
             assert button.read_text() == '/usr/share/bazzite-logo.svg'
@@ -259,6 +262,7 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
             assert (base/'calls').read_text().splitlines() == ['NothingInspired']
             (base/'calls').unlink()
         run('--no-glass')
+        assert (base/'blur').read_text() == 'false'
         assert (base/'glass').read_text() == 'false'
         classic = str(data/'icons/NothingMono/scalable/apps/nothing-start-classic.svg')
         dots = str(data/'icons/NothingMono/scalable/apps/nothing-menu.svg')
