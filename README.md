@@ -11,7 +11,7 @@ _Preview of Nothing Start with sample apps and an illustrative panel layout._
 ## Features
 
 - **Nothing Start** keeps favorites, all apps, search and session controls in one menu. Optional icon backgrounds follow the KDE accent color.
-- **Nothing Mono** provides monochrome app icons and uses Breeze for network indicators.
+- **Taskbar icons** automatically appear in grayscale for pinned and running apps on the same panel as Nothing Start. The launcher and system tray keep their original icons.
 - **Nothing Frost** adds background blur to Dolphin when Qt 6 Kvantum and KvMojave are installed. Without them, the installer enables Plasma blur and adjusts window opacity in Dolphin and System Settings.
 - **Nothing Dot Clock** opens a calendar with a click.
 
@@ -32,6 +32,12 @@ The links below open the upscaled **4K UHD** images and separately framed **3440
 | ![Orbit](docs/Orbit.jpg) | ![OrbitWhite](docs/OrbitWhite.jpg) |
 | [3840 × 2160](share/wallpapers/NothingOrbit/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](share/wallpapers/NothingOrbitWhite/contents/images/3840x2160.jpg?raw=true) |
 | [3440 × 1440](share/wallpapers/NothingOrbit/contents/images/3440x1440.png?raw=true) | [3440 × 1440](share/wallpapers/NothingOrbitWhite/contents/images/3440x1440.jpg?raw=true) |
+
+## App colors and taskbar icons
+
+Run `bash install.sh --panel-icons` from the extracted theme folder and sign out and back in. This upgrades the files, restores the previous icon theme (Breeze Dark if unknown) when Nothing Mono is active, and rolls back unedited shortcut overrides. It keeps the wallpaper and blur settings.
+
+Select **Nothing Start** on the same panel as the standard Plasma Task Manager or Icons-only Task Manager. Its **Appearance → Grayscale taskbar icons** option is on by default. This filter uses Qt Quick Effects and Plasma’s internal task delegate. With other widgets, unsupported Plasma versions or missing effects, icons may stay colored. The preview uses sample Breeze icons from KDE.
 
 ## Adaptive icon backgrounds
 
@@ -59,7 +65,7 @@ bash install.sh --glass
 
 Sign out and back in. Right-click the panel launcher, open **Show Alternatives** and choose **Nothing Start**. If the launcher is missing from this list, use **Edit Mode → Add Widgets** to find it. You can try it alongside Kickoff first. Do not remove your old button until the new one works. Enable **Blur** in Desktop Effects for the Plasma surfaces.
 
-This option updates the files, sets the Plasma style and enables blur as described above. It leaves the global icon theme, wallpaper, application entries and panel configuration alone. Selecting the new menu is a separate step. To keep Kickoff, simply leave it selected.
+This option updates the files, selects the Plasma style, restores app colors and enables blur. It keeps the wallpaper and panel layout.
 
 ## Nothing Start
 
@@ -72,7 +78,7 @@ Sleep, restart and shut down are displayed when the session supports them. Logou
 | Surface | Opacity | What stays opaque |
 | --- | ---: | --- |
 | Floating panel | 44% | Icons, tray and text |
-| Round application icon backgrounds | 52% | White symbols |
+| Optional adaptive backgrounds | 92% | Original app icons |
 | Plasma dialog and launcher backgrounds | 68% | Content |
 | Plasma widget backgrounds | 64% | Content |
 | Tooltips | 78% | Content |
@@ -91,7 +97,7 @@ Choose one command. Installation is local and offline. The installer uses Bash, 
 | `bash install.sh --apply-16x9` | Apply with the 2560 × 1440 wallpaper. |
 | `bash install.sh` | Install or update files only. |
 | `bash install.sh --dry-run` | List the nine destinations and check for conflicts. |
-| `bash install.sh --fix` | Select the Plasma style and icon theme, set the four-pane button and repair recognized launchers. |
+| `bash install.sh --fix` | Select the Plasma style, restore app colors and set the four-pane button. |
 | `bash install.sh --start-classic` | Update files and set the launcher button to four white panes. |
 | `bash install.sh --start-dots` | Update files and set the launcher button to nine white dots. |
 | `bash install.sh --restore-icons` | Undo managed launcher and shortcut changes. |
@@ -107,7 +113,7 @@ Add **Nothing Dot Clock** via the desktop widget picker. Click for a calendar an
 
 - Upgrades recognize original 0.2.0–0.2.3 and 0.3.0 components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.3.1.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
 - Nothing Mono inherits network indicators from Breeze. The legacy [network repair](fix-network-icon.sh) is only needed on 0.2.0–0.2.2 installations that have not been upgraded.
-- The separate icon repair helper checks known app names and desktop entries. It can replace an absolute icon path in a local shortcut or create a per-user copy of a system or Flatpak launcher. Local copies may mask later updates. Use `--restore-icons` and then `--fix` to refresh them. The original files and button settings are recorded under `$XDG_STATE_HOME/nothing-inspired/icons`. Later user edits are preserved. Unknown programs and tray icons can supply their own artwork.
+- The installer preserves edited shortcuts. Review any conflicts it reports before retrying.
 - To uninstall, select Kickoff again, remove the clock and any remaining Nothing Start widget, then choose another global theme, desktop and lock wallpaper. Run `bash install.sh --uninstall` from the installed release. This disables the window script when active, restores managed icon overrides and moves matching components to the recovery directory. Manually selected preferences must be restored separately.
 
 ## Project notes

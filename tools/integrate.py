@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply or undo the per-user Kickoff icon and selected launcher overrides."""
+"""Configure the launcher button and restore legacy application overrides."""
 import ast
 import hashlib
 import json
@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 import re
 import shutil
-import stat
 import subprocess
 import sys
 import tempfile
@@ -19,34 +18,6 @@ ICONS = DATA/"icons/NothingMono/scalable/apps"
 CLASSIC = "nothing-start-classic"
 DOTS = "nothing-menu"
 REC = STATE/"changes.json"
-# Match exact normalized names only. A game or website with a similar name
-# should never inherit its launcher's icon.
-NAMES = {
-    "firefox": ["Firefox", "Mozilla Firefox", "Firefox Web Browser"],
-    "steam": ["Steam", "Steam (Native)", "Steam (Runtime)"],
-    "lutris": ["Lutris"], "systemsettings": ["System Settings", "Ustawienia systemowe"],
-    "io.github.kolunmi.Bazaar": ["Bazaar"], "bazzite-portal": ["Bazzite Portal"],
-    "org.kde.konsole": ["Konsole","Konsola","Ptyxis"], "org.kde.dolphin": ["Dolphin"],
-    "ignition": ["Ignition"], "8bitdo": ["8bitdo Ultimate Software","8bitdo Ultimate Software V2",
-        "8bitdo Ultimate Software 2","8bitdo Ultimate Software V2.0","8bitdo Ultimate Software 1","8bitdo Ultimate Software V2.exe","8bitdo Ultimate Software.exe"],
-    "nadare": ["Nadare","Nadare Launcher"], "silver-palace": ["Silver Palace","Silver Palace (Nadare)"],
-    "jellyfin": ["Jellyfin","Jellyfin Media Player","Jellyfin Desktop"],
-    "discord": ["Discord","Vesktop"], "messenger": ["Messenger","Facebook Messenger","Caprine"],
-    "krita": ["Krita"], "code": ["Code - OSS","Visual Studio Code","VSCodium","Code"],
-    "youtube-music": ["YouTube Music","YouTube Music Desktop App","Pear Desktop"],
-    "transmission": ["Transmission","Transmission Qt"], "org.kde.spectacle": ["Spectacle"],
-    "antigravity": ["Antigravity","Google Antigravity","Antigravity IDE","Antigravity 2.0"],
-    "audiotube": ["AudioTube"], "appimagelauncher": ["AppImageLauncher"],
-}
-
-
-def key(s):
-    return re.sub(r"[^a-z0-9]", "", s.casefold())
-
-
-BY_NAME = {key(v): n for n, aliases in NAMES.items() for v in aliases}
-
-
 def run(argv):
     res = subprocess.run(argv, text=True, capture_output=True, timeout=30)
     if res.returncode:
@@ -147,64 +118,9 @@ def set_theme(name):
         raise RuntimeError("Icon theme selection could not be verified")
 
 
-def entries():
-    # Keep XDG precedence and local desktop IDs. No executable is launched.
-    bases = [DATA, Path.home()/".local/share/flatpak/exports/share"]
-    bases += [Path(i) for i in (os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":") if i.startswith("/")]
-    bases.append(Path("/var/lib/flatpak/exports/share"))
-    seen = set()
-    for base in dict.fromkeys(bases):
-        root = base/"applications"
-        # Wine often places local launchers under wine/Programs/<app>/.
-        files = root.rglob("*.desktop") if base == DATA else root.glob("*.desktop")
-        for p in sorted(files):
-            name = p.relative_to(root).as_posix()
-            desktop_id = name.replace("/", "-")
-            if desktop_id in seen:
-                continue
-            seen.add(desktop_id)
-            if not p.is_file() or (p.is_symlink() and base == DATA):
-                continue
-            yield p, name
-
-
-def mapping(raw, stem):
-    content = raw.decode("utf-8")
-    main = re.search(r"(?ms)^\[Desktop Entry\][ \t]*\r?\n(.*?)(?=^\[|\Z)",content)
-    if not main:
-        return
-    block = main[1]
-    if not re.search(r"(?m)^Type=Application\s*$",block) or re.search(r"(?mi)^(Hidden|NoDisplay)=true\s*$",block):
-        return
-    names = re.findall(r"(?m)^Name(?:\[pl\])?=([^\r\n]+)",block)
-    names.append(stem)
-    target = next((BY_NAME[key(n)] for n in names if key(n) in BY_NAME),None)
-    if not target:
-        return
-    icon = re.search(r"(?m)^Icon=([^\r\n]*)",block)
-    if not icon:
-        return
-    dest = ICONS/(target+".svg")
-    if not dest.is_file():
-        raise RuntimeError("Missing "+str(dest))
-    def matches(value):
-        alias = ICONS/(value+".svg")
-        return value == str(dest) or ("/" not in value and alias.is_file()
-                                      and alias.read_bytes() == dest.read_bytes())
-    # Only update the main desktop entry. Preserve all actions and Exec lines.
-    def replace(icon_line):
-        if matches(icon_line[2].strip()):
-            return icon_line[0]
-        return icon_line[1]+str(dest)
-    updated = re.sub(r"(?m)^(Icon(?:\[pl(?:_PL)?\])?=)([^\r\n]*)",replace,block)
-    if updated == block:
-        return target,None
-    return target,(content[:main.start(1)]+updated+content[main.end(1):]).encode("utf-8")
-
-
-def shortcuts(changes, restore=False):
+def restore_shortcuts(changes):
     items=changes.setdefault("entries",{})
-    if restore:
+    if items:
         for name, rec in list(items.items()):
             if (Path(name).is_absolute() or ".." in Path(name).parts or
                     not name.endswith(".desktop") or not (APP/name).parent.resolve().is_relative_to(APP.resolve())):
@@ -227,45 +143,19 @@ def shortcuts(changes, restore=False):
                 dst.unlink(missing_ok=True)
             del items[name]
             save(changes)
-        return
-    for p, name in entries():
-        try:
-            raw=p.read_bytes()
-            match=mapping(raw,p.stem)
-        except (UnicodeError, OSError):
-            continue
-        if not match:
-            continue
-        target,new=match
-        if new is None:
-            print("Theme icon:",name,"->",target)
-            continue
-        dst=APP/name
-        if (name in items or dst.is_symlink() or (dst.exists() and p!=dst) or
-                not dst.parent.resolve().is_relative_to(APP.resolve())):
-            print("Keeping changed launcher:",name)
-            continue
-        local=p==dst
-        mode=stat.S_IMODE(p.stat().st_mode)&0o777 if local else 0o644
-        if local:
-            atomic(STATE/"originals"/name,raw)
-        items[name]={"local":local,"mode":mode,"after":digest(new),"before":digest(raw)}
-        save(changes)
-        atomic(dst,new,mode)
-        print("Icon override:",name,"->",target)
 
 
 def main():
     if os.geteuid()==0 or not DATA.is_absolute() or not STATE.is_absolute():
         raise SystemExit("Use your regular account and absolute XDG paths.")
-    if sys.argv[1:] not in (["apply"],["restore"],["start-classic"],["start-dots"]):
-        raise SystemExit("Usage: integrate.py apply|restore|start-classic|start-dots")
+    if sys.argv[1:] not in (["migrate"],["apply"],["restore"],["start-classic"],["start-dots"]):
+        raise SystemExit("Usage: integrate.py migrate|apply|restore|start-classic|start-dots")
     restore=sys.argv[1]=="restore"
     start_only=sys.argv[1].startswith("start-")
     icon = DOTS if sys.argv[1]=="start-dots" else CLASSIC
     icon_path = ICONS/(icon+".svg")
     # Use the absolute SVG path for a standalone switch: works with any icon theme.
-    menu = str(icon_path) if start_only else icon
+    menu = str(icon_path)
     managed = {CLASSIC, DOTS, str(ICONS/(CLASSIC+".svg")), str(ICONS/(DOTS+".svg"))}
     if restore and not REC.exists():
         return
@@ -273,21 +163,22 @@ def main():
     if not restore and not icon_path.is_file():
         raise SystemExit("Install Nothing Mono first.")
     warnings=[]
-    if not start_only:
-        try:
-            current=theme_name()
-            if not restore:
-                if current and current!="NothingMono":
-                    changes.setdefault("previous",current)
-                save(changes)
-                set_theme("NothingMono")
-            elif changes.get("previous") and current=="NothingMono":
-                set_theme(changes["previous"])
-            if restore:
-                changes.pop("previous",None)
-                save(changes)
-        except (RuntimeError, OSError, subprocess.SubprocessError) as err:
-            warnings.append(f"{err}. System Settings > Icons > Nothing Mono (or previous set on restore).")
+    if sys.argv[1] == "migrate" or restore:
+        if theme_name() == "NothingMono":
+            set_theme(changes.get("previous") or "breeze-dark")
+        changes.pop("previous", None)
+        if changes.get("entries"):
+            restore_shortcuts(changes)
+            if shutil.which("kbuildsycoca6"):
+                run(["kbuildsycoca6","--noincremental"])
+        if REC.exists():
+            save(changes)
+        if changes.get("entries"):
+            print("Edited overrides retained. See", REC, file=sys.stderr)
+            return 2
+        if not restore:
+            print("Application colors restored. Use Nothing Start on the taskbar and sign back in.")
+            return 0
     try:
         if not restore or changes.get("buttons"):
             before=kickoff()
@@ -318,12 +209,6 @@ def main():
         if not warnings:
             print("Start icon:",icon_path)
         return 2 if warnings else 0
-    shortcuts(changes,restore)
-    if shutil.which("kbuildsycoca6"):
-        try:
-            run(["kbuildsycoca6","--noincremental"])
-        except (RuntimeError, OSError, subprocess.SubprocessError) as err:
-            warnings.append(str(err))
     for warning in warnings:
         print("WARNING:", warning,file=sys.stderr)
     if changes.get("entries") and restore:
