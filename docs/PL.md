@@ -6,6 +6,17 @@
 
 Na podglądzie widać rzeczywisty widok QML menu z przykładową listą aplikacji. Okno Dolphina, rozmycie i układ paska to wizualizacja.
 
+## Rozmycie tła w Dolphinie (opcjonalne)
+
+Wymaga Kvantum dla Qt 6 z motywem KvMojave w systemie gospodarza i włączonego efektu **Rozmycie** w KDE. Profil korzysta z lokalnej kopii zasobów KvMojave autorstwa Tsu Jana.
+
+1. Uruchom `bash install.sh --frost`. Tworzy profil NothingFrost bez zmiany aktywnego stylu.
+2. W Kvantum Manager przypisz NothingFrost do aplikacji `dolphin`. Możesz też dodać np. `kate`.
+3. Uruchom `bash install.sh --no-glass`, aby wyłączyć przezroczystość całych okien Dolphina i Ustawień. Po ponownym zalogowaniu przetestuj `QT_STYLE_OVERRIDE=kvantum dolphin` przed otwarciem innych okien Dolphina.
+4. Jeżeli chcesz używać Kvantum na stałe, wybierz go w **Stylu programów** KDE. Ten wybór dotyczy wszystkich zgodnych aplikacji Qt. Sam profil pozostaje przypisany do wybranych programów.
+
+Ponowne użycie --glass lub --apply przywraca przezroczystość całych okien. Aby cofnąć zmiany, przywróć poprzedni styl, usuń przypisanie w Kvantum Manager i przenieś folder NothingFrost z ~/.config/Kvantum do kopii zapasowej. Profil jest niezależny od --uninstall. Widoki QML mogą pozostać nieprzezroczyste.
+
 ## Aktualizacja z 0.3.0
 
 Otwórz folder **Nothing-KDE-0.3.1** z nowego archiwum. W Konsoli wykonaj bez sudo

@@ -5,6 +5,7 @@ set -euo pipefail
 usage() {
     cat <<'HELP'
 bash install.sh                 Install files only
+bash install.sh --frost         Create optional Kvantum profile for Dolphin (see README)
 bash install.sh --glass         Update files, select Plasma style, enable Dolphin/Settings transparency
 bash install.sh --no-glass      Turn off Dolphin/Settings transparency only
 bash install.sh --fix           Upgrade files, set Plasma style and icons, keep wallpaper
@@ -26,12 +27,13 @@ stop() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 mode="${1:---install}"
 (( $# <= 1 )) || { usage >&2; exit 2; }
 case "$mode" in
-    --install|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass) ;;
+    --install|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost) ;;
     -h|--help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
 esac
 (( EUID != 0 )) || stop 'Use your own account, without sudo.'
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+if [[ "$mode" == --frost ]]; then exec python3 tools/frost.py; fi
 src="$PWD/share"
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
 state="${XDG_STATE_HOME:-$HOME/.local/state}"

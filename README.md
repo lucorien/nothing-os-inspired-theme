@@ -8,6 +8,12 @@ A black and white desktop theme for KDE Plasma 6 with a red accent, a floating p
 
 _The preview uses the actual Nothing Start QML view with sample app data. The Dolphin window, blur and panel placement are illustrative. Displayed names and favorites depend on your account._
 
+## Optional Dolphin background blur
+
+Requires host Qt 6 Kvantum with KvMojave and the KDE Blur effect. Run `bash install.sh --frost` to build NothingFrost locally from Tsu Jan’s installed KvMojave assets. Assign NothingFrost to `dolphin` in Kvantum Manager. Run `bash install.sh --no-glass` to disable whole-window opacity for Dolphin and Settings. Sign back in and test with `QT_STYLE_OVERRIDE=kvantum dolphin` before opening other Dolphin windows.
+
+Selecting Kvantum as the KDE application style makes the engine persistent for all compatible Qt apps. Profile assignments are per app. QML views may stay opaque. Using --glass or --apply again enables whole-window opacity. To revert, restore your application style, remove the assignment and move ~/.config/Kvantum/NothingFrost aside. This independent profile survives --uninstall.
+
 ## From 0.3.0 to 0.3.1
 
 Extract the new package into its own folder, run `bash install.sh` there and sign out and back in. This keeps your current panel, launcher selection and transparency settings. The arrow beside **Shut down** opens **Lock**, **Log out** and **Switch user**. Unavailable session actions are disabled. Press Escape to dismiss the menu.
