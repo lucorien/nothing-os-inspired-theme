@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Window
 import QtQuick.Layouts
 import QtCore
 import org.kde.plasma.plasmoid
@@ -8,12 +7,7 @@ import org.kde.plasma.private.sessions as Sessions
 
 PlasmoidItem {
     id: root
-    Plasmoid.icon: Plasmoid.configuration.icon || Qt.resolvedUrl("../images/start.svg")
-    Loader {
-        property var panelWindow: root.compactRepresentationItem ? root.compactRepresentationItem.Window.window : root.Window.window
-        active: Plasmoid.configuration.monoTasks
-        source: "PanelMono.qml"
-    }
+    Plasmoid.icon: Plasmoid.configuration.icon || "nothing-start-classic"
     preferredRepresentation: compactRepresentation
     switchWidth: 450
     switchHeight: 450

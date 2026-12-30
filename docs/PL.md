@@ -20,10 +20,6 @@ Podgląd Nothing Start z przykładowymi aplikacjami i wizualizacją panelu. Wszy
 | [3840 × 2160](../share/wallpapers/NothingOrbit/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](../share/wallpapers/NothingOrbitWhite/contents/images/3840x2160.jpg?raw=true) |
 | [3440 × 1440](../share/wallpapers/NothingOrbit/contents/images/3440x1440.png?raw=true) | [3440 × 1440](../share/wallpapers/NothingOrbitWhite/contents/images/3440x1440.jpg?raw=true) |
 
-## Kolorowe ikony w menu i czarno-białe na pasku
-
-Uruchom `bash install.sh --panel-icons`, wyloguj się i zaloguj ponownie. Wybierz Nothing Start na tym samym panelu co standardowy menedżer zadań Plazmy. W ustawieniach Nothing Start → Wygląd możesz wyłączyć opcję **Czarno-białe ikony na pasku zadań**. Filtr wymaga Qt Quick Effects i zgodnej wersji widżetu. Zasobnik zachowuje swoje ikony.
-
 ## Kolor tła ikon w Nothing Start
 
 Kliknij prawym przyciskiem Nothing Start → ustawienia widżetu → **Wygląd** → **Dopasuj tła ikon do akcentu KDE**. Kliknij Zastosuj. W ustawieniach kolorów KDE wybierz akcent z bieżącej tapety, aby tła zmieniały się razem z nią. Ręcznie ustawiony akcent daje stały odcień.
@@ -63,7 +59,7 @@ Wyloguj się i zaloguj ponownie. Jeśli masz już włączony **Nothing Start**, 
 4. Kliknij prawym przyciskiem Start. Wybierz **Pokaż zamienniki** lub **Pokaż alternatywy** i wskaż **Nothing Start**. W wersji angielskiej ta funkcja nazywa się **Show Alternatives**. Możesz też najpierw użyć trybu edycji i dodać widżet Nothing Start obok poprzedniego, by go sprawdzić.
 5. W ustawieniach efektów pulpitu włącz **Rozmycie**, jeśli jest wyłączone. W ustawieniach stylu Plazmy powinien być wybrany **Nothing Inspired**.
 
-Polecenie `--glass` przywraca kolory aplikacji i zachowuje tapetę oraz układ panelu.
+Polecenie `--glass` zachowuje tapetę, wybrany zestaw ikon, skróty i układ panelu. Nowe menu wybierasz ręcznie. Bez kroku 4 pozostanie standardowe menu KDE z dotychczasowymi kategoriami.
 
 ## Nowy Start
 
@@ -102,7 +98,7 @@ Możesz również odznaczyć **Nothing Glass** w **Ustawienia systemowe → Zarz
 | `bash install.sh --dry-run` | Sprawdza konflikty i wyświetla dziewięć ścieżek. |
 | `bash install.sh --apply` | Włącza motyw globalny, tapetę 3440 × 1440, przezroczystość okien i naprawę skrótów. |
 | `bash install.sh --apply-16x9` | Włącza te same funkcje z tapetą 2560 × 1440. |
-| `bash install.sh --fix` | Ustawia styl Plazmy, przywraca kolory aplikacji i ustawia klasyczny przycisk Start. |
+| `bash install.sh --fix` | Włącza styl Plazmy, zestaw Nothing Mono i naprawę rozpoznanych skrótów. Zachowuje tapetę. |
 | `bash install.sh --start-classic` | Ustawia ikonę z czterema polami. |
 | `bash install.sh --start-dots` | Ustawia ikonę z dziewięcioma kropkami. |
 | `bash install.sh --restore-icons` | Cofa zapisane podmiany ikon i skrótów. |
@@ -113,6 +109,6 @@ Opcje `--apply` i `--apply-16x9` mogą zmienić tapetę na wszystkich monitorach
 
 Instalator rozpoznaje niezmienione wydania 0.2.0–0.2.3 i 0.3.0 oraz wcześniejszą poprawkę sieci. Zamieniane elementy trafiają domyślnie do `~/.local/state/nothing-inspired/before-0.3.1.*`. Jeśli skrypt zgłosi różnice w plikach, nie kasuj własnych modyfikacji. Sprawdź najpierw, czy uruchamiasz skrypt z nowego folderu.
 
-Instalator zachowuje ręcznie zmienione skróty. W razie konfliktu sprawdź wskazane pliki.
+Opcje naprawy ikon mogą utworzyć lokalną kopię systemowego skrótu lub skrótu Flatpaka. Kopie mogą przesłaniać nowsze wersje skrótów aplikacji. Aby je odświeżyć, uruchom kolejno `--restore-icons` i `--fix`. Dane potrzebne do wycofania podmian znajdują się w `~/.local/state/nothing-inspired/icons/`, o ile nie zmieniono katalogu XDG.
 
 Przed usunięciem motywu przywróć poprzedni Start w zamiennikach, usuń z pulpitu widżety Nothing Start i Nothing Dot Clock, wybierz inny motyw i tapety pulpitu oraz blokady. Wykonaj `bash install.sh --uninstall` z folderu zainstalowanej wersji. Skrypt przeniesie zgodne pliki do katalogu odzyskiwania. Ręcznie ustawione preferencje wyglądu trzeba przywrócić osobno.

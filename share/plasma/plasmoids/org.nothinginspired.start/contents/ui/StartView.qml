@@ -193,6 +193,7 @@ FocusScope {
             required property int index
             required property var modelData
             width: grid.cellWidth; height: grid.cellHeight
+            readonly property string customIcon: Icons.resolve(modelData.label)
             Accessible.role: Accessible.Button
             Accessible.name: modelData.label
             Accessible.onPressAction: view.launch(index)
@@ -217,19 +218,16 @@ FocusScope {
                     Behavior on color { ColorAnimation { duration: 220 } }
                 }
                 Image {
-                    id: fileIcon
+                    id: localAsset
                     anchors.fill: parent
-                    anchors.margins: view.adaptiveIcons ? Math.round(logo.width * 0.14) : 0
-                    fillMode: Image.PreserveAspectFit
-                    sourceSize: Qt.size(96, 96)
-                    source: typeof cell.modelData.glyph === "string" && cell.modelData.glyph.startsWith("file:///")
-                            ? cell.modelData.glyph : ""
                     visible: status === Image.Ready
+                    mipmap: true
+                    source: cell.customIcon ? Qt.resolvedUrl("../images/" + cell.customIcon + ".png") : ""
                 }
                 Kirigami.Icon {
-                    visible: !fileIcon.visible
                     anchors.fill: parent
                     anchors.margins: view.adaptiveIcons ? Math.round(logo.width * 0.14) : 0
+                    visible: !localAsset.visible
                     source: visible ? cell.modelData.glyph : ""
                 }
                 scale: pointer.pressed ? 0.94 : 1

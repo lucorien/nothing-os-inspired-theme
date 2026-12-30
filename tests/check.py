@@ -53,8 +53,7 @@ def validate_assets():
             for value in colors['Colors:'+role].values():
                 assert len(value.split(',')) == 3
                 assert all(0 <= int(channel) <= 255 for channel in value.split(','))
-    assert not defs.has_option('kdeglobals][Icons','Theme')
-    icon_dir = SHARE/'icons'/'NothingMono'
+    icon_dir = SHARE/'icons'/defs['kdeglobals][Icons']['Theme']
     icon_config = settings(icon_dir/'index.theme')
     for folder in icon_config['Icon Theme']['Directories'].split(','):
         assert folder in icon_config and (icon_dir/folder).is_dir()
@@ -282,11 +281,13 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
             run('--fix')
             assert (base/'calls').read_text().splitlines() == ['NothingInspired']
             (base/'calls').unlink()
-            assert (base/'theme').read_text() == 'breeze-dark'
-            assert button.read_text() == classic
+            assert (base/'theme').read_text() == 'NothingMono'
+            assert (base/'button').read_text() == 'nothing-start-classic'
             for file,(name,icon) in originals.items():
-                assert (apps/file).read_bytes() == desktop(name)
-            assert not (apps/'portal.desktop').exists()
+                target = str(data/'icons/NothingMono/scalable/apps'/(icon+'.svg')).encode()
+                expected = desktop(name).replace(b'/opt/color.png',target).replace(b'colorful',target)
+                assert (apps/file).read_bytes() == expected
+            assert b'bazzite-portal.svg' in (apps/'portal.desktop').read_bytes()
             assert (system/'portal.desktop').read_bytes() == desktop('Bazzite Portal')
             assert (apps/'untouched.desktop').read_bytes() == desktop('Steam Game 42')
             assert (apps/'linked.desktop').is_symlink()
@@ -295,8 +296,8 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
         run('--start-classic')
         assert button.read_text() == classic
         assert not (base/'calls').exists()
-        assert (base/'theme').read_text() == 'breeze-dark'
-        assert not (apps/'portal.desktop').exists()
+        assert (base/'theme').read_text() == 'NothingMono'
+        assert (apps/'portal.desktop').exists()
         run('--restore-icons')
         assert button.read_text() == '/usr/share/bazzite-logo.svg'
         for mode,size in [('--apply','3440x1440'),('--apply-16x9','2560x1440')]:
@@ -310,20 +311,13 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
         for file,(name,_) in originals.items():
             assert (apps/file).read_bytes() == desktop(name)
         assert not (apps/'portal.desktop').exists()
-        import hashlib
-        rec = state/'nothing-inspired/icons/changes.json'
-        old = b'[Desktop Entry]\nIcon=old-mono\n'
-        (base/'theme').write_text('NothingMono')
-        (apps/'portal.desktop').write_bytes(old+b'# custom')
-        rec.write_text(json.dumps(dict(previous='breeze-dark', entries={'portal.desktop':
-            dict(local=False,after=hashlib.sha256(old).hexdigest())})))
-        run('--panel-icons',error=True)
-        assert (apps/'portal.desktop').read_bytes() == old+b'# custom'
-        (apps/'portal.desktop').write_bytes(old)
-        run('--panel-icons')
-        run('--panel-icons')
-        assert not (apps/'portal.desktop').exists()
-        assert (base/'theme').read_text() == 'breeze-dark'
+        run('--fix')
+        after = (apps/'nad.desktop').read_bytes()
+        (apps/'nad.desktop').write_bytes(after+b'# custom\n')
+        run('--restore-icons',error=True)
+        assert (apps/'nad.desktop').read_bytes() == after+b'# custom\n'
+        (apps/'nad.desktop').write_bytes(after)
+        run('--restore-icons')
         changed.write_text('keep me')
         run('--uninstall',error=True)
         assert (data/'color-schemes/NothingRed.colors').exists()

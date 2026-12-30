@@ -1,6 +1,9 @@
 [kdeglobals][General]
 ColorScheme=NothingRed
 
+[kdeglobals][Icons]
+Theme=NothingMono
+
 [kdeglobals][KDE]
 widgetStyle=Breeze
 
