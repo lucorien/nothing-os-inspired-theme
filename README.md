@@ -8,6 +8,10 @@ A black and white desktop theme for KDE Plasma 6 with a red accent, a floating p
 
 _The preview uses the actual Nothing Start QML view with sample app data. The Dolphin window, blur and panel placement are illustrative. Displayed names and favorites depend on your account._
 
+## Adaptive icon backgrounds
+
+Open Nothing Start settings → **Appearance** → **Match icon backgrounds to the KDE accent** and apply. Select the wallpaper accent in KDE Colors to follow wallpaper changes. A fixed accent gives a fixed tint. This opt-in setting affects favorites, all apps and search results. Panel icons and original artwork stay unchanged.
+
 ## Blur by default
 
 `--glass`, `--apply` and `--apply-16x9` enable KWin Blur. With host Qt 6 Kvantum and KvMojave installed, they select **Kvantum Dark for compatible Qt applications** and assign NothingFrost to Dolphin only. This profile uses installed KvMojave assets by Tsu Jan. QML views may remain opaque. Without those dependencies, Plasma blur stays enabled and Dolphin and Settings use whole-window opacity. Use `--frost` to require the dependencies. Sign out and back in.

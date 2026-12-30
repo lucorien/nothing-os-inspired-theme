@@ -57,6 +57,7 @@ PlasmoidItem {
     AppFeed { id: favoritesFeed; model: catalog.favoritesModel }
     AppFeed { id: appsFeed; model: root.allApps }
     fullRepresentation: StartView {
+        adaptiveIcons: Plasmoid.configuration.adaptiveIcons
         userName: root.userName
         favorites: favoritesFeed.entries
         applications: appsFeed.entries

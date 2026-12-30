@@ -6,6 +6,12 @@
 
 Na podglądzie widać rzeczywisty widok QML menu z przykładową listą aplikacji. Okno Dolphina, rozmycie i układ paska to wizualizacja.
 
+## Kolor tła ikon w Nothing Start
+
+Kliknij prawym przyciskiem Nothing Start → ustawienia widżetu → **Wygląd** → **Dopasuj tła ikon do akcentu KDE**. Kliknij Zastosuj. W ustawieniach kolorów KDE wybierz akcent z bieżącej tapety, aby tła zmieniały się razem z nią. Ręcznie ustawiony akcent daje stały odcień.
+
+Opcja jest domyślnie wyłączona. Dotyczy Ulubionych, wszystkich aplikacji i wyników wyszukiwania. Nie zmienia paska ani plików ikon. Aplikacje spoza zestawu zachowują własne symbole.
+
 ## Domyślne rozmycie
 
 `--glass`, `--apply` i `--apply-16x9` włączają efekt Rozmycie w KWin. Jeśli w systemie jest Kvantum dla Qt 6 z KvMojave, instalator wybiera **Kvantum Dark dla zgodnych aplikacji Qt** i przypisuje NothingFrost tylko do Dolphina. Profil korzysta z lokalnych zasobów KvMojave autorstwa Tsu Jana. Widoki QML mogą pozostać nieprzezroczyste.

@@ -6,6 +6,12 @@ import "AppIcons.js" as Icons
 
 FocusScope {
     id: view
+    property bool adaptiveIcons: false
+    readonly property color accent: Kirigami.Theme.highlightColor
+    // Keep a dark base even for bright accents. The monochrome PNG adds a smoke layer.
+    readonly property color disc: Qt.rgba(0.055 + accent.r * 0.22,
+                                           0.055 + accent.g * 0.22,
+                                           0.055 + accent.b * 0.22, 0.92)
     property string userName: ""
     property var favorites: []
     property var applications: []
@@ -202,6 +208,15 @@ FocusScope {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: 10
                 width: Math.min(58, grid.cellHeight - 48); height: width
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: parent.width * 0.965
+                    height: width
+                    radius: width / 2
+                    visible: view.adaptiveIcons
+                    color: view.disc
+                    Behavior on color { ColorAnimation { duration: 220 } }
+                }
                 Image {
                     id: localAsset
                     anchors.fill: parent
@@ -211,6 +226,7 @@ FocusScope {
                 }
                 Kirigami.Icon {
                     anchors.fill: parent
+                    anchors.margins: view.adaptiveIcons ? Math.round(logo.width * 0.14) : 0
                     visible: !localAsset.visible
                     source: visible ? cell.modelData.glyph : ""
                 }
