@@ -52,6 +52,8 @@ items=(
     plasma/plasmoids/org.nothinginspired.start
     kwin/scripts/nothingglass
     wallpapers/NothingOrbit
+    wallpapers/NothingAxis
+    wallpapers/NothingHalo
     "plasma/look-and-feel/$theme"
 )
 set_glass() {

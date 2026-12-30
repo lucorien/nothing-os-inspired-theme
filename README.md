@@ -4,9 +4,17 @@
 
 A black and white desktop theme for KDE Plasma 6 with a red accent, a floating panel, a dot clock and an optional two-tab application launcher.
 
-![Nothing Start and a translucent file window](docs/glass.jpg)
+![Nothing Start · Axis](docs/axis-desktop.jpg)
 
-_The preview uses the actual Nothing Start QML view with sample app data. The Dolphin window, blur and panel placement are illustrative. Displayed names and favorites depend on your account._
+Nothing Start with sample apps and an illustrative panel. The installer adds both designs to the Plasma wallpaper picker. Orbit remains the default. These AI-generated images were upscaled for 4K and separately cropped for ultrawide.
+
+## Wallpapers
+
+| Axis | Halo |
+|:---:|:---:|
+| ![Axis](docs/Axis.jpg) | ![Halo](docs/Halo.jpg) |
+| [3840 × 2160](share/wallpapers/NothingAxis/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](share/wallpapers/NothingHalo/contents/images/3840x2160.jpg?raw=true) |
+| [3440 × 1440](share/wallpapers/NothingAxis/contents/images/3440x1440.jpg?raw=true) | [3440 × 1440](share/wallpapers/NothingHalo/contents/images/3440x1440.jpg?raw=true) |
 
 ## Adaptive icon backgrounds
 

@@ -2,9 +2,17 @@
 
 [English](../README.md) · KDE Plasma 6 · Bazzite
 
-![Podgląd menu i okna plików](glass.jpg)
+![Nothing Start · Axis](axis-desktop.jpg)
 
-Na podglądzie widać rzeczywisty widok QML menu z przykładową listą aplikacji. Okno Dolphina, rozmycie i układ paska to wizualizacja.
+Podgląd Nothing Start z przykładowymi aplikacjami i wizualizacją panelu. Obie tapety znajdziesz po instalacji w ustawieniach pulpitu Plazmy. Domyślną tapetą pozostaje Orbit. Grafiki wygenerowane przez AI przeskalowano do 4K i osobno wykadrowano dla monitorów ultrawide.
+
+## Tapety
+
+| Axis | Halo |
+|:---:|:---:|
+| ![Axis](Axis.jpg) | ![Halo](Halo.jpg) |
+| [3840 × 2160](../share/wallpapers/NothingAxis/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](../share/wallpapers/NothingHalo/contents/images/3840x2160.jpg?raw=true) |
+| [3440 × 1440](../share/wallpapers/NothingAxis/contents/images/3440x1440.jpg?raw=true) | [3440 × 1440](../share/wallpapers/NothingHalo/contents/images/3440x1440.jpg?raw=true) |
 
 ## Kolor tła ikon w Nothing Start
 
