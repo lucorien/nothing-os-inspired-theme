@@ -52,8 +52,9 @@ items=(
     plasma/plasmoids/org.nothinginspired.start
     kwin/scripts/nothingglass
     wallpapers/NothingOrbit
-    wallpapers/NothingAxis
-    wallpapers/NothingHalo
+    wallpapers/NothingSignal
+    wallpapers/NothingSignalWhite
+    wallpapers/NothingOrbitWhite
     "plasma/look-and-feel/$theme"
 )
 set_glass() {
@@ -114,7 +115,7 @@ old_release() {
     [[ -d "$1" ]] || return 1
     [[ -z "$(find "$1" ! -type f ! -type d -print -quit)" ]] || return 1
     actual="$(cd -- "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum)" || return 1
-    for version in 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
+    for version in 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
         manifest="$PWD/tools/${1##*/}.$version.sha256"
         [[ -f "$manifest" ]] || continue
         # A standalone network fix may already have removed this one alias.
@@ -170,6 +171,22 @@ if [[ "$mode" == --uninstall ]]; then
     exit 0
 fi
 
+# Retire only exact, unmodified older packages after the new files are installed.
+retire_wallpapers() {
+    local old folder archive=""
+    for old in NothingAxis NothingHalo; do
+        folder="$data/wallpapers/$old"
+        [[ -d "$folder" && ! -L "$folder" ]] || continue
+        old_release "$folder" || continue
+        if [[ -z "$archive" ]]; then
+            mkdir -p -- "$state/nothing-inspired"
+            archive="$(mktemp -d -- "$state/nothing-inspired/wallpapers.XXXXXXXX")"
+            printf 'Previous wallpapers: %s\n' "$archive"
+        fi
+        mv -T -- "$folder" "$archive/$old"
+    done
+}
+
 if (( ${#upgrade[@]} )); then
     mkdir -p -- "$state/nothing-inspired"
     backup="$(mktemp -d -- "$state/nothing-inspired/before-0.3.1.XXXXXXXX")"
@@ -197,6 +214,7 @@ for item in "${items[@]}"; do
         printf 'Installed %s\n' "$item"
     fi
 done
+retire_wallpapers
 if [[ "$mode" == --start-classic || "$mode" == --start-dots ]]; then
     exec python3 tools/integrate.py "${mode#--}"
 fi

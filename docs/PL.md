@@ -2,17 +2,23 @@
 
 [English](../README.md) · KDE Plasma 6 · Bazzite
 
-![Nothing Start · Axis](axis-desktop.jpg)
+![Nothing Start · Signal](signal-desktop.jpg)
 
-Podgląd Nothing Start z przykładowymi aplikacjami i wizualizacją panelu. Obie tapety znajdziesz po instalacji w ustawieniach pulpitu Plazmy. Domyślną tapetą pozostaje Orbit. Grafiki wygenerowane przez AI przeskalowano do 4K i osobno wykadrowano dla monitorów ultrawide.
+Podgląd Nothing Start z przykładowymi aplikacjami i wizualizacją panelu. Wszystkie cztery tapety znajdziesz po instalacji w ustawieniach pulpitu Plazmy. Domyślną tapetą pozostaje Orbit. Grafiki wygenerowane przez AI przeskalowano do 4K i osobno wykadrowano dla monitorów ultrawide.
 
 ## Tapety
 
-| Axis | Axis White |
+| Signal | Signal White |
 |:---:|:---:|
-| ![Axis](Axis.jpg) | ![Axis White](Halo.jpg) |
-| [3840 × 2160](../share/wallpapers/NothingAxis/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](../share/wallpapers/NothingHalo/contents/images/3840x2160.jpg?raw=true) |
-| [3440 × 1440](../share/wallpapers/NothingAxis/contents/images/3440x1440.jpg?raw=true) | [3440 × 1440](../share/wallpapers/NothingHalo/contents/images/3440x1440.jpg?raw=true) |
+| ![Signal](Signal.jpg) | ![SignalWhite](SignalWhite.jpg) |
+| [3840 × 2160](../share/wallpapers/NothingSignal/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](../share/wallpapers/NothingSignalWhite/contents/images/3840x2160.jpg?raw=true) |
+| [3440 × 1440](../share/wallpapers/NothingSignal/contents/images/3440x1440.jpg?raw=true) | [3440 × 1440](../share/wallpapers/NothingSignalWhite/contents/images/3440x1440.jpg?raw=true) |
+
+| Orbit | Orbit White |
+|:---:|:---:|
+| ![Orbit](Orbit.jpg) | ![OrbitWhite](OrbitWhite.jpg) |
+| [3840 × 2160](../share/wallpapers/NothingOrbit/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](../share/wallpapers/NothingOrbitWhite/contents/images/3840x2160.jpg?raw=true) |
+| [3440 × 1440](../share/wallpapers/NothingOrbit/contents/images/3440x1440.png?raw=true) | [3440 × 1440](../share/wallpapers/NothingOrbitWhite/contents/images/3440x1440.jpg?raw=true) |
 
 ## Kolor tła ikon w Nothing Start
 

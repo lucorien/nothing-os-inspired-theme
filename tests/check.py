@@ -164,7 +164,7 @@ def check_install():
                                cwd=tmp, capture_output=True, text=True)
             assert bool(r.returncode) == error, (args,r.stdout,r.stderr)
             return r.stdout
-        assert len(run('--dry-run').splitlines()) == 11
+        assert len(run('--dry-run').splitlines()) == 12
         assert not data.exists()
         probe = data/'plasma/look-and-feel'/LOOK.name
         probe.mkdir(parents=True)

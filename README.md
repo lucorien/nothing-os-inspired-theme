@@ -4,17 +4,23 @@
 
 A black and white desktop theme for KDE Plasma 6 with a red accent, a floating panel, a dot clock and an optional two-tab application launcher.
 
-![Nothing Start · Axis](docs/axis-desktop.jpg)
+![Nothing Start · Signal](docs/signal-desktop.jpg)
 
-Nothing Start with sample apps and an illustrative panel. The installer adds both designs to the Plasma wallpaper picker. Orbit remains the default. These AI-generated images were upscaled for 4K and separately cropped for ultrawide.
+Nothing Start with sample apps and an illustrative panel. The installer adds all four variants to the Plasma wallpaper picker. Orbit remains the default. These AI-generated images were upscaled for 4K and separately cropped for ultrawide.
 
 ## Wallpapers
 
-| Axis | Axis White |
+| Signal | Signal White |
 |:---:|:---:|
-| ![Axis](docs/Axis.jpg) | ![Axis White](docs/Halo.jpg) |
-| [3840 × 2160](share/wallpapers/NothingAxis/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](share/wallpapers/NothingHalo/contents/images/3840x2160.jpg?raw=true) |
-| [3440 × 1440](share/wallpapers/NothingAxis/contents/images/3440x1440.jpg?raw=true) | [3440 × 1440](share/wallpapers/NothingHalo/contents/images/3440x1440.jpg?raw=true) |
+| ![Signal](docs/Signal.jpg) | ![SignalWhite](docs/SignalWhite.jpg) |
+| [3840 × 2160](share/wallpapers/NothingSignal/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](share/wallpapers/NothingSignalWhite/contents/images/3840x2160.jpg?raw=true) |
+| [3440 × 1440](share/wallpapers/NothingSignal/contents/images/3440x1440.jpg?raw=true) | [3440 × 1440](share/wallpapers/NothingSignalWhite/contents/images/3440x1440.jpg?raw=true) |
+
+| Orbit | Orbit White |
+|:---:|:---:|
+| ![Orbit](docs/Orbit.jpg) | ![OrbitWhite](docs/OrbitWhite.jpg) |
+| [3840 × 2160](share/wallpapers/NothingOrbit/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](share/wallpapers/NothingOrbitWhite/contents/images/3840x2160.jpg?raw=true) |
+| [3440 × 1440](share/wallpapers/NothingOrbit/contents/images/3440x1440.png?raw=true) | [3440 × 1440](share/wallpapers/NothingOrbitWhite/contents/images/3440x1440.jpg?raw=true) |
 
 ## Adaptive icon backgrounds
 
