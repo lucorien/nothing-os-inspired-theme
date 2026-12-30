@@ -1,14 +1,25 @@
 # Nothing OS Inspired Theme
 
-**0.3.1 preview** · [Instrukcja po polsku](docs/PL.md) · [Test checklist](docs/TESTING.md)
+**0.3.1 preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
 
-A black and white desktop theme for KDE Plasma 6 with a red accent, a floating panel, a dot clock and an optional two-tab application launcher.
+A Nothing OS–inspired desktop for **KDE Plasma 6**, designed with Bazzite in mind. Monochrome icons, translucent panels and a dot-matrix clock pair with two color schemes, Nothing Red and Nothing Ice.
 
 ![Nothing Start · Signal](docs/signal-desktop.jpg)
 
-Nothing Start with sample apps and an illustrative panel. The installer adds all four variants to the Plasma wallpaper picker. Orbit remains the default. These AI-generated images were upscaled for 4K and separately cropped for ultrawide.
+_Preview of Nothing Start with sample apps and an illustrative panel layout._
+
+## Features
+
+- **Nothing Start** keeps favorites, all apps, search and session controls in one menu. Optional icon backgrounds follow the KDE accent color.
+- **Nothing Mono** provides monochrome app icons and uses Breeze for network indicators.
+- **Nothing Frost** adds background blur to Dolphin when Qt 6 Kvantum and KvMojave are installed. Without them, the installer enables Plasma blur and adjusts window opacity in Dolphin and System Settings.
+- **Nothing Dot Clock** opens a calendar with a click.
 
 ## Wallpapers
+
+**Signal** pairs a red light strip with a perforated metal surface. **Orbit** follows a white arc to a single red dot. Both designs feature polished glass edges, evenly spaced perforations and a black background. Choose graphite or white in the Plasma wallpaper picker.
+
+The links below open the upscaled **4K UHD** images and separately framed **3440 × 1440 ultrawide** versions. Orbit is the default.
 
 | Signal | Signal White |
 |:---:|:---:|
@@ -101,6 +112,6 @@ Add **Nothing Dot Clock** via the desktop widget picker. Click for a calendar an
 
 ## Project notes
 
-The original theme code and artwork are provided under the [MIT license](LICENSE). Orbit was generated with OpenAI image generation and exported at two display sizes from a 1935 × 812 source. App symbols are independent monochrome interpretations. Product names and trademarks belong to their respective owners. This is a community project with no affiliation to Nothing, KDE or Bazzite.
+The original theme code and artwork are provided under the [MIT license](LICENSE). Signal and Orbit were created with OpenAI image generation. Their perforations were laid out on a regular grid during post-processing. App symbols are independent monochrome interpretations. Product names and trademarks belong to their respective owners. This is a community project with no affiliation to Nothing, KDE or Bazzite.
 
 [Plasma widget alternatives](https://develop.kde.org/docs/plasma/widget/properties/) · [KWin scripting](https://develop.kde.org/docs/plasma/kwin/) · [KWin API](https://develop.kde.org/docs/plasma/kwin/api/)
