@@ -1,22 +1,43 @@
 import QtQuick
 
-// A sibling of the native visual so its pointer handling and layout stay intact.
+// Keep the visual outside Plasma rows and grids. Only the native applet handles clicks.
 Canvas {
     id: face
     required property Item icon
     required property string kind
-    parent: icon ? icon.parent : null
+    parent: icon?.Window.window?.contentItem ?? null
+    readonly property point center: {
+        if (!icon || !parent) return Qt.point(0,0)
+        // Track movements of intermediate layouts too.
+        for (let n=icon; n && n !== parent; n=n.parent) {
+            n.x; n.y; n.scale; n.rotation
+        }
+        return icon.mapToItem(parent,icon.width/2,icon.height/2)
+    }
+    readonly property bool hot: pointer.hovered || !!icon?.active
+    HoverHandler { id: pointer; parent: face.icon; blocking: false }
+    Rectangle {
+        anchors.centerIn: parent
+        z: -1
+        width: Math.min(34,Math.max(face.width,face.height)+6)
+        height: width
+        radius: width/2
+        color: "#ad328bff"
+        visible: face.kind !== "clock"
+        opacity: face.hot ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
+    }
     objectName: "nothing-panel-symbol"
     enabled: false
     readonly property string value: kind === "clock" ? String(icon?.text ?? "").trim() : String(icon?.source ?? "")
     readonly property bool supported: kind !== "clock" || /^\d{1,2}:\d{2}(:\d{2})?$/.test(value)
     property bool painted: false
     visible: !!icon?.visible && supported
-    x: icon ? icon.x + (icon.width-width)/2 : 0
-    y: icon ? icon.y + (icon.height-height)/2 : 0
+    x: center.x-width/2
+    y: center.y-height/2
     width: icon ? icon.width : 0
     height: icon ? icon.height : 0
-    z: icon?.z ?? 0
+    z: 100
     Binding {
         target: face.icon
         property: "opacity"
@@ -26,7 +47,8 @@ Canvas {
     }
     onValueChanged: requestPaint()
     onAvailableChanged: if (available) requestPaint()
-    // Paint even before the first frame becomes visible.
+    onWidthChanged: requestPaint()
+    onHeightChanged: requestPaint()
     Component.onCompleted: requestPaint()
     function clock(c) {
         const digits = [

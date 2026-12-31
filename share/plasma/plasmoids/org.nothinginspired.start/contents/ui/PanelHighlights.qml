@@ -127,12 +127,38 @@ Item {
         if (/^(arrow|go|expand|pan)-down$/.test(name)) return "down"
         return ""
     }
+    // Hide only a thin panel-edge marker aligned with a decorated status icon.
+    Component {
+        id: edgeFactory
+        Binding {
+            required property Item stripe
+            required property Item panel
+            target: stripe
+            property: "opacity"
+            restoreMode: Binding.RestoreBindingOrValue
+            value: 0
+            when: {
+                if (!stripe || !panel || !stripe.visible || stripe.color.b <= stripe.color.r + 0.15 || stripe.height <= 0 || stripe.height > 4) return false
+                const pt = stripe.mapToItem(panel,stripe.width/2,stripe.height/2)
+                if (Math.min(pt.y,panel.height-pt.y)>12) return false
+                return manager.overlays.some(o => o && o.kind && o.kind !== "clock" &&
+                    o.visible && Math.abs(o.center.x-pt.x) <= stripe.width/2)
+            }
+        }
+    }
+    property var markers: []
     function scan() {
         const panel = manager.Window.window?.contentItem
         if (!panel) return
-        const keep = []
+        const keep = [], edges = []
         function visit(node, owner) {
             if (node.objectName === "nothing-panel-symbol") return
+            if (node.height > 0 && node.height <= 4 && node.width >= 12 &&
+                    node.width <= 56 && node.color?.b !== undefined) {
+                const binding = manager.markers.find(b => b && b.stripe === node) ||
+                    edgeFactory.createObject(manager,{stripe:node,panel:panel})
+                if (binding) edges.push(binding)
+            }
             const plugin = node.plasmoid?.pluginName || node.applet?.pluginName || node.applet?.plasmoid?.pluginName || node.pluginName
             if (plugin && owner !== "systemtray") owner = String(plugin).split(".").pop()
             if (owner && node.visible && node.width > 0 && node.height > 0) {
@@ -162,6 +188,8 @@ Item {
         visit(panel)
         for (const old of overlays) if (old && !keep.includes(old)) old.destroy()
         overlays = keep
+        for (const edge of markers) if (edge && !edges.includes(edge)) edge.destroy()
+        markers = edges
     }
     Timer { running: manager.visible; interval: 1200; repeat: true; triggeredOnStart: true; onTriggered: manager.scan() }
 }
