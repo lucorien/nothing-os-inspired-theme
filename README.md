@@ -1,12 +1,29 @@
 # Nothing OS Inspired Theme
 
-**0.6.1 Lucent preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
+**0.7.0 Lucent preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
 
 A Nothing OS–inspired desktop for **KDE Plasma 6**, designed with Bazzite in mind. Monochrome icons, translucent panels and a dot-matrix clock pair with two color schemes, Nothing Red and Nothing Ice.
 
 ![Lucent desktop concept with Start and quick controls](docs/lucent-desktop.webp)
 
 *Design concept. Both popups are shown together for comparison. Plasma may close one when the other opens.*
+
+## Nothing Settings and Monitor
+
+Run `bash install.sh --check` for a dependency report and `bash install.sh --settings` for the KDialog menu. Without KDialog, use these examples one at a time.
+
+```bash
+bash install.sh --settings panel 42
+bash install.sh --settings popup 45
+bash install.sh --settings dolphin 36
+bash install.sh --settings blur 8
+bash install.sh --settings undo
+bash install.sh --settings reset
+```
+
+Transparency ranges from 0 to 75% for translucent panels and Plasma dialogs, and 0 to 65% for Dolphin with Qt 6 Kvantum. KWin blur is global (1–15). Changes run the glass installer. Sign out and back in to refresh cached styles. Undo switches between the last two appearance profiles. KDE accent changes are separate. Custom Plasma styles stay in the local theme list. Upgrades that replace components also save private configuration snapshots under the printed backup directory for manual recovery.
+
+Add **Nothing Monitor** from the widget picker. Missing KDE sensor readings depend on the driver and sensor IDs. The widget uses GPU 0 for temperature and VRAM. The Start fade only runs when opening the menu.
 
 ## Get the preview layout
 
@@ -30,7 +47,7 @@ Both modes target one bottom panel (centered, floating, translucent, 52 logical 
 
 *Offscreen Qt render with sample favorites, media and device states, without KWin blur. Your applications, accent, scaling and connected devices determine the result. This is not a live Bazzite capture.*
 
-## Lucent · 0.6.1
+## Lucent · 0.7.0
 
 The panel includes Wi-Fi, Bluetooth, Do Not Disturb, mute, audio and display settings, a shutdown prompt, volume, first available display brightness and an MPRIS player with cover-based color. A radio button changes device state and can disconnect active devices. The grid opens network settings and the sliders icon opens Bluetooth settings. Unavailable integrations fall back to settings or disabled controls. Plasma private QML modules vary by distribution. Brightness requires a display recognized by PowerDevil. The Start tab now uses white and black independently of the desktop accent.
 
@@ -167,7 +184,7 @@ Add **Nothing Dot Clock** via the desktop widget picker. Click for a calendar an
 
 ## Compatibility and recovery
 
-- Upgrades recognize original 0.2.0–0.2.3 through 0.6.0 components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.6.1.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
+- Upgrades recognize original 0.2.0–0.2.3 through 0.6.1 components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.7.0.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
 - Nothing Mono inherits network indicators from Breeze. The legacy [network repair](fix-network-icon.sh) is only needed on 0.2.0–0.2.2 installations that have not been upgraded.
 - The separate icon repair helper checks known app names and desktop entries. It can replace an absolute icon path in a local shortcut or create a per-user copy of a system or Flatpak launcher. Local copies may mask later updates. Use `--restore-icons` and then `--fix` to refresh them. The original files and button settings are recorded under `$XDG_STATE_HOME/nothing-inspired/icons`. Later user edits are preserved. Unknown programs and tray icons can supply their own artwork.
 - To uninstall, select Kickoff again, remove the controls widget, clock and any remaining Nothing Start widget, then choose another global theme, desktop and lock wallpaper. Run `bash install.sh --uninstall` from the installed release. This disables the window script when active, restores managed icon overrides and moves matching components to the recovery directory. Manually selected preferences must be restored separately.

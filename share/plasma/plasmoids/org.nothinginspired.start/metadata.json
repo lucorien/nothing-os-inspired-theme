@@ -8,7 +8,7 @@
         "Category": "Application Launchers",
         "Icon": "nothing-start-classic",
         "Authors": [{"Name": "Nothing OS Inspired Theme contributors"}],
-        "Version": "0.6.1",
+        "Version": "0.7.0",
         "License": "MIT"
     },
     "X-Plasma-API-Minimum-Version": "6.0",

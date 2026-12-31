@@ -1,10 +1,18 @@
-# Nothing OS Inspired Theme 0.6.1
+# Nothing OS Inspired Theme 0.7.0
 
 [English](../README.md) · KDE Plasma 6 · Bazzite
 
 ![Wizualizacja pulpitu Lucent](lucent-desktop.webp)
 
 *Wizualizacja pokazuje oba menu jednocześnie dla porównania. Plasma może zamknąć jedno po otwarciu drugiego.*
+
+## Nothing Settings i Nothing Monitor
+
+`bash install.sh --check` pokazuje zależności. `bash install.sh --settings` otwiera menu KDialog. Bez KDialog wpisz np. `bash install.sh --settings panel 48`. Dostępne opcje to panel i popup (0–75% przezroczystości), dolphin (0–65% z Kvantum Qt 6) oraz blur (1–15, globalnie w KWin). Każda zmiana uruchamia instalację szkła. Po zmianach zaloguj się ponownie.
+
+`bash install.sh --settings undo` przywraca poprzedni profil wyglądu, a `bash install.sh --settings reset` ustawienia domyślne. Kolor akcentu KDE zmienia się osobno. Własne style pozostają na liście stylów Plasmy. Przy wymianie komponentów instalator zapisuje też kopie konfiguracji do ręcznego odzyskania w katalogu kopii zapasowej.
+
+Dodaj **Nothing Monitor** z listy widżetów. Temperatura i VRAM dotyczą GPU 0. Dostępność pomiarów zależy od sterownika i identyfikatorów czujników.
 
 ## Układ z wizualizacji
 
@@ -26,7 +34,7 @@ Opcja `--preview` uruchamia `--fix` i `--glass`, ustawia odtworzoną tapetę [Mi
 
 *Podgląd z przykładowymi danymi bez rozmycia KWin. Widok zależy od aplikacji, skali i usług systemowych.*
 
-## Aktualizacja do 0.6.1
+## Aktualizacja do 0.7.0
 
 Po `bash install.sh --glass` wyloguj się i zaloguj. W trybie edycji przeciągnij **Nothing Controls** z listy widżetów na pasek obok zasobnika i kliknij ikonę. Na pulpicie ten sam widżet zachowuje zegar i minutnik.
 
@@ -86,7 +94,7 @@ Bez tych zależności działa rozmycie Plazmy i przezroczystość całych okien 
 
 ## Aktualizacja z 0.3.0
 
-Otwórz folder **Nothing-KDE-0.6.1** z nowego archiwum. W Konsoli wykonaj bez sudo
+Otwórz folder **Nothing-KDE-0.7.0** z nowego archiwum. W Konsoli wykonaj bez sudo
 
 ```bash
 bash install.sh --install
@@ -98,7 +106,7 @@ Wyloguj się i zaloguj ponownie. Jeśli masz już włączony **Nothing Start**, 
 
 ## Aktualizacja z 0.2.3
 
-1. Wypakuj archiwum do nowego folderu **Nothing-KDE-0.6.1**. W Dolphinie otwórz folder, w którym widzisz plik `install.sh` tej wersji.
+1. Wypakuj archiwum do nowego folderu **Nothing-KDE-0.7.0**. W Dolphinie otwórz folder, w którym widzisz plik `install.sh` tej wersji.
 2. Otwórz tam Konsolę i uruchom bez sudo
 
    ```bash
@@ -158,7 +166,7 @@ Opcje `--apply` i `--apply-16x9` mogą zmienić tapetę na wszystkich monitorach
 
 ## Kopie i powrót do poprzedniego wyglądu
 
-Instalator rozpoznaje niezmienione wydania 0.2.0–0.2.3 do 0.6.0 oraz wcześniejszą poprawkę sieci. Zamieniane elementy trafiają domyślnie do `~/.local/state/nothing-inspired/before-0.6.1.*`. Jeśli skrypt zgłosi różnice w plikach, nie kasuj własnych modyfikacji. Sprawdź najpierw, czy uruchamiasz skrypt z nowego folderu.
+Instalator rozpoznaje niezmienione wydania 0.2.0–0.2.3 do 0.6.1 oraz wcześniejszą poprawkę sieci. Zamieniane elementy trafiają domyślnie do `~/.local/state/nothing-inspired/before-0.7.0.*`. Jeśli skrypt zgłosi różnice w plikach, nie kasuj własnych modyfikacji. Sprawdź najpierw, czy uruchamiasz skrypt z nowego folderu.
 
 Opcje naprawy ikon mogą utworzyć lokalną kopię systemowego skrótu lub skrótu Flatpaka. Kopie mogą przesłaniać nowsze wersje skrótów aplikacji. Aby je odświeżyć, uruchom kolejno `--restore-icons` i `--fix`. Dane potrzebne do wycofania podmian znajdują się w `~/.local/state/nothing-inspired/icons/`, o ile nie zmieniono katalogu XDG.
 

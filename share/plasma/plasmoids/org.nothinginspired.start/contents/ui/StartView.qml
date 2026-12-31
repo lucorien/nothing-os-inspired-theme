@@ -42,7 +42,9 @@ FocusScope {
     Layout.preferredWidth: implicitWidth
     Layout.preferredHeight: implicitHeight
     readonly property alias sessionMenu: actions
+    NumberAnimation { id: reveal; target: view; property: "opacity"; from: 0.55; to: 1; duration: 150; easing.type: Easing.OutCubic }
     function begin() {
+        reveal.restart()
         if (actions.visible) actions.close()
         all = false
         search.clear()

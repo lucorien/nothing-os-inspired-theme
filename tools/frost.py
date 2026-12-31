@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 from lucent import paint
+import settings
 import tempfile
 
 
@@ -30,10 +31,14 @@ def ink(accent):
 
 def generate(root, accent):
     name = 'NothingLucent054-' + accent[1:]
+    reduction = settings.read().get('dolphin',36)
+    if reduction != 36:
+        name += '-' + str(reduction)
     dest = root / name
     cfg = configparser.ConfigParser(interpolation=None, delimiters=('=',))
     cfg.optionxform = str
     svg = paint(cfg, accent, ink(accent))
+    cfg['%General']['reduce_window_opacity'] = str(reduction)
     root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         stage = Path(tmp) / name
@@ -123,8 +128,9 @@ def enable(required=False, rollback=False, splash=False):
     if splash:
         strength = ('kwinrc', 'Effect-blur', 'BlurStrength')
         current = read(strength)
-        if current == missing or (current.isdigit() and int(current) > 8):
-            changes[strength] = '8'
+        custom = settings.read().get('blur')
+        if settings.prefs.exists() or custom is not None or current == missing or (current.isdigit() and int(current) > 8):
+            changes[strength] = str(custom or 8)
         changes[('ksplashrc','KSplash','Theme')] = 'None'
         changes[('ksplashrc','KSplash','Engine')] = 'None'
     available = any(Path('/usr').glob('lib*/qt6/plugins/styles/*kvantum*.so')) or any(

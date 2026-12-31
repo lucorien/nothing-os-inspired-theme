@@ -33,7 +33,7 @@ Rectangle {
             x: 20; y: 84; width: 173; height: 66
             glyph: "network-wireless-symbolic"; caption: "Wi-Fi"
             active: wifi.item?.on ?? false
-            detail: root.status(wifi.item)
+            detail: active && wifi.item.info ? wifi.item.info.split("\n")[0] : root.status(wifi.item)
             text: "Wi-Fi · " + detail
             onClicked: wifi.item?.available ? wifi.item.toggle() : root.openModule("kcm_networkmanagement")
         }
