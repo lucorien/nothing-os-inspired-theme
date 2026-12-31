@@ -36,8 +36,8 @@ FocusScope {
     signal changeFavorite(string key, bool add)
     signal power(string action)
     signal dismiss()
-    implicitWidth: 552
-    implicitHeight: 528
+    implicitWidth: 540
+    implicitHeight: 454
     Layout.minimumWidth: 448
     Layout.minimumHeight: 380
     Layout.preferredWidth: implicitWidth
@@ -123,7 +123,7 @@ FocusScope {
             selectionColor: "#dedede"; selectedTextColor: "#101010"
             background: Rectangle {
                 radius: height / 2; color: "#42040406"
-                border.color: search.activeFocus ? "#65ffffff" : "#34ffffff"
+                border.color: search.activeFocus ? "#b0328bff" : "#34ffffff"
                 Image {
                     source: "../images/search.png"; width: 18; height: 18; sourceSize: Qt.size(36,36)
                     anchors { left: parent.left; leftMargin: 15; verticalCenter: parent.verticalCenter }
@@ -147,31 +147,58 @@ FocusScope {
     }
     Rectangle {
         id: tabs
-        anchors { top: top.bottom; topMargin: 16; left: top.left; right: top.right }
-        height: 46; color: "transparent"
-        MenuButton {
-            id: favoriteTab
+        anchors { top: top.bottom; topMargin: 8; left: top.left; right: top.right }
+        height: 42; color: "transparent"
+        component SectionTab: Controls.AbstractButton {
+            required property bool current
+            width: tabs.width / 2
+            height: tabs.height
+            hoverEnabled: true
+            Accessible.role: Accessible.PageTab
+            Accessible.name: text
+            Accessible.selected: current
+            contentItem: Text {
+                text: parent.text
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                font.family: "Geist"; font.pixelSize: 14
+                font.weight: parent.current ? Font.DemiBold : Font.Medium
+                color: parent.current || parent.hovered ? "#ffffff" : "#c5c6ca"
+            }
+            background: Rectangle {
+                color: "transparent"
+                border.color: parent.visualFocus ? "#52ffffff" : "transparent"
+                radius: 6
+            }
+        }
+        SectionTab {
             objectName: "favorites"
-            x: 4; y: 4; height: 38; width: Math.min(implicitWidth + 10, parent.width * 0.40)
             text: view.polish ? "Ulubione" : "Favorites"
-            selected: view.inFavorites
+            current: view.inFavorites
             onClicked: view.choose(false)
         }
-        MenuButton {
+        SectionTab {
             objectName: "all"
-            x: favoriteTab.x + favoriteTab.width + 10; y: 4; height: 38; width: Math.min(implicitWidth + 10, parent.width - x - 4)
-            text: view.polish ? "Wszystkie aplikacje" : "All applications"
-            selected: !view.inFavorites
+            x: width
+            text: view.polish ? "Wszystkie programy" : "All applications"
+            current: !view.inFavorites
             onClicked: view.choose(true)
+        }
+        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: "#32ffffff" }
+        Rectangle {
+            anchors.bottom: parent.bottom
+            width: parent.width / 2; height: 2
+            x: view.inFavorites ? 0 : width
+            color: "#328bff"
         }
     }
     GridView {
         id: grid
         objectName: "appGrid"
-        anchors { top: tabs.bottom; topMargin: 11; bottom: footer.top; bottomMargin: 10; left: parent.left; right: parent.right; leftMargin: 10; rightMargin: 10 }
-        property int columns: Math.max(4, Math.floor(width / 132))
+        anchors { top: tabs.bottom; topMargin: 10; bottom: footer.top; bottomMargin: 8; left: parent.left; right: parent.right; leftMargin: 10; rightMargin: 10 }
+        readonly property int columns: 4
         cellWidth: width / columns
-        cellHeight: Math.max(102, Math.floor(height/(view.inFavorites && grid.count <= 2 * columns ? 2 : 3)))
+        cellHeight: Math.max(90, Math.floor(height / 3))
         clip: true
         keyNavigationWraps: false
         boundsBehavior: Flickable.StopAtBounds
@@ -214,8 +241,8 @@ FocusScope {
             Item {
                 id: logo
                 anchors.horizontalCenter: parent.horizontalCenter
-                y: 10
-                width: Math.min(74, grid.cellHeight - 48); height: width
+                y: 5
+                width: 40; height: width
                 Rectangle {
                     anchors.centerIn: parent
                     width: parent.width * 0.965
@@ -251,7 +278,7 @@ FocusScope {
             }
             Text {
                 anchors { top: logo.bottom; topMargin: 5; left: parent.left; right: parent.right; leftMargin: 6; rightMargin: 6 }
-                text: cell.modelData.label; color: "#ffffff"; font.family: "Geist"; font.pixelSize: 14
+                text: cell.modelData.label; color: "#ffffff"; font.family: "Geist"; font.pixelSize: 13
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight; maximumLineCount: 2; wrapMode: Text.Wrap
                 textFormat: Text.PlainText
@@ -297,7 +324,7 @@ FocusScope {
     Item {
         id: footer
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
-        height: 64
+        height: 58
         Rectangle { x: 14; width: parent.width-28; height: 1; color: "#32ffffff" }
         Row {
             anchors.centerIn: parent; spacing: view.width < 490 ? 2 : 12
@@ -312,7 +339,7 @@ FocusScope {
                 onClicked: view.power("restart")
             }
             MenuButton {
-                visible: view.canPowerOff; symbol: "power"; textSize: 13; prominent: true
+                visible: view.canPowerOff; symbol: "power"; textSize: 13
                 text: view.polish ? "Wyłącz" : "Shut down"
                 onClicked: view.power("off")
             }

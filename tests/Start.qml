@@ -5,7 +5,7 @@ import "../share/plasma/plasmoids/org.nothinginspired.start/contents/ui" as Menu
 Window {
     id: win
     visible: true
-    width: 552; height: 528
+    width: 540; height: 454
     color: "#171719"
     property int step: 0
     property int launched: -1
@@ -54,7 +54,7 @@ Window {
                     win.check(start.inFavorites && start.visibleApps.length === 1,"favorites")
                     start.launch(0)
                     win.check(win.launched === 0 && win.fromStarred,"favorite row")
-                    win.findButton(start,"Wszystkie aplikacje").clicked()
+                    win.findButton(start,"Wszystkie programy").clicked()
                     win.check(!start.inFavorites && start.visibleApps.length === 4,"all")
                     start.query = "sILveR"
                     win.check(start.visibleApps.length === 1, "search count")

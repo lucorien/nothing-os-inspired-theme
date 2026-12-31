@@ -142,7 +142,7 @@ This option updates the files, sets the Plasma style and enables blur as describ
 
 ## Nothing Start
 
-The header shows the account name and a search box. The two tabs show favorites and the flat list of installed applications. Typing searches all applications. Press Enter to open a result or use Down and the arrow keys to navigate. Escape clears a search or dismisses the menu. Right-click an application or press Shift+F10 to pin or unpin it. The launcher uses the Plasma favorites model. Ordering can change between launchers. No personal application list is bundled.
+Nothing Start 0.7.10 uses four columns with 40 px icons and three visible rows at the default size. The header shows the account name and a rounded search field with a thin blue focus outline. The two tabs show favorites and the flat list of installed applications. Typing searches all applications. Press Enter to open a result or use Down and the arrow keys to navigate. Escape clears a search or dismisses the menu. Right-click an application or press Shift+F10 to pin or unpin it. The launcher uses the Plasma favorites model. Ordering can change between launchers. No personal application list is bundled.
 
 Sleep, restart and shut down are displayed when the session supports them. Logout, restart and shutdown request KDE's confirmation prompt. There are no category or Places sidebars. The optional menu uses Plasma's private Kicker and session APIs, which can vary between releases. If it fails to load, select the standard Application Launcher again and keep the Plasma style.
 
