@@ -11,7 +11,7 @@ FocusScope {
     // Keep a dark base even for bright accents. The monochrome PNG adds a smoke layer.
     readonly property color disc: Qt.rgba(0.035 + accent.r * 0.10,
                                            0.035 + accent.g * 0.10,
-                                           0.035 + accent.b * 0.10, 0.28)
+                                           0.035 + accent.b * 0.10, 0.20)
     property string userName: ""
     property var favorites: []
     property var applications: []
@@ -147,15 +147,16 @@ FocusScope {
         anchors { top: top.bottom; topMargin: 16; left: top.left; right: top.right }
         height: 46; color: "transparent"
         MenuButton {
+            id: favoriteTab
             objectName: "favorites"
-            x: 4; y: 4; height: 38; width: (parent.width-12) / 2
+            x: 4; y: 4; height: 38; width: Math.min(implicitWidth + 10, parent.width * 0.40)
             text: view.polish ? "Ulubione" : "Favorites"
             badge: true; selected: view.inFavorites
             onClicked: view.choose(false)
         }
         MenuButton {
             objectName: "all"
-            x: parent.width / 2 + 2; y: 4; height: 38; width: (parent.width-12) / 2
+            x: favoriteTab.x + favoriteTab.width + 10; y: 4; height: 38; width: Math.min(implicitWidth + 10, parent.width - x - 4)
             text: view.polish ? "Wszystkie aplikacje" : "All applications"
             badge: true; selected: !view.inFavorites
             onClicked: view.choose(true)
@@ -215,7 +216,7 @@ FocusScope {
                     radius: width / 2
                     visible: view.adaptiveIcons
                     color: view.disc
-                    border.color: "#30ffffff"
+                    border.color: "#44ffffff"
                     Behavior on color { ColorAnimation { duration: 220 } }
                 }
                 Image {

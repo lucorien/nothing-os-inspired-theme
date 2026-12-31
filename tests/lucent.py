@@ -11,8 +11,8 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.root = root
     frost.previous = root/'previous.txt'
     frost.read = lambda key: '50,139,255'
-    old = 'NothingLucent051-d71920'
-    new = 'NothingLucent052-328bff'
+    old = 'NothingLucent052-d71920'
+    new = 'NothingLucent053-328bff'
     (root/old).mkdir()
     for ext in ('.kvconfig','.svg'):
         (root/old/(old+ext)).write_text('original')
@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(items) == 290
     assert items["lucenttoolbar-normal"].get("fill-opacity") == "0.23"
     assert items['lucenttab-toggled'].get('fill') == '#328bff'
-    assert items['lucentwindow-normal'].get('fill') == '#08090c'
+    assert items['lucentwindow-normal'].get('fill') == '#040507'
     assert 'reduce_window_opacity=36' in (profile/(new+'.kvconfig')).read_text()
     path.write_text(f'[Applications]\n{old}=kate\n{new}=dolphin\n')
     back = frost.profile(True)
@@ -38,3 +38,9 @@ with tempfile.TemporaryDirectory() as tmp:
     assert frost.ink('#eeeeee') == '#000000' and frost.ink('#111111') == '#ffffff'
     frost.read = lambda key: 'invalid'
     assert frost.selection() == '#d71920'
+
+    frost.read = lambda key: '50,139,255' if key[2]=='AccentColor' else '94,94,94'
+    assert frost.selection() == '#328bff'
+    frost.read = lambda key: '0,0,0,0' if key[2]=='AccentColor' else '94,94,94'
+    assert frost.selection() == '#5e5e5e'
+    assert items['lucenttab-normal'].get('fill-opacity') == '0'

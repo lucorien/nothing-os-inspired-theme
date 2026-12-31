@@ -9,8 +9,8 @@ def paint(cfg, accent, ink):
                            scrollbar_width='10', slim_toolbars='false')
     cfg['Hacks'] = dict(transparent_dolphin_view='true', blur_translucent='true')
     cfg['GeneralColors'] = {
-        'window.color': '#08090c', 'window.text.color': '#f5f5f5',
-        'base.color': '#08090c', 'alt.base.color': '#111318', 'text.color': '#f5f5f5',
+        'window.color': '#040507', 'window.text.color': '#f5f5f5',
+        'base.color': '#040507', 'alt.base.color': '#111318', 'text.color': '#f5f5f5',
         'button.color': '#16181e', 'button.text.color': '#f5f5f5',
         'highlight.color': accent, 'highlight.text.color': ink, 'highlighted.text.color': ink,
         'focus.color': accent, 'hover.color': accent, 'link.color': '#78bcff',
@@ -20,12 +20,12 @@ def paint(cfg, accent, ink):
     clear = 'transparent'
     button = ('#16181e', '#292d35', accent, accent, '#141519')
     surfaces = {
-        'Window': (0, ['#08090c']*5),
+        'Window': (0, ['#040507']*5),
         'Toolbar': (0, ['#0c0e12']*5),
-        'Tab': (8, ('#14161b', '#252832', accent, accent, '#111215')),
+        'Tab': (10, (clear, '#252832', accent, accent, clear)),
         'PanelButtonCommand': (6, button),
         'PanelButtonTool': (6, (clear, '#282b32', accent, accent, clear)),
-        'LineEdit': (6, ['#111318']*5),
+        'LineEdit': (9, ['#0b0c10']*5),
         'ItemView': (5, (clear, '#252831', accent, accent, clear)),
         'ScrollbarGroove': (0, [clear]*5),
         'ScrollbarSlider': (4, ('#777982', accent, accent, accent, '#42434a')),
@@ -45,7 +45,7 @@ def paint(cfg, accent, ink):
         for col, (state, color) in enumerate(zip(states, colors)):
             group = ET.SubElement(svg, 'g', transform=f'translate({col*48} {row*48})',
                                   fill=color if color != clear else '#000000',
-                                  opacity='0' if color == clear else {'Toolbar':'0.23', 'Dock':'0.30'}.get(section,'1'))
+                                  opacity='0' if color == clear else {'Toolbar':'0.23', 'Dock':'0.44', 'LineEdit':'0.48'}.get(section,'1'))
             base = prefix + '-' + state
             def rect(suffix, x, y, w, h):
                 ET.SubElement(group, 'rect', id=base+suffix, x=str(x), y=str(y),

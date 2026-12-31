@@ -11,11 +11,14 @@ import tempfile
 
 
 def selection():
-    raw = read(('kdeglobals', 'Colors:Selection', 'BackgroundNormal'))
-    if re.fullmatch(r'\d{1,3},\d{1,3},\d{1,3}', raw):
-        rgb = tuple(map(int, raw.split(',')))
-        if max(rgb) <= 255:
-            return '#%02x%02x%02x' % rgb
+    for section, key in [('General','AccentColor'), ('Colors:Selection','BackgroundNormal')]:
+        raw = read(('kdeglobals', section, key)).strip()
+        if re.fullmatch(r'#[a-fA-F0-9]{6}', raw):
+            return raw.lower()
+        if re.fullmatch(r'\d{1,3}(?:,\s*\d{1,3}){2}(?:,255)?', raw):
+            rgb = tuple(map(int, raw.split(',')[:3]))
+            if max(rgb) <= 255:
+                return '#%02x%02x%02x' % rgb
     return '#d71920'
 
 
@@ -26,7 +29,7 @@ def ink(accent):
 
 
 def generate(root, accent):
-    name = 'NothingLucent052-' + accent[1:]
+    name = 'NothingLucent053-' + accent[1:]
     dest = root / name
     cfg = configparser.ConfigParser(interpolation=None, delimiters=('=',))
     cfg.optionxform = str
@@ -81,7 +84,7 @@ def restore():
 def profile(rollback=False):
     if rollback:
         target = previous.read_text().strip() if previous.is_file() else ''
-        if not re.fullmatch(r'NothingLucent(?:051-)?[0-9a-fA-F]{6}', target) or not all(
+        if not re.fullmatch(r'NothingLucent(?:05[12]-)?[0-9a-fA-F]{6}', target) or not all(
                 (root/target/(target+ext)).is_file() for ext in ('.svg', '.kvconfig')):
             raise SystemExit('No saved earlier Dolphin profile.')
     else:
@@ -96,7 +99,7 @@ def profile(rollback=False):
         values = [v.strip() for v in apps.get(name,'').split(',') if v.strip()]
         if name != target and 'dolphin' not in values:
             continue
-        if not rollback and 'dolphin' in values and re.fullmatch(r'NothingLucent(?:051-)?[0-9a-fA-F]{6}', name):
+        if not rollback and 'dolphin' in values and re.fullmatch(r'NothingLucent(?:05[12]-)?[0-9a-fA-F]{6}', name):
             with tempfile.NamedTemporaryFile('w', dir=root, delete=False) as tmp:
                 tmp.write(name)
             os.replace(tmp.name, previous)
@@ -111,6 +114,10 @@ def profile(rollback=False):
 def enable(required=False, rollback=False, splash=False):
     changes = {blur:'true'}
     if splash:
+        strength = ('kwinrc', 'Effect-blur', 'BlurStrength')
+        current = read(strength)
+        if current == missing or (current.isdigit() and int(current) > 8):
+            changes[strength] = '8'
         changes[('ksplashrc','KSplash','Theme')] = 'org.nothinginspired.desktop'
         changes[('ksplashrc','KSplash','Engine')] = 'KSplashQML'
     available = any(Path('/usr').glob('lib*/qt6/plugins/styles/*kvantum*.so')) or any(
