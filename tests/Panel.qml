@@ -28,20 +28,21 @@ Window {
         onTriggered: {
             const item = manager.overlays[0]
             if (!item || item.parent !== item.icon.parent || !item.ready || item.width !== 40 || item.height !== 40) return Qt.exit(1)
-            if (item.children.length !== 1) return Qt.exit(1)
+            const glow = item.children[0], glass = item.children[1], glyph = item.children[2]
+            if (glass.radius !== 20 || glass.border.width !== 0) return Qt.exit(1)
             if (step === 7) {
-                if (item.children[0].opacity !== 0 || item.opacity !== 1) return Qt.exit(1)
-                console.log("No idle outline passed")
+                if (glow.opacity || glass.opacity || glyph.opacity) return Qt.exit(1)
+                console.log("Glass states passed")
                 return Qt.quit()
             }
-            const ctx = item.children[0].getContext("2d")
-            const d = ctx.getImageData(0,0,64,64).data
+            const hover = step === 1 || step === 4
+            const active = step === 0 || step === 6
+            const expected = hover ? "#ad328bff" : active ? "#991765d0" : "#38e5efff"
+            if (!Qt.colorEqual(glass.color,expected) || glass.opacity !== 1 || glyph.opacity !== 1 ||
+                glow.opacity !== (hover ? 1 : 0)) return Qt.exit(1)
+            const d = glyph.getContext("2d").getImageData(0,0,64,64).data
             const middle = (32*64+32)*4
-            const rim = (32*64+10)*4
-            console.log("RGB test",step,d[middle],d[rim],d[rim+2],d[3])
-            const expected = [[255,255,255],[23,101,208],[23,113,80],[23,113,80],[23,101,208],[23,113,80],[255,255,255]][step]
-            if (item.children[0].opacity !== 1 || d[3] || d[middle] !== (step === 0 || step === 6 ? 0 : 255)
-                || expected.some((value, i) => value !== d[rim+i])) return Qt.exit(1)
+            if (d[3] || d[middle] !== 255 || d[middle+3] !== 255 || d[(32*64+10)*4+3]) return Qt.exit(1)
             step++
             task.containsMouse = step === 1 || step === 4
             if (step === 2) task.model = {IsWindow:true, IsActive:false}

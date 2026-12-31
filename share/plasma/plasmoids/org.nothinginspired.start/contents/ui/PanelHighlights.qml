@@ -49,12 +49,39 @@ Item {
             function onSourceChanged() { overlay.invalidate() }
         }
         onWantedChanged: if (wanted) Qt.callLater(capture)
-        onModeChanged: if (ready && mode !== "idle") art.requestPaint()
+        // Animate the glass independently of the cached white icon mask.
+        Canvas {
+            id: glow
+            anchors.centerIn: parent
+            width: 84; height: 84; scale: overlay.width / 64
+            opacity: overlay.hover ? 1 : 0
+            Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
+            onPaint: {
+                const ctx = getContext("2d")
+                ctx.clearRect(0,0,84,84)
+                const light = ctx.createRadialGradient(42,42,0,42,42,42)
+                light.addColorStop(0, "rgba(50,139,255,0.12)")
+                light.addColorStop(0.73, "rgba(50,139,255,0.24)")
+                light.addColorStop(1, "rgba(50,139,255,0)")
+                ctx.fillStyle = light
+                ctx.fillRect(0,0,84,84)
+            }
+        }
+        Rectangle {
+            anchors.fill: parent
+            radius: width / 2
+            border.width: 0
+            antialiasing: true
+            color: overlay.hover ? "#ad328bff" : overlay.current ? "#991765d0" : "#38e5efff"
+            opacity: overlay.wanted ? 1 : 0
+            Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
+            Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
+        }
         Component.onCompleted: Qt.callLater(capture)
         Canvas {
             id: art
             opacity: overlay.wanted && overlay.ready ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+            Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
             anchors.centerIn: parent
             width: 64; height: 64; scale: overlay.width / 64
             contextType: "2d"
@@ -68,16 +95,14 @@ Item {
                 ctx.drawImage(url,0,0,64,64)
                 const pixels = ctx.getImageData(0,0,64,64)
                 const data = pixels.data
-                const base = overlay.hover ? [23,101,208] : overlay.current ? [255,255,255] : [23,113,80]
-                const ink = overlay.mode === "active" ? 0 : 255
                 let peak = 0
                 for (let i=0; i<data.length; i+=4) {
                     const x = (i/4)%64 - 31.5
                     const y = Math.floor(i/256) - 31.5
                     const mask = data[i+3]*(0.299*data[i]+0.587*data[i+1]+0.114*data[i+2])/65025
                     peak = Math.max(peak,mask)
-                    for (let c=0;c<3;c++) data[i+c] = Math.round(base[c]+(ink-base[c])*mask)
-                    data[i+3] = Math.round(255*Math.max(0,Math.min(1,32-Math.sqrt(x*x+y*y))))
+                    data[i] = data[i+1] = data[i+2] = 255
+                    data[i+3] = Math.round(255*mask*Math.max(0,Math.min(1,32-Math.sqrt(x*x+y*y))))
                 }
                 ctx.clearRect(0,0,64,64)
                 if (peak < 0.1) { overlay.ready = false; art.unloadImage(url); overlay.imageUrl = ""; return }
