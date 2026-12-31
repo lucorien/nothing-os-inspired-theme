@@ -23,8 +23,6 @@ Item {
         property int generation: 0
         property url imageUrl
         property bool ready: false
-        opacity: wanted && ready ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
         function capture() {
             if (!wanted || !icon || !icon.visible || imageUrl.toString()) return
             const revision = ++generation
@@ -53,6 +51,8 @@ Item {
         Component.onCompleted: Qt.callLater(capture)
         Canvas {
             id: art
+            opacity: overlay.wanted && overlay.ready ? 1 : 0
+            Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
             anchors.centerIn: parent
             width: 64; height: 64; scale: overlay.width / 64
             contextType: "2d"
@@ -82,6 +82,15 @@ Item {
                 ctx.putImageData(pixels,0,0,0,0,64,64)
                 overlay.ready = true
             }
+        }
+        Rectangle {
+            objectName: "nothing-task-ring"
+            anchors.fill: parent
+            radius: width / 2
+            color: "transparent"
+            antialiasing: true
+            border.width: 1
+            border.color: overlay.current && !overlay.hover ? "#30000000" : "#44ffffff"
         }
     }
     Component { id: factory; Highlight {} }
