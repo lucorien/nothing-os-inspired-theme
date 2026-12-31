@@ -13,20 +13,23 @@ def paint(cfg, accent, ink):
         'base.color': '#040507', 'alt.base.color': '#111318', 'text.color': '#f5f5f5',
         'button.color': '#16181e', 'button.text.color': '#f5f5f5',
         'highlight.color': accent, 'highlight.text.color': ink, 'highlighted.text.color': ink,
+        'inactive.highlight.color': accent, 'inactive.highlight.text.color': ink,
+        'inactive.highlighted.text.color': ink,
         'focus.color': accent, 'hover.color': accent, 'link.color': '#78bcff',
         'tooltip.base.color': '#111318', 'tooltip.text.color': '#ffffff'}
     svg = ET.Element('svg', xmlns='http://www.w3.org/2000/svg', width='240', height='576')
     states = ('normal', 'focused', 'pressed', 'toggled', 'disabled')
     clear = 'transparent'
     button = ('#16181e', '#292d35', accent, accent, '#141519')
+    hover = '#' + ''.join(f'{round(c * 0.42 + 12):02x}' for c in bytes.fromhex(accent[1:]))
     surfaces = {
         'Window': (0, ['#040507']*5),
         'Toolbar': (0, ['#0c0e12']*5),
-        'Tab': (10, (clear, '#252832', accent, accent, clear)),
+        'Tab': (10, (clear, hover, accent, accent, clear)),
         'PanelButtonCommand': (6, button),
         'PanelButtonTool': (6, (clear, '#282b32', accent, accent, clear)),
         'LineEdit': (9, ['#0b0c10']*5),
-        'ItemView': (5, (clear, '#252831', accent, accent, clear)),
+        'ItemView': (5, (clear, hover, accent, accent, clear)),
         'ScrollbarGroove': (0, [clear]*5),
         'ScrollbarSlider': (4, ('#777982', accent, accent, accent, '#42434a')),
         'Menu': (12, ['#08090d']*5),

@@ -22,10 +22,10 @@ def selection():
             continue
         if max(rgb) > 255:
             continue
-        if section == 'Colors:Selection' and max(rgb) - min(rgb) < 0.16 * max(1, max(rgb)):
-            return '#328bff'
+        if max(rgb) - min(rgb) < 0.16 * max(1, max(rgb)):
+            continue
         return '#%02x%02x%02x' % tuple(rgb)
-    return '#d71920'
+    return '#328bff'
 
 
 def ink(accent):
@@ -35,7 +35,7 @@ def ink(accent):
 
 
 def generate(root, accent):
-    name = 'NothingLucent054-' + accent[1:]
+    name = 'NothingLucent073-' + accent[1:]
     reduction = settings.read().get('dolphin',36)
     if reduction != 36:
         name += '-' + str(reduction)
@@ -107,7 +107,7 @@ def profile(rollback=False):
     apps = parser['Applications'] if 'Applications' in parser else {}
     # Respect an existing explicit plasmashell style. Only manage our own assignment.
     shell_custom = any('plasmashell' in [v.strip() for v in group.split(',')]
-                       and not name.startswith('NothingLucent054-')
+                       and not name.startswith(('NothingLucent054-', 'NothingLucent073-'))
                        for name, group in apps.items())
     managed = {'dolphin'} if shell_custom else {'dolphin', 'plasmashell'}
     for name in set(apps) | {target}:

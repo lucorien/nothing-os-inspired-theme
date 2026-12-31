@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.previous = root/'previous.txt'
     frost.read = lambda key: '50,139,255'
     old = 'NothingLucent053-d71920'
-    new = 'NothingLucent054-328bff'
+    new = 'NothingLucent073-328bff'
     (root/old).mkdir()
     for ext in ('.kvconfig','.svg'):
         (root/old/(old+ext)).write_text('original')
@@ -25,6 +25,9 @@ with tempfile.TemporaryDirectory() as tmp:
     profile = root/new
     svg = ET.parse(profile/(new+'.svg'))
     items = {el.get('id'):el for el in svg.iter() if el.get('id')}
+    assert 'inactive.highlight.color=#328bff' in (profile/(new+'.kvconfig')).read_text()
+    assert items['lucentitemview-focused'].get('fill') == '#214677'
+    assert items['lucentitemview-toggled'].get('fill') == '#328bff'
     assert len(items) == 380
     assert items['lucentmenu-normal-topright'].get('fill-opacity') == '0.76'
     assert items['lucentmenuitem-focused'].get('fill') == '#328bff'
@@ -40,7 +43,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert (root/old/(old+'.svg')).read_text() == 'original'
     assert frost.ink('#eeeeee') == '#000000' and frost.ink('#111111') == '#ffffff'
     frost.read = lambda key: 'invalid'
-    assert frost.selection() == '#d71920'
+    assert frost.selection() == '#328bff'
 
     frost.read = lambda key: '50,139,255' if key[2]=='AccentColor' else '94,94,94'
     assert frost.selection() == '#328bff'
@@ -55,3 +58,8 @@ with tempfile.TemporaryDirectory() as tmp:
     custom = frost.profile()
     assert custom[str(path),'Applications',new] == 'dolphin'
     assert (str(path),'Applications','Other') not in custom
+
+    frost.read = lambda key: '140,140,140' if key[2]=='AccentColor' else '50,139,255'
+    assert frost.selection() == '#328bff'
+    path.write_text('[Applications]\nNothingLucent054-909090=dolphin,plasmashell\n')
+    assert frost.profile()[str(path),'Applications',new] == 'dolphin,plasmashell'
