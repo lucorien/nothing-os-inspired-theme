@@ -1,12 +1,29 @@
-# Nothing OS Inspired Theme 0.6.0
+# Nothing OS Inspired Theme 0.6.1
 
 [English](../README.md) · KDE Plasma 6 · Bazzite
 
-![Nothing Start · Signal](signal-desktop.jpg)
+![Wizualizacja pulpitu Lucent](lucent-desktop.webp)
 
-Podgląd Nothing Start z przykładowymi aplikacjami i wizualizacją panelu. Wszystkie cztery tapety znajdziesz po instalacji w ustawieniach pulpitu Plazmy. Domyślną tapetą pozostaje Orbit. Grafiki wygenerowane przez AI przeskalowano do 4K i osobno wykadrowano dla monitorów ultrawide.
+*Wizualizacja pokazuje oba menu jednocześnie dla porównania. Plasma może zamknąć jedno po otwarciu drugiego.*
 
-## Aktualizacja do 0.6.0
+## Układ z wizualizacji
+
+W katalogu repozytorium wykonaj bez sudo
+
+```bash
+git pull --ff-only
+bash install.sh --preview
+```
+
+Wyloguj się i zaloguj. Jeśli nadal używasz Kickoff, kliknij jego ikonę prawym przyciskiem i wybierz **Pokaż zamienniki → Nothing Start**.
+
+Opcja `--preview` uruchamia `--fix` i `--glass`, ustawia odtworzoną tapetę [Midnight 3440 × 1440](Midnight.jpg) i dodaje Nothing Controls przed zasobnikiem, jeśli widżetu brakuje. Jeden dolny panel zostaje wycentrowany, pływający i przezroczysty, z wysokością 52 pikseli logicznych i szerokością 79% ekranu. Przy kilku dolnych panelach ustaw wybrany panel ręcznie. Instalator zachowuje aplikacje i ulubione. Nie tworzy kopii geometrii panelu ani tapety. Aby ich nie zmieniać, użyj samego `--glass`.
+
+![Widżety wyrenderowane z kodu QML](widgets.webp)
+
+*Podgląd z przykładowymi danymi bez rozmycia KWin. Widok zależy od aplikacji, skali i usług systemowych.*
+
+## Aktualizacja do 0.6.1
 
 Po `bash install.sh --glass` wyloguj się i zaloguj. W trybie edycji przeciągnij **Nothing Controls** z listy widżetów na pasek obok zasobnika i kliknij ikonę. Na pulpicie ten sam widżet zachowuje zegar i minutnik.
 
@@ -46,7 +63,7 @@ Opcja jest domyślnie włączona dla nowych widżetów. Dotyczy Ulubionych, wszy
 
 ## Ekran logowania
 
-Opcja `--glass` włącza animację Signal po zalogowaniu. Opcja `--no-glass` przywraca poprzednie ustawienia animacji.
+Usunięto animację Signal. Opcje `--glass`, `--preview` i warianty `--apply` wyłączają ekran powitalny Plasmy po zalogowaniu. Nie zmieniają animacji rozruchowej Plymouth.
 
 Uruchom osobno `bash install.sh --login`. W ustawieniach ekranu logowania wybierz wskazany plik i zatwierdź zmianę. Przy zainstalowanym ImageMagick środek tapety Signal będzie rozmyty. Bez niego skrypt wskaże oryginał. System zarządza polem hasła i może wymagać autoryzacji. Ten sam obraz można wybrać w ustawieniach blokady ekranu.
 
@@ -66,7 +83,7 @@ Bez tych zależności działa rozmycie Plazmy i przezroczystość całych okien 
 
 ## Aktualizacja z 0.3.0
 
-Otwórz folder **Nothing-KDE-0.6.0** z nowego archiwum. W Konsoli wykonaj bez sudo
+Otwórz folder **Nothing-KDE-0.6.1** z nowego archiwum. W Konsoli wykonaj bez sudo
 
 ```bash
 bash install.sh
@@ -78,7 +95,7 @@ Wyloguj się i zaloguj ponownie. Jeśli masz już włączony **Nothing Start**, 
 
 ## Aktualizacja z 0.2.3
 
-1. Wypakuj archiwum do nowego folderu **Nothing-KDE-0.6.0**. W Dolphinie otwórz folder, w którym widzisz plik `install.sh` tej wersji.
+1. Wypakuj archiwum do nowego folderu **Nothing-KDE-0.6.1**. W Dolphinie otwórz folder, w którym widzisz plik `install.sh` tej wersji.
 2. Otwórz tam Konsolę i uruchom bez sudo
 
    ```bash
@@ -137,7 +154,7 @@ Opcje `--apply` i `--apply-16x9` mogą zmienić tapetę na wszystkich monitorach
 
 ## Kopie i powrót do poprzedniego wyglądu
 
-Instalator rozpoznaje niezmienione wydania 0.2.0–0.2.3 do 0.5.4 oraz wcześniejszą poprawkę sieci. Zamieniane elementy trafiają domyślnie do `~/.local/state/nothing-inspired/before-0.6.0.*`. Jeśli skrypt zgłosi różnice w plikach, nie kasuj własnych modyfikacji. Sprawdź najpierw, czy uruchamiasz skrypt z nowego folderu.
+Instalator rozpoznaje niezmienione wydania 0.2.0–0.2.3 do 0.6.0 oraz wcześniejszą poprawkę sieci. Zamieniane elementy trafiają domyślnie do `~/.local/state/nothing-inspired/before-0.6.1.*`. Jeśli skrypt zgłosi różnice w plikach, nie kasuj własnych modyfikacji. Sprawdź najpierw, czy uruchamiasz skrypt z nowego folderu.
 
 Opcje naprawy ikon mogą utworzyć lokalną kopię systemowego skrótu lub skrótu Flatpaka. Kopie mogą przesłaniać nowsze wersje skrótów aplikacji. Aby je odświeżyć, uruchom kolejno `--restore-icons` i `--fix`. Dane potrzebne do wycofania podmian znajdują się w `~/.local/state/nothing-inspired/icons/`, o ile nie zmieniono katalogu XDG.
 

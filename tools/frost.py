@@ -125,8 +125,8 @@ def enable(required=False, rollback=False, splash=False):
         current = read(strength)
         if current == missing or (current.isdigit() and int(current) > 8):
             changes[strength] = '8'
-        changes[('ksplashrc','KSplash','Theme')] = 'org.nothinginspired.desktop'
-        changes[('ksplashrc','KSplash','Engine')] = 'KSplashQML'
+        changes[('ksplashrc','KSplash','Theme')] = 'None'
+        changes[('ksplashrc','KSplash','Engine')] = 'None'
     available = any(Path('/usr').glob('lib*/qt6/plugins/styles/*kvantum*.so')) or any(
         Path('/usr/lib').glob('*/qt6/plugins/styles/*kvantum*.so'))
     if available:
@@ -154,4 +154,4 @@ if __name__ == '__main__':
     if sys.argv[1] == '--restore':
         restore()
     else:
-        enable(sys.argv[1] == '--frost', sys.argv[1] == '--previous-glass', sys.argv[1] == '--glass')
+        enable(sys.argv[1] == '--frost', sys.argv[1] == '--previous-glass', sys.argv[1] in ('--glass','--apply','--apply-16x9'))

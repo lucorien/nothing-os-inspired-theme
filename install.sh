@@ -14,6 +14,7 @@ bash install.sh --start-classic Upgrade files and change only the Start button t
 bash install.sh --start-dots    Upgrade files and change only the Start button to nine dots
 bash install.sh --restore-icons Undo managed icon overrides and the launcher change
 bash install.sh --repair        Back up conflicting components and reinstall package files only
+bash install.sh --preview       Apply Midnight, glass, icons and bottom panel layout
 bash install.sh --login         Prepare Signal login background and open native login settings
 bash install.sh --dry-run       Check for conflicts and list destinations
 bash install.sh --apply         Install, select the global theme and set Orbit (3440x1440)
@@ -30,13 +31,20 @@ stop() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 mode="${1:---install}"
 (( $# <= 1 )) || { usage >&2; exit 2; }
 case "$mode" in
-    --install|--login|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost|--previous-glass) ;;
+    --install|--preview|--login|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost|--previous-glass) ;;
     -h|--help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
 esac
 (( EUID != 0 )) || stop 'Use your own account, without sudo.'
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 src="$PWD/share"
+if [[ "$mode" == --preview ]]; then
+    command -v plasma-apply-wallpaperimage >/dev/null || stop "Missing plasma-apply-wallpaperimage"
+    bash install.sh --fix
+    bash install.sh --glass
+    python3 -B tools/preview.py
+    exit 0
+fi
 if [[ "$mode" == --login ]]; then exec bash tools/login.sh; fi
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
 state="${XDG_STATE_HOME:-$HOME/.local/state}"
@@ -132,7 +140,7 @@ old_release() {
     [[ -d "$1" ]] || return 1
     [[ -z "$(find "$1" ! -type f ! -type d -print -quit)" ]] || return 1
     actual="$(cd -- "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum)" || return 1
-    for version in 0.5.4 0.5.3 0.5.2 0.5.1 0.5.0 0.4.0 0.3.1g 0.3.1f 0.3.1e 0.3.1d 0.3.1b 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
+    for version in 0.6.0 0.5.4 0.5.3 0.5.2 0.5.1 0.5.0 0.4.0 0.3.1g 0.3.1f 0.3.1e 0.3.1d 0.3.1b 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
         manifest="$PWD/tools/${1##*/}.$version.sha256"
         [[ -f "$manifest" ]] || continue
         # A standalone network fix may already have removed this one alias.
@@ -213,7 +221,7 @@ retire_wallpapers() {
 
 if (( ${#upgrade[@]} )); then
     mkdir -p -- "$state/nothing-inspired"
-    backup="$(mktemp -d -- "$state/nothing-inspired/before-0.6.0.XXXXXXXX")"
+    backup="$(mktemp -d -- "$state/nothing-inspired/before-0.6.1.XXXXXXXX")"
     printf 'Old version backup: %s\n' "$backup"
     for item in "${upgrade[@]}"; do
         dest="$data/$item"

@@ -61,7 +61,7 @@ In the same isolated environment, 20 network icon names resolved to one Nothing 
 - [ ] Check the panel with maximized windows and at 100%, 125% and 150% scaling.
 - [ ] Check Dolphin folders, Breeze fallback icons, selected text and the Nothing Ice accent.
 - [ ] Add Nothing Dot Clock, click through both views and verify the time after sleep.
-- [ ] Check Orbit at both aspect ratios, choose it manually for the lock screen and test the startup splash after logging back in.
+- [ ] Check Orbit at both aspect ratios, choose it manually for the lock screen and verify that no Plasma splash appears after signing back in.
 - [ ] Switch back to the original appearance, remove the widget, run the matching uninstaller and verify the recovery directory.
 
 ## 0.4.0 desktop checks
@@ -69,3 +69,9 @@ In the same isolated environment, 20 network icon names resolved to one Nothing 
 - [ ] Add Nothing Controls, resize it and verify all four buttons open their matching KDE settings modules.
 - [ ] Start a 5 minute countdown, pause, resume, suspend and verify that remaining time tracks the deadline. Check the completion ring and reset.
 - [ ] Verify Geist after signing back in, check the desktop font preference is unchanged and compare both launcher accent settings.
+
+## 0.6.1
+
+- [ ] Run `node tests/preview.mjs` to check repeated panel configuration and multi-panel handling.
+- [ ] Verify Midnight, Start and Nothing Controls in Plasma. Confirm volume and brightness percentages track their sliders.
+- [ ] On upgrade from 0.6.0, confirm that both KSplash keys are None and the old Splash.qml is absent.

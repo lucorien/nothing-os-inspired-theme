@@ -8,26 +8,33 @@ C.Slider {
     property var service
     Accessible.name: label
     enabled: service?.available ?? false
-    padding: 0
+    leftPadding: 44
+    rightPadding: 58
     stepSize: 0.01
     value: service?.level ?? 0
     onMoved: service.change(value)
     handle: Item {}
     background: Rectangle {
-        radius: height/2; color: "#303032"
+        radius: height/2; color: "#222226"
         border.color: slider.visualFocus ? "white" : "transparent"
         Rectangle {
-            width: parent.width*slider.position; height: parent.height
-            radius: Math.min(height,width)/2; color: "white"
+            x: slider.leftPadding; width: slider.availableWidth; height: 15
+            anchors.verticalCenter: parent.verticalCenter
+            radius: 8; color: "#444449"
+            Rectangle {
+                width: parent.width*slider.position; height: parent.height
+                radius: Math.min(height,width)/2; color: "white"
+            }
         }
         Glyph {
-            x: 14; anchors.verticalCenter: parent.verticalCenter
+            x: 13; anchors.verticalCenter: parent.verticalCenter
             width: 21; height: 21; source: slider.glyph
-            color: slider.position * parent.width > 24 ? "black" : "white"
         }
         Text {
-            anchors.centerIn: parent; visible: !slider.enabled
-            color: "#ccc"; text: slider.label + "  —"
+            anchors.right: parent.right; anchors.rightMargin: 12
+            anchors.verticalCenter: parent.verticalCenter
+            color: "#fff"; font.family: "Geist"; font.pixelSize: 13
+            text: slider.enabled ? Math.round(slider.value*100)+"%" : "—"
         }
     }
 }

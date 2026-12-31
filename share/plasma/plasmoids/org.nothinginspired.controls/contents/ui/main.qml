@@ -11,6 +11,15 @@ PlasmoidItem {
     readonly property bool inPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal ||
                                     Plasmoid.formFactor === PlasmaCore.Types.Vertical
     Plasmoid.icon: "configure"
+    compactRepresentation: MouseArea {
+        implicitWidth: 32; implicitHeight: 32
+        Layout.minimumWidth: 24; Layout.minimumHeight: 24
+        Accessible.name: "Nothing Controls"
+        Accessible.role: Accessible.Button
+        Accessible.onPressAction: root.expanded = !root.expanded
+        onClicked: root.expanded = !root.expanded
+        Glyph { anchors.centerIn: parent; width: Math.min(26,parent.width,parent.height); height: width; source: "configure" }
+    }
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: inPanel ? compactRepresentation : fullRepresentation
     switchWidth: inPanel ? 10000 : 1

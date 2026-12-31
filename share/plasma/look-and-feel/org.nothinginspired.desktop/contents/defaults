@@ -11,8 +11,8 @@ widgetStyle=Breeze
 name=NothingInspired
 
 [KSplash]
-Theme=org.nothinginspired.desktop
-Engine=KSplashQML
+Theme=None
+Engine=None
 
 [Wallpaper]
 Image=NothingOrbit

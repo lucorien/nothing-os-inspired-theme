@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == '0.6.0'
+        assert pkg['KPlugin']['Version'] == '0.6.1'
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -38,8 +38,8 @@ def validate_assets():
     defs = settings(LOOK/'contents/defaults')
     assert defs['kdeglobals][General']['ColorScheme'] == 'NothingRed'
     assert defs['plasmarc][Theme']['name'] == STYLE.name
-    assert defs['KSplash']['Theme'] == LOOK.name
-    assert (LOOK/'contents/splash/Splash.qml').is_file()
+    assert defs['KSplash']['Theme'] == defs['KSplash']['Engine'] == 'None'
+    assert not (LOOK/'contents/splash/Splash.qml').is_file()
     assert (LOOK/'contents/previews/preview.png').is_file()
     wp = SHARE / 'wallpapers' / defs['Wallpaper']['Image'] / 'contents/images'
     for dim in ('3440x1440','2560x1440'):
@@ -110,6 +110,7 @@ def validate_assets():
     script = SHARE/'kwin/scripts/nothingglass'
     assert json.loads((script/'metadata.json').read_text())['KPackageStructure']=='KWin/Script'
     subprocess.run(['node', ROOT/'tests/glass.mjs'],check=True)
+    subprocess.run(['node', ROOT/'tests/preview.mjs'],check=True)
     subprocess.run(['python3', ROOT/'tests/lucent.py'],check=True)
     frames = {'top','bottom','right','left','topleft','topright','bottomleft','bottomright','center'}
     for svg in SHARE.rglob('*.svg'):
@@ -198,7 +199,7 @@ def check_install():
             import shutil
             shutil.copytree(old, data, dirs_exist_ok=True)
             assert 'Old version backup' in run()
-            assert len(list((state/'nothing-inspired').glob('before-0.6.0.*'))) == 1
+            assert len(list((state/'nothing-inspired').glob('before-0.6.1.*'))) == 1
         else:
             run()
         fonts = data/'fonts/NothingGeist'
@@ -266,9 +267,9 @@ const a={id:8,type:'org.kde.plasma.kickoff',readConfig:()=>fs.readFileSync(path,
   }, reloadConfig(){}};
 const widgets=[a,{type:'org.kde.plasma.icontasks', id:12}];
 const p=[{location:'top',id:1,widgets:()=>[{type:a.type,id:7}]},
-         {location:'bottom',id:2,widgets:()=>widgets}];
+         {location:'bottom',id:2,widgets:()=>widgets,addWidget:type=>{const w={type}; widgets.push(w); return w}}];
 if (process.argv[4]!=='org.kde.PlasmaShell.evaluateScript') throw Error('wrong call');
-vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
+vm.runInNewContext(process.argv.at(-1),{panels:()=>p,screenGeometry:()=>({width:3440}),print:console.log});
 ''')
         env.update(PATH=str(commands)+os.pathsep+env['PATH'])
         (base/'theme').write_text('breeze-dark')
@@ -293,7 +294,7 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
         button = base/'button'
         for _ in range(2):
             run('--glass')
-            assert (base/'Theme').read_text() == 'org.nothinginspired.desktop'
+            assert (base/'Theme').read_text() == (base/'Engine').read_text() == 'None'
             assert (base/"strength").read_text() == "8"
             assert (base/'blur').read_text() == 'true'
             assert (base/'glass').read_text() == 'true'
@@ -360,6 +361,11 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
         run('--restore-icons',error=True)
         assert (apps/'nad.desktop').read_bytes() == after+b'# custom\n'
         (apps/'nad.desktop').write_bytes(after)
+        run('--restore-icons')
+        assert 'Lucent panel configured.' in run('--preview')
+        assert (data/'nothing-inspired/Midnight-3440x1440.jpg').read_bytes() == (ROOT/'docs/Midnight.jpg').read_bytes()
+        assert (base/'Engine').read_text() == 'None'
+        assert not (probe/'contents/splash/Splash.qml').exists()
         run('--restore-icons')
         changed.write_text('keep me')
         run('--uninstall',error=True)

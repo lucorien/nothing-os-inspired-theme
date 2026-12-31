@@ -1,16 +1,33 @@
 # Nothing OS Inspired Theme
 
-**0.6.0 Lucent preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
+**0.6.1 Lucent preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
 
 A Nothing OS–inspired desktop for **KDE Plasma 6**, designed with Bazzite in mind. Monochrome icons, translucent panels and a dot-matrix clock pair with two color schemes, Nothing Red and Nothing Ice.
 
-![Nothing Start · Signal](docs/signal-desktop.jpg)
+![Lucent desktop concept with Start and quick controls](docs/lucent-desktop.webp)
 
-_Nothing Start and Nothing Controls rendered from QML with sample data and an illustrative panel._
+*Design concept. Both popups are shown together for comparison. Plasma may close one when the other opens.*
 
-## Lucent · 0.6.0
+## Get the preview layout
 
-Run `bash install.sh --glass` in your Plasma session, then sign out and in. Open **Edit Mode → Add Widgets** and drag **Nothing Controls** onto the panel beside the tray. Click its icon to open quick settings. The installer preserves your existing layout. A desktop instance keeps the focus timer.
+From this checkout in a KDE Plasma desktop session, run as your regular user:
+
+```bash
+git pull --ff-only
+bash install.sh --preview
+```
+
+Sign out and back in. If you still use Kickoff, right-click its icon and select **Show Alternatives → Nothing Start**. The installer keeps existing launchers, pinned apps and favorites. It adds Nothing Controls before the system tray if missing. For multiple bottom panels, configure the desired panel manually.
+
+This preset runs `--fix` and `--glass`, changes the desktop wallpaper to [Midnight, 3440 × 1440](docs/Midnight.jpg) and targets one bottom panel (centered, floating, translucent, 52 logical pixels high and 79% wide). Midnight is a clean reconstruction of the concept background. The preset does not back up panel geometry or wallpaper. To keep both unchanged, use `bash install.sh --glass` instead.
+
+## Widgets rendered from the shipped QML
+
+![Nothing Start and Nothing Controls with sample states](docs/widgets.webp)
+
+*Offscreen Qt render with sample favorites, media and device states, without KWin blur. Your applications, accent, scaling and connected devices determine the result. This is not a live Bazzite capture.*
+
+## Lucent · 0.6.1
 
 The panel includes Wi-Fi, Bluetooth, Do Not Disturb, mute, audio and display settings, a shutdown prompt, volume, first available display brightness and an MPRIS player with cover-based color. A radio button changes device state and can disconnect active devices. The grid opens network settings and the sliders icon opens Bluetooth settings. Unavailable integrations fall back to settings or disabled controls. Plasma private QML modules vary by distribution. Brightness requires a display recognized by PowerDevil. The Start tab now uses white and black independently of the desktop accent.
 
@@ -18,15 +35,15 @@ Right-click a Nothing Start app to see the new favorites menu. Kvantum menus use
 
 Compact Start tabs, transparent inactive Dolphin tabs and a softer address field. The glass installer caps KWin blur strength at 8 across the desktop and keeps lower values. Use `--no-glass` to restore managed settings. Dolphin reads the KDE accent first and falls back to the selection color. For a fixed blue accent, run `plasma-apply-colorscheme --accent-color '#328BFF'` before `--glass`. This turns off wallpaper-derived accent selection. For automatic colors use the Colors KCM instead.
 
-Run `bash install.sh --glass` to enable the translucent desktop and Signal startup splash. Use `--no-glass` to restore managed splash settings. The desktop wallpaper stays unchanged.
+The Signal startup animation has been removed. The glass and apply modes disable the Plasma splash after login. This does not change the bootloader, Plymouth or login screen.
 
 Run `bash install.sh --login` separately. Choose the printed image in the KDE login settings and apply it. The system controls authentication and may request administrator authorization. ImageMagick adds a static frosted center to Signal. Without it, use the original wallpaper. The login manager must allow custom backgrounds. You can also use this image in Screen Locking settings.
 
-Choose **System Settings → Colors & Themes → Colors** and select an accent from the wallpaper or pick a custom color. Nothing Start and Plasma task indicators follow the system highlight. Signal and Orbit wallpaper packages suggest red, their White variants suggest silver. For standalone images Plasma extracts the color. The installer preserves your current accent and panel layout.
+Choose **System Settings → Colors & Themes → Colors** and select an accent from the wallpaper or pick a custom color. Nothing Start and Plasma task indicators follow the system highlight. Signal and Orbit wallpaper packages suggest red, their White variants suggest silver. For standalone images Plasma extracts the color. The glass-only option preserves your current accent and panel layout.
 
 Use a floating, translucent Plasma panel and the standard task manager for the intended effect. With Kvantum, rerun `bash install.sh --glass` after changing accents and restart Dolphin. The local profile samples KDE selection colors at install time and draws its own rounded tabs, buttons, flat toolbar and scrollbars. Window opacity reduction is set to 36%. To reassign the saved 0.5.4 profile, run `bash install.sh --previous-glass` and restart Dolphin. Native tabs, window decorations and Places indicators can differ from the concept.
 
-## Previous preview · 0.4.0
+## Desktop timer and typography
 
 Inspired by [Nothing OS 5.0](https://pl.nothing.tech/nothing-os), this update adds a translucent desktop widget, lighter Plasma surfaces, Geist typography and subtle hover animations. New Nothing Start instances follow the KDE accent by default. Existing preferences are preserved.
 
@@ -126,6 +143,7 @@ Choose one command. Installation is local and offline. The installer uses Bash, 
 
 | Command | Result |
 | --- | --- |
+| `bash install.sh --preview` | Apply Midnight, the bottom panel layout, icons and glass. |
 | `bash install.sh --glass` | Upgrade without changing the wallpaper or the selected launcher. Enable blur. |
 | `bash install.sh --apply` | Install the global theme, select the 3440 × 1440 Orbit wallpaper and enable the glass and icon options. |
 | `bash install.sh --apply-16x9` | Apply with the 2560 × 1440 wallpaper. |
@@ -145,7 +163,7 @@ Add **Nothing Dot Clock** via the desktop widget picker. Click for a calendar an
 
 ## Compatibility and recovery
 
-- Upgrades recognize original 0.2.0–0.2.3 through 0.5.4 components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.6.0.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
+- Upgrades recognize original 0.2.0–0.2.3 through 0.6.0 components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.6.1.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
 - Nothing Mono inherits network indicators from Breeze. The legacy [network repair](fix-network-icon.sh) is only needed on 0.2.0–0.2.2 installations that have not been upgraded.
 - The separate icon repair helper checks known app names and desktop entries. It can replace an absolute icon path in a local shortcut or create a per-user copy of a system or Flatpak launcher. Local copies may mask later updates. Use `--restore-icons` and then `--fix` to refresh them. The original files and button settings are recorded under `$XDG_STATE_HOME/nothing-inspired/icons`. Later user edits are preserved. Unknown programs and tray icons can supply their own artwork.
 - To uninstall, select Kickoff again, remove the controls widget, clock and any remaining Nothing Start widget, then choose another global theme, desktop and lock wallpaper. Run `bash install.sh --uninstall` from the installed release. This disables the window script when active, restores managed icon overrides and moves matching components to the recovery directory. Manually selected preferences must be restored separately.
