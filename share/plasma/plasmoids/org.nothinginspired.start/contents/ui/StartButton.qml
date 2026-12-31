@@ -3,6 +3,7 @@ import org.kde.kirigami as Kirigami
 
 MouseArea {
     id: button
+    PanelHighlights { anchors.fill: parent }
     implicitWidth: 32
     implicitHeight: 32
     property string iconName: "nothing-start-classic"

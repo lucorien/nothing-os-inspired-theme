@@ -60,7 +60,7 @@
 <rect x="36" y="82" width="5" height="2" id="east-normal-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="5" height="2" id="east-normal-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="east-normal-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(0 112)"><g id="focus-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="0.8"/></g>
+<g transform="translate(0 112)"><g id="focus-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="focus-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="focus-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="42.5" r="2.25" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1"/></g>
 <g id="focus-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -74,7 +74,7 @@
 <rect x="36" y="82" width="7" height="2" id="focus-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="7" height="2" id="focus-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="focus-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(80 112)"><g id="north-focus-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="0.8"/></g>
+<g transform="translate(80 112)"><g id="north-focus-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-focus-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="11.5" r="2.25" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1"/></g>
 <g id="north-focus-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-focus-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -88,7 +88,7 @@
 <rect x="36" y="82" width="7" height="2" id="north-focus-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="7" height="2" id="north-focus-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="north-focus-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(160 112)"><g id="west-focus-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="0.8"/></g>
+<g transform="translate(160 112)"><g id="west-focus-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-focus-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-focus-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-focus-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="9.5" cy="27" r="2.25" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1"/></g>
@@ -102,7 +102,7 @@
 <rect x="36" y="82" width="5" height="2" id="west-focus-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="5" height="2" id="west-focus-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="west-focus-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(240 112)"><g id="east-focus-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="0.8"/></g>
+<g transform="translate(240 112)"><g id="east-focus-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="east-focus-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="east-focus-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="east-focus-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -172,7 +172,7 @@
 <rect x="36" y="82" width="5" height="2" id="east-minimized-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="5" height="2" id="east-minimized-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="east-minimized-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(0 336)"><g id="hover-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="1"/></g>
+<g transform="translate(0 336)"><g id="hover-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="hover-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="hover-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="hover-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -186,7 +186,7 @@
 <rect x="36" y="82" width="7" height="2" id="hover-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="7" height="2" id="hover-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="hover-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(80 336)"><g id="north-hover-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="1"/></g>
+<g transform="translate(80 336)"><g id="north-hover-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-hover-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-hover-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-hover-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -200,7 +200,7 @@
 <rect x="36" y="82" width="7" height="2" id="north-hover-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="7" height="2" id="north-hover-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="north-hover-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(160 336)"><g id="west-hover-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="1"/></g>
+<g transform="translate(160 336)"><g id="west-hover-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-hover-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-hover-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-hover-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -214,7 +214,7 @@
 <rect x="36" y="82" width="5" height="2" id="west-hover-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="5" height="2" id="west-hover-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="west-hover-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(240 336)"><g id="east-hover-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="1"/></g>
+<g transform="translate(240 336)"><g id="east-hover-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="east-hover-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="east-hover-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="east-hover-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -228,7 +228,7 @@
 <rect x="36" y="82" width="5" height="2" id="east-hover-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="5" height="2" id="east-hover-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="east-hover-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(0 448)"><g id="attention-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="0.92"/></g>
+<g transform="translate(0 448)"><g id="attention-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="attention-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="attention-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="42.5" r="2.25" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1"/></g>
 <g id="attention-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -242,7 +242,7 @@
 <rect x="36" y="82" width="7" height="2" id="attention-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="7" height="2" id="attention-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="attention-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(80 448)"><g id="north-attention-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="0.92"/></g>
+<g transform="translate(80 448)"><g id="north-attention-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-attention-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="11.5" r="2.25" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1"/></g>
 <g id="north-attention-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-attention-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -256,7 +256,7 @@
 <rect x="36" y="82" width="7" height="2" id="north-attention-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="7" height="2" id="north-attention-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="north-attention-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(160 448)"><g id="west-attention-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="0.92"/></g>
+<g transform="translate(160 448)"><g id="west-attention-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-attention-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-attention-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-attention-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="9.5" cy="27" r="2.25" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1"/></g>
@@ -270,7 +270,7 @@
 <rect x="36" y="82" width="5" height="2" id="west-attention-hint-left-margin" fill="#e32c32"/>
 <rect x="51" y="82" width="5" height="2" id="west-attention-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="west-attention-hint-stretch-borders" fill="#e32c32"/></g>
-<g transform="translate(240 448)"><g id="east-attention-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/><circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="0.92"/></g>
+<g transform="translate(240 448)"><g id="east-attention-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="east-attention-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="east-attention-bottom"><rect x="13" y="39" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="east-attention-left"><rect x="6" y="15" width="7" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>

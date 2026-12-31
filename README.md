@@ -106,7 +106,7 @@ The links below open the upscaled **4K UHD** images and separately framed **3440
 
 [![Nothing Mono · all 135 icons, including 36 Flathub additions](docs/mono.svg)](docs/mono.svg)
 
-[36 new application icons](share/icons/NothingMono/flathub.json) include Bottles, Prism Launcher, ProtonUp-Qt, qBittorrent, Nextcloud, Sunshine, Moonlight and LocalSend. Nothing Start matches Flatpak desktop IDs and common names. Hover and keyboard selection fade the circular background to blue while keeping the symbol white. Start and session buttons use the same 170 ms transition. The task manager controls its own animation timing. Individual game artwork is unchanged.
+[36 new application icons](share/icons/NothingMono/flathub.json) include Bottles, Prism Launcher, ProtonUp-Qt, qBittorrent, Nextcloud, Sunshine, Moonlight and LocalSend. Nothing Start matches Flatpak desktop IDs and common names. Hover and keyboard selection fade the circular background to blue while keeping the symbol white. Start and session buttons use the same 170 ms transition. Nothing Start 0.7.12 adds round highlights to the Plasma Icons-only Task Manager on the same panel. Hover shows a white symbol on blue, overriding the active window’s black symbol on white. This depends on Plasma’s task delegate structure. Unsupported layouts keep the normal icon and running dots. Individual game artwork is unchanged.
 
 ## Original game icons
 
@@ -144,7 +144,7 @@ This option updates the files, sets the Plasma style and enables blur as describ
 
 ## Nothing Start
 
-Nothing Start 0.7.11 uses four columns with 40 px icons and three visible rows at the default size. The header shows the account name and a rounded search field with a thin blue focus outline. The two tabs show favorites and the flat list of installed applications. Typing searches all applications. Press Enter to open a result or use Down and the arrow keys to navigate. Escape clears a search or dismisses the menu. Right-click an application or press Shift+F10 to pin or unpin it. The launcher uses the Plasma favorites model. Ordering can change between launchers. No personal application list is bundled.
+Nothing Start 0.7.12 uses four columns with 40 px icons and three visible rows at the default size. The header shows the account name and a rounded search field with a thin blue focus outline. The two tabs show favorites and the flat list of installed applications. Typing searches all applications. Press Enter to open a result or use Down and the arrow keys to navigate. Escape clears a search or dismisses the menu. Right-click an application or press Shift+F10 to pin or unpin it. The launcher uses the Plasma favorites model. Ordering can change between launchers. No personal application list is bundled.
 
 Sleep, restart and shut down are displayed when the session supports them. Logout, restart and shutdown request KDE's confirmation prompt. There are no category or Places sidebars. The optional menu uses Plasma's private Kicker and session APIs, which can vary between releases. If it fails to load, select the standard Application Launcher again and keep the Plasma style.
 

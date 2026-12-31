@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == {'NothingInspired':'0.7.11', 'org.nothinginspired.start':'0.7.11', 'org.nothinginspired.monitor':'0.7.5'}.get(path.parent.name,'0.7.0')
+        assert pkg['KPlugin']['Version'] == {'NothingInspired':'0.7.12', 'org.nothinginspired.start':'0.7.12', 'org.nothinginspired.monitor':'0.7.5'}.get(path.parent.name,'0.7.0')
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -132,7 +132,7 @@ def validate_assets():
                             for state in ("focus", "normal", "minimized", "attention", "hover", "progress")]
                 for side, edge in [("", "bottom"), ("north-", "top"), ("west-", "left"), ("east-", "right")]:
                     for state in ("hover","focus"):
-                        assert tree.find(f".//*[@id='{side}{state}-center']/{{*}}circle").get("fill") == "#328bff"
+                        assert tree.find(f".//*[@id='{side}{state}-center']/{{*}}circle") is None
                     for state in ("focus", "normal", "minimized", "attention"):
                         dot = tree.find(f".//*[@id='{side}{state}-{edge}']/{{*}}circle")
                         assert dot.get("class") == ("ColorScheme-Highlight" if state in ("focus","attention") else "ColorScheme-Text")
