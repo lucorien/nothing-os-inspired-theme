@@ -179,7 +179,7 @@ def check_install():
                                cwd=tmp, capture_output=True, text=True)
             assert bool(r.returncode) == error, (args,r.stdout,r.stderr)
             return r.stdout
-        assert len(run('--dry-run').splitlines()) == 14
+        assert len(run('--dry-run').splitlines()) == 17
         assert not data.exists()
         probe = data/'plasma/look-and-feel'/LOOK.name
         probe.mkdir(parents=True)
@@ -201,6 +201,26 @@ def check_install():
             assert len(list((state/'nothing-inspired').glob('before-0.5.3.*'))) == 1
         else:
             run()
+        fonts = data/'fonts/NothingGeist'
+        cache = fonts/'.uuid'
+        cache.write_text('leave me')
+        run('--dry-run')
+        regular = fonts/'Geist-Regular.ttf'
+        original = regular.read_bytes()
+        regular.unlink()
+        run()
+        assert regular.read_bytes() == original
+        regular.write_bytes(b'local font')
+        run('--dry-run', error=True)
+        run('--repair')
+        assert regular.read_bytes() == original
+        assert any(p.read_bytes() == b'local font' for p in state.rglob(regular.name))
+        assert cache.read_text() == 'leave me'
+        regular.unlink()
+        regular.symlink_to(cache)
+        run('--repair', error=True)
+        regular.unlink()
+        regular.write_bytes(original)
         assert not (data/'icons/NothingMono/scalable/places/network.svg').exists()
         assert 'Installed ' not in run()
         for src in SHARE.rglob('*'):
@@ -346,6 +366,8 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
         assert (data/'color-schemes/NothingRed.colors').exists()
         changed.unlink()
         run('--uninstall')
+        assert cache.read_text() == 'leave me'
+        assert not regular.exists()
         assert not probe.exists()
         assert (base/'glass').read_text() == 'false'
         assert len(list(state.rglob('NothingRed.colors'))) == 1

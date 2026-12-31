@@ -54,7 +54,11 @@ items=(
     plasma/desktoptheme/NothingInspired
     plasma/plasmoids/org.nothinginspired.clock
     plasma/plasmoids/org.nothinginspired.controls
-    fonts/NothingGeist
+    # Manage only shipped files. Leave font caches and user additions alone.
+    fonts/NothingGeist/Geist-Regular.ttf
+    fonts/NothingGeist/Geist-Medium.ttf
+    fonts/NothingGeist/Geist-SemiBold.ttf
+    fonts/NothingGeist/OFL.txt
     plasma/plasmoids/org.nothinginspired.start
     kwin/scripts/nothingglass
     wallpapers/NothingOrbit
@@ -143,6 +147,11 @@ old_release() {
 }
 # Validate all destinations before writing any package.
 for item in "${items[@]}"; do
+    if [[ "$item" == fonts/NothingGeist/* ]]; then
+        dir="$data/fonts/NothingGeist"
+        [[ ! -L "$dir" && ( ! -e "$dir" || -d "$dir" ) ]] || stop "Unsafe font directory. $dir"
+        [[ ! -e "$data/$item" || -f "$data/$item" ]] || stop "Expected a font package file. $data/$item"
+    fi
     from="$src/$item"
     to="$data/$item"
     [[ -e "$from" && ! -L "$from" ]] || stop "Missing component. Extract the whole archive first. $from"
