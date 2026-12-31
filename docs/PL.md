@@ -8,6 +8,8 @@
 
 ## Nothing Settings i Nothing Monitor
 
+Polecenie `bash install.sh --settings frameless` wyłącza ramki KWin i obrys Breeze na całym pulpicie. Pasek tytułu i jego przyciski pozostają bez zmian. Przywracanie wykonasz przez `bash install.sh --settings restore-borders`. Aplikacje z własnymi dekoracjami mogą nadal rysować krawędzie.
+
 `bash install.sh --check` pokazuje zależności. `bash install.sh --settings` otwiera menu KDialog. Bez KDialog wpisz np. `bash install.sh --settings panel 48`. Dostępne opcje to panel i popup (0–75% przezroczystości), dolphin (0–65% z Kvantum Qt 6) oraz blur (1–15, globalnie w KWin). Każda zmiana uruchamia instalację szkła. Po zmianach zaloguj się ponownie.
 
 `bash install.sh --settings undo` przywraca poprzedni profil wyglądu, a `bash install.sh --settings reset` ustawienia domyślne. Kolor akcentu KDE zmienia się osobno. Własne style pozostają na liście stylów Plasmy. Przy wymianie komponentów instalator zapisuje też kopie konfiguracji do ręcznego odzyskania w katalogu kopii zapasowej.

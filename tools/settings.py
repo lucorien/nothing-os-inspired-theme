@@ -93,7 +93,7 @@ def main(args):
             raise ValueError('KDialog unavailable. Use --settings panel 42, popup 45, dolphin 36 or blur 8.')
         labels = ['Panel transparency %','Plasma popup transparency %','Dolphin transparency %','Blur strength']
         options = [v for k,label in zip(limits,labels) for v in (k,f'{label}   ·   {old.get(k, limits[k][0])}')]
-        key = dialog('--menu','Appearance',*options,'colors','KDE accent and colors','reset','Use defaults','undo','Previous appearance','check','System check')
+        key = dialog('--menu','Appearance',*options,'frameless','Hide window borders (keep title bars)','restore-borders','Restore window borders','colors','KDE accent and colors','reset','Use defaults','undo','Previous appearance','check','System check')
         if key == 'colors':
             sp.run(['kcmshell6','kcm_colors'],check=True)
             return
@@ -104,6 +104,9 @@ def main(args):
         if key in limits:
             default,lo,hi = limits[key]
             args.append(dialog('--inputbox',f'{key} ({lo}–{hi})',str(old.get(key,default))))
+    if args in (['frameless'], ['restore-borders']):
+        import borders
+        return borders.apply(args == ['restore-borders'])
     if args == ['reset']:
         new = {}
     elif args == ['undo'] and previous.exists():

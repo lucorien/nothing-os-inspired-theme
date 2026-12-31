@@ -29,3 +29,27 @@ with tempfile.TemporaryDirectory() as tmp:
             continue
         raise AssertionError(bad)
     print('Appearance checks passed')
+
+    import borders
+    borders.backup = Path(tmp)/'borders.json'
+    borders.refresh = lambda: None
+    original = {borders.fields[0][0]:'true', borders.fields[1][0]:'Normal',
+                ('kwinrc','org.kde.kdecoration2','ButtonsOnRight'):'IAX'}
+    config = original.copy()
+    borders.read = lambda k: config.get(k, frost.missing)
+    def write(k,v):
+        if v == frost.missing:
+            config.pop(k,None)
+        else:
+            config[k] = v
+    borders.write = write
+    s.main(['frameless'])
+    s.main(['frameless'])
+    assert config == {**original, **dict(borders.fields)}
+    s.main(['restore-borders'])
+    assert config == original
+    s.main(['frameless'])
+    config[borders.fields[1][0]] = 'Tiny'
+    s.main(['restore-borders'])
+    assert config[borders.fields[1][0]] == 'Tiny'
+    print('Border settings and restore passed')

@@ -10,6 +10,8 @@ A Nothing OS–inspired desktop for **KDE Plasma 6**, designed with Bazzite in m
 
 ## Nothing Settings and Monitor
 
+Run `bash install.sh --settings frameless` to remove KWin frame margins and the Breeze outline across the desktop. Title bars and button layouts stay intact. Use `bash install.sh --settings restore-borders` to undo. Client-side decorations and other themes may draw their own edges.
+
 Run `bash install.sh --check` for a dependency report and `bash install.sh --settings` for the KDialog menu. Without KDialog, use these examples one at a time.
 
 ```bash
