@@ -21,13 +21,13 @@ Window {
     Timer {
         interval: 100; running: true
         onTriggered: {
-            if (line.visible || !Qt.colorEqual(button.ink,button.containsMouse ? "#328bff" : "white")) return Qt.exit(1)
+            if (line.visible || !Qt.colorEqual(button.ink,"white")) return Qt.exit(1)
             button.clicked(null)
-            if (!Qt.colorEqual(button.ink,"#328bff")) return Qt.exit(1)
+            if (!Qt.colorEqual(button.ink,"white") || !Qt.colorEqual(button.discColor,"#1765d0")) return Qt.exit(1)
             button.iconName = "/icons/nothing-menu.svg"
             if (!button.dots) return Qt.exit(1)
             button.toggle()
-            if (!Qt.colorEqual(button.ink,button.containsMouse ? "#328bff" : "white")) return Qt.exit(1)
+            if (!Qt.colorEqual(button.ink,"white")) return Qt.exit(1)
             console.log("StartButton passed")
             Qt.quit()
         }

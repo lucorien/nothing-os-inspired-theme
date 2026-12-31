@@ -93,14 +93,16 @@ const sides = ["bottom","top","left","right"]
 const tasks = states.flatMap((state,row) => sides.map((edge,col) => {
     const prefix = ["","north-","west-","east-"][col]+state+"-"
     const active = state==="focus" || state==="attention" || state==="progress"
-    const fill = style(active?"Highlight":"Text",
-        ({hover:0.14,progress:0.28,attention:0.24,focus:0.08})[state] ?? 0)
+    const fill = style("Highlight",state==="progress" ? 0.28 : 0)
+    const alpha = ({hover:1, focus:0.80, attention:0.92})[state]
+    const disc = alpha ? '<circle cx="25" cy="27" r="12" fill="#328bff" fill-opacity="'+alpha+'"/>' : ""
     const horizontal = col<2
     const x = horizontal ? 25 : col===2 ? 9.5 : 40.5
     const y = horizontal ? (col===0 ? 42.5 : 11.5) : 27
     const dot = state==="progress" || state==="hover" ? "" :
         '<circle cx="'+x+'" cy="'+y+'" r="2.25" '+style(active?"Highlight":"Text",state==="minimized"?0.48:1)+'/>'
     const body = frame(prefix,6,7,horizontal?7:5,horizontal?5:7,fill,0)
+        .replace(new RegExp('(<g id="'+prefix+'center">.*?)(</g>)'), '$1'+disc+'$2')
         .replace(new RegExp('(<g id="'+prefix+edge+'">.*?)(</g>)'), '$1'+dot+'$2')
     return '<g transform="translate('+col*80+' '+row*112+')">'+body+'</g>'
 })).join("\n")

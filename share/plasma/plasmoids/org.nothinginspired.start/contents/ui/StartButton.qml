@@ -10,7 +10,8 @@ MouseArea {
     signal toggle()
     readonly property string keyName: iconName.split("/").pop().replace(/\.svg$/, "")
     readonly property bool dots: keyName === "nothing-menu"
-    readonly property color ink: opened || pressed || containsMouse ? "#328bff" : "#ffffff"
+    readonly property color ink: "#ffffff"
+    readonly property color discColor: pressed ? "#114a9a" : opened || containsMouse ? "#1765d0" : "#8509090b"
     // Plasma reparents the compact item into its own focus scope.
     readonly property Item feedback: {
         for (let node = parent; node; node = node.parent) {
@@ -45,7 +46,8 @@ MouseArea {
         width: Math.min(parent.width, parent.height)
         height: width
         radius: width / 2
-        color: "#8509090b"
+        color: button.discColor
+        Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
         visible: button.dots || button.keyName === "nothing-start-classic"
         Repeater {
             model: button.dots ? 9 : 4

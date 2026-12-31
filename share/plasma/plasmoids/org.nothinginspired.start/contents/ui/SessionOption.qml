@@ -5,7 +5,7 @@ import QtQuick.Controls.Basic as Controls
 Controls.MenuItem {
     id: option
     required property string symbol
-    readonly property color accent: Kirigami.Theme.highlightColor
+    readonly property color accent: "#328bff"
     implicitHeight: 40
     leftPadding: 12
     rightPadding: 12
@@ -31,8 +31,8 @@ Controls.MenuItem {
     }
     background: Rectangle {
         radius: 11
-        color: option.down || option.highlighted || option.hovered
-               ? Qt.rgba(option.accent.r, option.accent.g, option.accent.b, option.down ? 0.42 : 0.26) : "transparent"
+        color: option.down ? "#114a9a" : option.highlighted || option.hovered || option.visualFocus ? "#1765d0" : "transparent"
+        Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
         border.color: option.visualFocus ? option.accent : "transparent"
     }
 }

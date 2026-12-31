@@ -15,11 +15,10 @@ Controls.AbstractButton {
     Accessible.name: text
     background: Rectangle {
         radius: height / 2
-        color: button.down ? "#48ffffff" : button.selected ? "#ffffff" :
-            button.hovered ? "#32ffffff" : button.prominent ? "#28ffffff" : "transparent"
-        border.color: button.visualFocus ? Kirigami.Theme.highlightColor : "transparent"
+        color: button.down ? "#114a9a" : button.hovered || button.visualFocus || button.selected ? "#1765d0" : "transparent"
+        border.color: button.visualFocus ? "#328bff" : "transparent"
         border.width: 2
-        Behavior on color { ColorAnimation { duration: 100 } }
+        Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
     }
     contentItem: Item {
         implicitWidth: body.implicitWidth
@@ -39,7 +38,7 @@ Controls.AbstractButton {
                 text: button.text
                 font.family: "Geist"; font.pixelSize: button.textSize
                 font.weight: button.selected ? Font.DemiBold : Font.Medium
-                color: button.selected && !button.down ? "#111111" : "#f7f7f8"
+                color: "#ffffff"
             }
         }
     }

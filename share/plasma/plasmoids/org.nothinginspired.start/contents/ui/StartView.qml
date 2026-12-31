@@ -248,31 +248,34 @@ FocusScope {
                     width: parent.width * 0.965
                     height: width
                     radius: width / 2
-                    visible: view.adaptiveIcons
-                    color: view.disc
-                    border.color: "#44ffffff"
-                    Behavior on color { ColorAnimation { duration: 220 } }
+                    visible: view.adaptiveIcons || activeIcon.status !== Image.Ready
+                    color: cell.indicated && activeIcon.status !== Image.Ready
+                        ? (localAsset.visible ? "#328bff" : "#1765d0")
+                        : view.adaptiveIcons ? view.disc : "transparent"
+                    border.color: view.adaptiveIcons ? "#44ffffff" : "transparent"
+                    Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
                 }
                 Image {
                     id: localAsset
                     anchors.fill: parent
-                    visible: status === Image.Ready && !activeIcon.visible
+                    visible: status === Image.Ready
                     mipmap: true
                     source: cell.customIcon ? Qt.resolvedUrl("../images/" + cell.customIcon + (cell.flatpakIcon ? ".svg" : ".png")) : ""
                 }
                 Image {
                     id: activeIcon
                     anchors.fill: parent
-                    visible: cell.indicated && status === Image.Ready
-                    source: cell.customIcon && cell.indicated ? Qt.resolvedUrl("../active/" + cell.customIcon + ".svg") : ""
+                    opacity: cell.indicated && status === Image.Ready ? 1 : 0
+                    Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
+                    source: cell.customIcon ? Qt.resolvedUrl("../active/" + cell.customIcon + ".svg") : ""
                     sourceSize.width: 144
                     mipmap: true
                 }
                 Kirigami.Icon {
                     anchors.fill: parent
                     anchors.margins: view.adaptiveIcons ? Math.round(logo.width * 0.14) : 0
-                    visible: !localAsset.visible && !activeIcon.visible
-                    color: cell.indicated ? "#328bff" : "#ffffff"
+                    visible: !localAsset.visible
+                    color: "#ffffff"
                     source: visible ? cell.modelData.glyph : ""
                 }
             }
@@ -358,8 +361,9 @@ FocusScope {
                 Keys.onUpPressed: actions.open()
                 background: Rectangle {
                     radius: 20
-                    color: more.down || actions.visible ? "#38ffffff" : more.hovered ? "#2effffff" : "#17ffffff"
-                    border.color: more.visualFocus ? view.accent : "#40ffffff"
+                    color: more.down ? "#114a9a" : actions.visible || more.visualFocus || more.hovered ? "#1765d0" : "#17ffffff"
+                    Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
+                    border.color: more.visualFocus ? "#328bff" : "#40ffffff"
                 }
                 contentItem: Item {
                     Image {

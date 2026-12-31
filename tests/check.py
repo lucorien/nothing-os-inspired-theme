@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == {'NothingInspired':'0.7.4', 'org.nothinginspired.start':'0.7.10', 'org.nothinginspired.monitor':'0.7.5'}.get(path.parent.name,'0.7.0')
+        assert pkg['KPlugin']['Version'] == {'NothingInspired':'0.7.11', 'org.nothinginspired.start':'0.7.11', 'org.nothinginspired.monitor':'0.7.5'}.get(path.parent.name,'0.7.0')
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -78,7 +78,7 @@ def validate_assets():
         art = (app_icons/(app+'.svg')).read_text()
         assert art == (app_icons/(alias+'.svg')).read_text() == (launcher/'images'/(alias+'.svg')).read_text()
         blue = (launcher/'active'/(alias+'.svg')).read_text()
-        assert '#328bff' in blue and blue.replace('#328bff','#ffffff') == art
+        assert '#1765d0' in blue and blue.split('/>',1)[1] == art.split('/>',1)[1]
     assert not list(app_icons.glob('steam_icon_[1-9]*.svg'))
     assert not (app_icons/'silver-palace.svg').exists()
     assert icon_config['Icon Theme']['Inherits'].split(',')[0] == 'NothingGameArt'
@@ -131,6 +131,8 @@ def validate_assets():
                 prefixes = [side + state + "-" for side in ("", "north-", "west-", "east-")
                             for state in ("focus", "normal", "minimized", "attention", "hover", "progress")]
                 for side, edge in [("", "bottom"), ("north-", "top"), ("west-", "left"), ("east-", "right")]:
+                    for state in ("hover","focus"):
+                        assert tree.find(f".//*[@id='{side}{state}-center']/{{*}}circle").get("fill") == "#328bff"
                     for state in ("focus", "normal", "minimized", "attention"):
                         dot = tree.find(f".//*[@id='{side}{state}-{edge}']/{{*}}circle")
                         assert dot.get("class") == ("ColorScheme-Highlight" if state in ("focus","attention") else "ColorScheme-Text")
