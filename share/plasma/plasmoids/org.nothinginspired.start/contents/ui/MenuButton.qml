@@ -6,7 +6,6 @@ Controls.AbstractButton {
     id: button
     property string symbol: ""
     property bool selected: false
-    property bool badge: false
     property bool prominent: false
     property real textSize: 14
     hoverEnabled: true
@@ -29,11 +28,6 @@ Controls.AbstractButton {
             id: body
             anchors.centerIn: parent
             spacing: 8
-            Rectangle {
-                visible: button.badge && button.selected
-                width: 7; height: 7; radius: 4; color: "#161616"; opacity: 0.8
-                anchors.verticalCenter: parent.verticalCenter
-            }
             Image {
                 visible: button.symbol !== ""
                 source: visible ? Qt.resolvedUrl("../images/" + button.symbol + ".png") : ""

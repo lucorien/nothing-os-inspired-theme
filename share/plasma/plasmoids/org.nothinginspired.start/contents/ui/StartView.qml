@@ -119,10 +119,10 @@ FocusScope {
             placeholderText: view.polish ? "Szukaj aplikacji" : "Search applications"
             Accessible.name: placeholderText
             selectByMouse: true
-            selectionColor: view.accent; selectedTextColor: Kirigami.Theme.highlightedTextColor
+            selectionColor: "#dedede"; selectedTextColor: "#101010"
             background: Rectangle {
                 radius: height / 2; color: "#42040406"
-                border.color: search.activeFocus ? view.accent : "#34ffffff"
+                border.color: search.activeFocus ? "#65ffffff" : "#34ffffff"
                 Image {
                     source: "../images/search.png"; width: 18; height: 18; sourceSize: Qt.size(36,36)
                     anchors { left: parent.left; leftMargin: 15; verticalCenter: parent.verticalCenter }
@@ -153,14 +153,14 @@ FocusScope {
             objectName: "favorites"
             x: 4; y: 4; height: 38; width: Math.min(implicitWidth + 10, parent.width * 0.40)
             text: view.polish ? "Ulubione" : "Favorites"
-            badge: true; selected: view.inFavorites
+            selected: view.inFavorites
             onClicked: view.choose(false)
         }
         MenuButton {
             objectName: "all"
             x: favoriteTab.x + favoriteTab.width + 10; y: 4; height: 38; width: Math.min(implicitWidth + 10, parent.width - x - 4)
             text: view.polish ? "Wszystkie aplikacje" : "All applications"
-            badge: true; selected: !view.inFavorites
+            selected: !view.inFavorites
             onClicked: view.choose(true)
         }
     }
