@@ -9,9 +9,9 @@ FocusScope {
     property bool adaptiveIcons: true
     readonly property color accent: Kirigami.Theme.highlightColor
     // Keep a dark base even for bright accents. The monochrome PNG adds a smoke layer.
-    readonly property color disc: Qt.rgba(0.055 + accent.r * 0.22,
-                                           0.055 + accent.g * 0.22,
-                                           0.055 + accent.b * 0.22, 0.78)
+    readonly property color disc: Qt.rgba(0.055 + accent.r * 0.10,
+                                           0.055 + accent.g * 0.10,
+                                           0.055 + accent.b * 0.10, 0.57)
     property string userName: ""
     property var favorites: []
     property var applications: []
@@ -117,10 +117,10 @@ FocusScope {
             placeholderText: view.polish ? "Szukaj aplikacji" : "Search applications"
             Accessible.name: placeholderText
             selectByMouse: true
-            selectionColor: "#737376"; selectedTextColor: "white"
+            selectionColor: view.accent; selectedTextColor: Kirigami.Theme.highlightedTextColor
             background: Rectangle {
                 radius: height / 2; color: "#59040406"
-                border.color: search.activeFocus ? "#6dffffff" : "#34ffffff"
+                border.color: search.activeFocus ? view.accent : "#34ffffff"
                 Image {
                     source: "../images/search.png"; width: 18; height: 18; sourceSize: Qt.size(36,36)
                     anchors { left: parent.left; leftMargin: 15; verticalCenter: parent.verticalCenter }
@@ -145,7 +145,7 @@ FocusScope {
     Rectangle {
         id: tabs
         anchors { top: top.bottom; topMargin: 16; left: top.left; right: top.right }
-        height: 46; radius: 23; color: "#50030306"; border.color: "#1dffffff"
+        height: 46; color: "transparent"
         MenuButton {
             objectName: "favorites"
             x: 4; y: 4; height: 38; width: (parent.width-12) / 2
@@ -165,9 +165,9 @@ FocusScope {
         id: grid
         objectName: "appGrid"
         anchors { top: tabs.bottom; topMargin: 11; bottom: footer.top; bottomMargin: 10; left: parent.left; right: parent.right; leftMargin: 10; rightMargin: 10 }
-        property int columns: Math.max(4, Math.floor(width / 112))
+        property int columns: Math.max(4, Math.floor(width / 132))
         cellWidth: width / columns
-        cellHeight: Math.max(102, Math.floor(height/3))
+        cellHeight: Math.max(102, Math.floor(height/(view.inFavorites && grid.count <= 2 * columns ? 2 : 3)))
         clip: true
         keyNavigationWraps: false
         boundsBehavior: Flickable.StopAtBounds
@@ -201,13 +201,13 @@ FocusScope {
                 anchors.fill: parent; anchors.margins: 3; radius: 17
                 color: pointer.pressed ? "#40ffffff" : pointer.containsMouse ||
                        (grid.activeFocus && grid.currentIndex === cell.index) ? "#24ffffff" : "transparent"
-                border.color: grid.activeFocus && grid.currentIndex === cell.index ? "#99ffffff" : "transparent"
+                border.color: grid.activeFocus && grid.currentIndex === cell.index ? view.accent : "transparent"
             }
             Item {
                 id: logo
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: 10
-                width: Math.min(58, grid.cellHeight - 48); height: width
+                width: Math.min(74, grid.cellHeight - 48); height: width
                 Rectangle {
                     anchors.centerIn: parent
                     width: parent.width * 0.965
@@ -215,6 +215,7 @@ FocusScope {
                     radius: width / 2
                     visible: view.adaptiveIcons
                     color: view.disc
+                    border.color: "#30ffffff"
                     Behavior on color { ColorAnimation { duration: 220 } }
                 }
                 Image {
@@ -308,7 +309,7 @@ FocusScope {
                 background: Rectangle {
                     radius: 20
                     color: more.down || actions.visible ? "#38ffffff" : more.hovered ? "#2effffff" : "#17ffffff"
-                    border.color: more.visualFocus ? "#ff7578" : "#40ffffff"
+                    border.color: more.visualFocus ? view.accent : "#40ffffff"
                 }
                 contentItem: Item {
                     Image {

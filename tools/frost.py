@@ -5,12 +5,38 @@ import subprocess
 import sys
 import os
 from pathlib import Path
-import shutil
+import re
+import colorsys
 import tempfile
 
 
-def generate(source, root):
-    name = 'NothingFrost'
+def selection():
+    raw = read(('kdeglobals', 'Colors:Selection', 'BackgroundNormal'))
+    if re.fullmatch(r'\d{1,3},\d{1,3},\d{1,3}', raw):
+        rgb = tuple(map(int, raw.split(',')))
+        if max(rgb) <= 255:
+            return '#%02x%02x%02x' % rgb
+    return '#d71920'
+
+
+def ink(accent):
+    channels = [v / 255 for v in bytes.fromhex(accent[1:])]
+    linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055)**2.4 for v in channels]
+    return '#000000' if sum(v*w for v,w in zip(linear, (.2126,.7152,.0722))) > .179 else '#ffffff'
+
+
+def tint(svg, accent):
+    # Only replace saturated blue paint in the local copy. Preserve IDs and references.
+    def replace(match):
+        h,s,v = colorsys.rgb_to_hsv(*(c/255 for c in bytes.fromhex(match[2])))
+        if 190 <= h*360 <= 245 and s > .40 and v > .40:
+            return match[1] + accent
+        return match[0]
+    return re.sub(r"""((?:fill|stroke|stop-color|color)\s*(?:=\s*["']|:)\s*)#([a-fA-F0-9]{6})\b""", replace, svg)
+
+
+def generate(source, root, accent):
+    name = 'NothingLucent' + accent[1:]
     dest = root / name
     cfg = configparser.ConfigParser(interpolation=None, delimiters=('=',))
     cfg.optionxform = str
@@ -18,15 +44,18 @@ def generate(source, root):
         cfg.read_file(f)
     cfg['%General'].update(dict(composite='true', translucent_windows='true',
                                 blurring='true', popup_blurring='true',
-                                reduce_window_opacity='12'))
+                                reduce_window_opacity='25'))
     cfg['Hacks'].update(dict(transparent_dolphin_view='true', blur_translucent='true'))
-    cfg['GeneralColors'].update({'window.color': '#121212', 'window.text.color': '#fafafa',
-                                 'base.color': '#101010', 'text.color': '#fafafa'})
+    cfg['GeneralColors'].update({'window.color': '#09090b', 'window.text.color': '#fafafa',
+                                 'base.color': '#08080a', 'text.color': '#fafafa',
+                                 'highlight.color': accent, 'highlight.text.color': ink(accent),
+                                 'focus.color': accent, 'hover.color': accent})
     root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         stage = Path(tmp) / name
         stage.mkdir()
-        shutil.copyfile(source / 'KvMojave.svg', stage / (name + '.svg'))
+        svg = tint((source / 'KvMojave.svg').read_text(), accent)
+        (stage / (name + '.svg')).write_text(svg)
         with (stage / (name + '.kvconfig')).open('w') as f:
             cfg.write(f, space_around_delimiters=False)
         if dest.exists() or dest.is_symlink():
@@ -70,19 +99,19 @@ def restore():
 
 
 def profile():
-    generate(source, root)
+    target = generate(source, root, selection()).name
     path = root/'kvantum.kvconfig'
     parser = configparser.ConfigParser(interpolation=None, delimiters=('=',))
     parser.optionxform = str
     parser.read(path)
     changes = {}
     apps = parser['Applications'] if 'Applications' in parser else {}
-    for name in set(apps) | {'NothingFrost'}:
+    for name in set(apps) | {target}:
         values = [v.strip() for v in apps.get(name,'').split(',') if v.strip()]
-        if name != 'NothingFrost' and 'dolphin' not in values:
+        if name != target and 'dolphin' not in values:
             continue
         values = [v for v in values if v != 'dolphin']
-        if name == 'NothingFrost':
+        if name == target:
             values.append('dolphin')
         changes[(str(path),'Applications',name)] = ','.join(values) or missing
     changes[style] = 'kvantum-dark'

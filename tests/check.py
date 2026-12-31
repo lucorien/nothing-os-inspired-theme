@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == '0.4.0'
+        assert pkg['KPlugin']['Version'] == '0.5.0'
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -89,9 +89,9 @@ def validate_assets():
         frame = ET.parse(STYLE/subdir/'widgets/panel-background.svg')
         for role in ('center','floating-center'):
             rect = frame.find(f".//*[@id='{role}']")[0]
-            assert rect.get('fill-opacity') == ('1' if subdir in ('solid','opaque') else '0.44')
+            assert rect.get('fill-opacity') == ('1' if subdir in ('solid','opaque') else '0.7')
     for subdir in ('', 'translucent', 'solid', 'opaque'):
-        for element,alpha in [('dialogs/background',0.60),('widgets/background',0.56),('widgets/tooltip',0.78)]:
+        for element,alpha in [('dialogs/background',0.75),('widgets/background',0.72),('widgets/tooltip',0.78)]:
             surface = ET.parse(STYLE/subdir/(element+'.svg'))
             center = surface.find(".//*[@id='center']")[0]
             assert float(center.get('fill-opacity')) == (1 if subdir in ('solid','opaque') else alpha)
@@ -110,6 +110,7 @@ def validate_assets():
     script = SHARE/'kwin/scripts/nothingglass'
     assert json.loads((script/'metadata.json').read_text())['KPackageStructure']=='KWin/Script'
     subprocess.run(['node', ROOT/'tests/glass.mjs'],check=True)
+    subprocess.run(['python3', ROOT/'tests/lucent.py'],check=True)
     frames = {'top','bottom','right','left','topleft','topright','bottomleft','bottomright','center'}
     for svg in SHARE.rglob('*.svg'):
         tree = ET.parse(svg)
@@ -117,6 +118,10 @@ def validate_assets():
         assert len(set(ids)) == len(ids), svg
         if STYLE in svg.parents:
             prefixes = ['header-','footer-'] if svg.stem == 'plasmoidheading' else ['', 'mask-']
+            if svg.stem == "tasks":
+                prefixes = [side + state + "-" for side in ("", "north-", "west-", "east-")
+                            for state in ("focus", "normal", "minimized", "attention", "hover", "progress")]
+                assert tree.find(".//*[@id='focus-bottom']/{*}circle").get("class") == "ColorScheme-Highlight"
             if svg.stem == 'panel-background':
                 prefixes.extend(['floating-', 'floating-mask-'])
             for prefix in prefixes:
@@ -193,7 +198,7 @@ def check_install():
             import shutil
             shutil.copytree(old, data, dirs_exist_ok=True)
             assert 'Old version backup' in run()
-            assert len(list((state/'nothing-inspired').glob('before-0.4.0.*'))) == 1
+            assert len(list((state/'nothing-inspired').glob('before-0.5.0.*'))) == 1
         else:
             run()
         assert not (data/'icons/NothingMono/scalable/places/network.svg').exists()

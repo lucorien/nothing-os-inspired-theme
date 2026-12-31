@@ -56,12 +56,12 @@ function frame(prefix, start, radius, mx, my, bg, border, edgeOnly="") {
 function save(file,content) {
     const path = join(base,file+".svg")
     mkdirSync(dirname(path),{recursive:true})
-    writeFileSync(path,`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="112" viewBox="0 0 360 112">\n${defs}\n${content}\n</svg>\n`)
+    writeFileSync(path,`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="${file.endsWith("tasks")?672:112}" viewBox="0 0 360 ${file.endsWith("tasks")?672:112}">\n${defs}\n${content}\n</svg>\n`)
 }
 function surface(file, radius, mx, my, alpha) {
     // Put the alpha on the surface only. Masks, launchers and text stay opaque.
     const glass = alpha < 1
-    const tint = file.endsWith("panel-background") ? "#373739" : "#101013"
+    const tint = file.endsWith("panel-background") ? "#060608" : "#09090b"
     const fill = glass ? `fill="${tint}" fill-opacity="${alpha}"` : style("Background",alpha)
     const rim = glass ? {top:0.30, side:0.18, bottom:0.11} : 0.16
     let source = frame("",6,radius,mx,my,fill,rim) + "\n" +
@@ -73,9 +73,9 @@ function surface(file, radius, mx, my, alpha) {
     save(file,source)
 }
 for (const [file,radius,mx,my,alpha] of [
-    ["widgets/panel-background",22,10,5,0.44],
-    ["dialogs/background",22,13,13,0.60],
-    ["widgets/background",22,14,14,0.56],
+    ["widgets/panel-background",22,10,5,0.70],
+    ["dialogs/background",22,13,13,0.75],
+    ["widgets/background",22,14,14,0.72],
     ["widgets/tooltip",12,11,8,0.78]
 ]) {
     surface(file,radius,mx,my,alpha)
@@ -86,3 +86,22 @@ for (const [file,radius,mx,my,alpha] of [
 save("widgets/plasmoidheading",
     frame("header-",6,10,8,7,style("Background",0.001),0.14,"bottom") + "\n" +
     frame("footer-",94,10,8,7,style("Background",0.001),0.14,"top"))
+
+// Plasma task frames. The unprefixed south layout is also the fallback.
+const states = ["normal","focus","minimized","hover","attention","progress"]
+const sides = ["bottom","top","left","right"]
+const tasks = states.flatMap((state,row) => sides.map((edge,col) => {
+    const prefix = ["","north-","west-","east-"][col]+state+"-"
+    const active = state==="focus" || state==="attention" || state==="progress"
+    const fill = style(active?"Highlight":"Text",
+        ({hover:0.14,progress:0.28,attention:0.24,focus:0.08})[state] ?? 0)
+    const horizontal = col<2
+    const x = horizontal ? 25 : col===2 ? 9.5 : 40.5
+    const y = horizontal ? (col===0 ? 42.5 : 11.5) : 27
+    const dot = state==="progress" || state==="hover" ? "" :
+        '<circle cx="'+x+'" cy="'+y+'" r="2.25" '+style(active?"Highlight":"Text",state==="minimized"?0.48:1)+'/>'
+    const body = frame(prefix,6,7,5,5,fill,0)
+        .replace(new RegExp('(<g id="'+prefix+edge+'">.*?)(</g>)'), '$1'+dot+'$2')
+    return '<g transform="translate('+col*80+' '+row*112+')">'+body+'</g>'
+})).join("\n")
+save("widgets/tasks",tasks)

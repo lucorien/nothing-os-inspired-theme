@@ -1,3 +1,4 @@
+import org.kde.kirigami as Kirigami
 import QtQuick
 import QtQuick.Controls.Basic as Controls
 
@@ -15,9 +16,9 @@ Controls.AbstractButton {
     Accessible.name: text
     background: Rectangle {
         radius: height / 2
-        color: button.down ? "#48ffffff" : button.selected ? "#f4f4f5" :
+        color: button.down ? "#48ffffff" : button.selected ? Kirigami.Theme.highlightColor :
             button.hovered ? "#32ffffff" : button.prominent ? "#28ffffff" : "transparent"
-        border.color: button.visualFocus ? "#ff7578" : "transparent"
+        border.color: button.visualFocus ? Kirigami.Theme.highlightColor : "transparent"
         border.width: 2
         Behavior on color { ColorAnimation { duration: 100 } }
     }
@@ -30,7 +31,7 @@ Controls.AbstractButton {
             spacing: 8
             Rectangle {
                 visible: button.badge && button.selected
-                width: 7; height: 7; radius: 4; color: "#e3383b"
+                width: 7; height: 7; radius: 4; color: Kirigami.Theme.highlightedTextColor; opacity: 0.8
                 anchors.verticalCenter: parent.verticalCenter
             }
             Image {
@@ -44,7 +45,7 @@ Controls.AbstractButton {
                 text: button.text
                 font.family: "Geist"; font.pixelSize: button.textSize
                 font.weight: button.selected ? Font.DemiBold : Font.Medium
-                color: button.selected && !button.down ? "#121214" : "#f7f7f8"
+                color: button.selected && !button.down ? Kirigami.Theme.highlightedTextColor : "#f7f7f8"
             }
         }
     }
