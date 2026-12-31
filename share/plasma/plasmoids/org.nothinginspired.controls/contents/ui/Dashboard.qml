@@ -42,7 +42,7 @@ Item {
         anchors.centerIn: parent
         scale: Math.min(panel.width/432,panel.height/276)
         radius: 34
-        color: Qt.rgba(0.045+panel.accent.r*0.07,0.045+panel.accent.g*0.07,0.045+panel.accent.b*0.07,0.84)
+        color: Qt.rgba(0.045+panel.accent.r*0.07,0.045+panel.accent.g*0.07,0.045+panel.accent.b*0.07,0.56)
         border.color: "#40ffffff"
         Text {
             x: 23; y: 17; color: panel.ink

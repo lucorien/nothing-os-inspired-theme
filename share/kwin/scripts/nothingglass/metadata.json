@@ -7,7 +7,7 @@
         "Description[pl]": "Delikatna przezroczystość tylko dla Dolphina i Ustawień systemowych",
         "Icon": "preferences-system-windows",
         "Authors": [{"Name": "Nothing OS Inspired Theme contributors"}],
-        "Version": "0.5.1",
+        "Version": "0.5.2",
         "License": "MIT",
         "EnabledByDefault": false
     },

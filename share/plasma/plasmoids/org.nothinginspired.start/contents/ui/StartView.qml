@@ -11,7 +11,7 @@ FocusScope {
     // Keep a dark base even for bright accents. The monochrome PNG adds a smoke layer.
     readonly property color disc: Qt.rgba(0.035 + accent.r * 0.10,
                                            0.035 + accent.g * 0.10,
-                                           0.035 + accent.b * 0.10, 0.38)
+                                           0.035 + accent.b * 0.10, 0.28)
     property string userName: ""
     property var favorites: []
     property var applications: []
@@ -119,7 +119,7 @@ FocusScope {
             selectByMouse: true
             selectionColor: view.accent; selectedTextColor: Kirigami.Theme.highlightedTextColor
             background: Rectangle {
-                radius: height / 2; color: "#59040406"
+                radius: height / 2; color: "#42040406"
                 border.color: search.activeFocus ? view.accent : "#34ffffff"
                 Image {
                     source: "../images/search.png"; width: 18; height: 18; sourceSize: Qt.size(36,36)
@@ -330,7 +330,7 @@ FocusScope {
                     padding: 6
                     closePolicy: Controls.Popup.CloseOnEscape | Controls.Popup.CloseOnPressOutsideParent
                     background: Rectangle {
-                        color: "#f2141417"
+                        color: "#d008090c"
                         border.color: "#52ffffff"
                         radius: 16
                     }

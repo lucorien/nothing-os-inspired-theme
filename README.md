@@ -1,6 +1,6 @@
 # Nothing OS Inspired Theme
 
-**0.5.1 Lucent preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
+**0.5.2 Lucent preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
 
 A Nothing OS–inspired desktop for **KDE Plasma 6**, designed with Bazzite in mind. Monochrome icons, translucent panels and a dot-matrix clock pair with two color schemes, Nothing Red and Nothing Ice.
 
@@ -8,11 +8,15 @@ A Nothing OS–inspired desktop for **KDE Plasma 6**, designed with Bazzite in m
 
 _Nothing Start and Nothing Controls rendered from QML with sample data and an illustrative panel._
 
-## Lucent · 0.5.1
+## Lucent · 0.5.2
+
+Run `bash install.sh --glass` to enable the translucent desktop and Signal startup splash. Use `--no-glass` to restore managed splash settings. The desktop wallpaper stays unchanged.
+
+Run `bash install.sh --login` separately. Choose the printed image in the KDE login settings and apply it. The system controls authentication and may request administrator authorization. ImageMagick adds a static frosted center to Signal. Without it, use the original wallpaper. The login manager must allow custom backgrounds. You can also use this image in Screen Locking settings.
 
 Choose **System Settings → Colors & Themes → Colors** and select an accent from the wallpaper or pick a custom color. Nothing Start and Plasma task indicators follow the system highlight. Signal and Orbit wallpaper packages suggest red, their White variants suggest silver. For standalone images Plasma extracts the color. The installer preserves your current accent and panel layout.
 
-Use a floating, translucent Plasma panel and the standard task manager for the intended effect. With Kvantum, rerun `bash install.sh --glass` after changing accents and restart Dolphin. The local profile samples KDE selection colors at install time and draws its own rounded tabs, buttons, flat toolbar and scrollbars. Window opacity reduction is set to 16%. To reassign the saved 0.5.0 profile, run `bash install.sh --previous-glass` and restart Dolphin. Native tabs, window decorations and Places indicators can differ from the concept.
+Use a floating, translucent Plasma panel and the standard task manager for the intended effect. With Kvantum, rerun `bash install.sh --glass` after changing accents and restart Dolphin. The local profile samples KDE selection colors at install time and draws its own rounded tabs, buttons, flat toolbar and scrollbars. Window opacity reduction is set to 36%. To reassign the saved 0.5.1 profile, run `bash install.sh --previous-glass` and restart Dolphin. Native tabs, window decorations and Places indicators can differ from the concept.
 
 ## Previous preview · 0.4.0
 
@@ -67,9 +71,9 @@ Open Nothing Start settings → **Appearance** → **Match icon backgrounds to t
 
 ## Blur by default
 
-`--glass`, `--apply` and `--apply-16x9` enable KWin Blur. With host Qt 6 Kvantum installed, they select **Kvantum Dark for compatible Qt applications** and assign NothingLucent051- followed by the six-digit color code to Dolphin only. Lucent generates its own SVG controls. QML views may remain opaque. Without those dependencies, Plasma blur stays enabled and Dolphin and Settings use whole-window opacity. Use `--frost` to require Kvantum. Sign out and back in.
+`--glass`, `--apply` and `--apply-16x9` enable KWin Blur. With host Qt 6 Kvantum installed, they select **Kvantum Dark for compatible Qt applications** and assign NothingLucent052- followed by the six-digit color code to Dolphin only. Lucent generates its own SVG controls. QML views may remain opaque. Without those dependencies, Plasma blur stays enabled and Dolphin and Settings use whole-window opacity. Use `--frost` to require Kvantum. Sign out and back in.
 
-`--no-glass` disables the opacity script and restores managed blur, application style and assignments if unchanged. The generated profile stays in ~/.config/Kvantum/NothingLucent051- followed by the six-digit color code. Files-only installation does not activate effects.
+`--no-glass` disables the opacity script and restores managed blur, application style and assignments if unchanged. The generated profile stays in ~/.config/Kvantum/NothingLucent052- followed by the six-digit color code. Files-only installation does not activate effects.
 
 ## Files-only upgrade
 
@@ -99,12 +103,12 @@ Sleep, restart and shut down are displayed when the session supports them. Logou
 
 | Surface | Opacity | What stays opaque |
 | --- | ---: | --- |
-| Floating panel | 70% | Icons, tray and text |
+| Floating panel | 50% | Icons, tray and text |
 | Round application icon backgrounds | 52% | White symbols |
-| Plasma dialog and launcher backgrounds | 75% | Content |
-| Plasma widget backgrounds | 72% | Content |
-| Tooltips | 78% | Content |
-| Dolphin and System Settings (fallback) | 86% | KWin applies opacity to the entire window, including text and icons. |
+| Plasma dialog and launcher backgrounds | 55% | Content |
+| Plasma widget backgrounds | 56% | Content |
+| Tooltips | 66% | Content |
+| Dolphin and System Settings (fallback) | 78% | KWin applies opacity to the entire window, including text and icons. |
 
 The fallback window script targets normal Dolphin and System Settings windows. Existing lower opacity values are respected. It does not force blur inside application windows. It skips unrelated applications, games and dialogs. To disable the effect, use `bash install.sh --no-glass` or uncheck **Nothing Glass** in **System Settings → Window Management → KWin Scripts**. Sign out and back in or reopen the windows. The Plasma style and launcher remain in place.
 
@@ -133,7 +137,7 @@ Add **Nothing Dot Clock** via the desktop widget picker. Click for a calendar an
 
 ## Compatibility and recovery
 
-- Upgrades recognize original 0.2.0–0.2.3 through 0.5.0 components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.5.1.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
+- Upgrades recognize original 0.2.0–0.2.3 through 0.5.1 components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.5.2.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
 - Nothing Mono inherits network indicators from Breeze. The legacy [network repair](fix-network-icon.sh) is only needed on 0.2.0–0.2.2 installations that have not been upgraded.
 - The separate icon repair helper checks known app names and desktop entries. It can replace an absolute icon path in a local shortcut or create a per-user copy of a system or Flatpak launcher. Local copies may mask later updates. Use `--restore-icons` and then `--fix` to refresh them. The original files and button settings are recorded under `$XDG_STATE_HOME/nothing-inspired/icons`. Later user edits are preserved. Unknown programs and tray icons can supply their own artwork.
 - To uninstall, select Kickoff again, remove the controls widget, clock and any remaining Nothing Start widget, then choose another global theme, desktop and lock wallpaper. Run `bash install.sh --uninstall` from the installed release. This disables the window script when active, restores managed icon overrides and moves matching components to the recovery directory. Manually selected preferences must be restored separately.

@@ -73,7 +73,7 @@ Item {
         height: u * 208
         anchors.centerIn: parent
         radius: 36 * u
-        color: Qt.rgba(0.055 + face.accent.r * 0.08, 0.055 + face.accent.g * 0.08, 0.055 + face.accent.b * 0.08, 0.68)
+        color: Qt.rgba(0.055 + face.accent.r * 0.08, 0.055 + face.accent.g * 0.08, 0.055 + face.accent.b * 0.08, 0.54)
         border.width: 1
         border.color: face.activeFocus ? face.ink : "#20ffffff"
         antialiasing: true

@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == '0.5.1'
+        assert pkg['KPlugin']['Version'] == '0.5.2'
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -89,9 +89,9 @@ def validate_assets():
         frame = ET.parse(STYLE/subdir/'widgets/panel-background.svg')
         for role in ('center','floating-center'):
             rect = frame.find(f".//*[@id='{role}']")[0]
-            assert rect.get('fill-opacity') == ('1' if subdir in ('solid','opaque') else '0.7')
+            assert rect.get('fill-opacity') == ('1' if subdir in ('solid','opaque') else "0.5")
     for subdir in ('', 'translucent', 'solid', 'opaque'):
-        for element,alpha in [('dialogs/background',0.75),('widgets/background',0.72),('widgets/tooltip',0.78)]:
+        for element,alpha in [('dialogs/background',0.55),('widgets/background',0.56),('widgets/tooltip',0.66)]:
             surface = ET.parse(STYLE/subdir/(element+'.svg'))
             center = surface.find(".//*[@id='center']")[0]
             assert float(center.get('fill-opacity')) == (1 if subdir in ('solid','opaque') else alpha)
@@ -198,7 +198,7 @@ def check_install():
             import shutil
             shutil.copytree(old, data, dirs_exist_ok=True)
             assert 'Old version backup' in run()
-            assert len(list((state/'nothing-inspired').glob('before-0.5.1.*'))) == 1
+            assert len(list((state/'nothing-inspired').glob('before-0.5.2.*'))) == 1
         else:
             run()
         assert not (data/'icons/NothingMono/scalable/places/network.svg').exists()
@@ -218,12 +218,14 @@ def check_install():
         stub('plasma-changeicons','#!/bin/sh\nprintf "%s" "$1" > "$HOME/theme"\n')
         stub('kreadconfig6','''#!/bin/sh
 case "$*" in
+   *ksplashrc*) if test -f "$HOME/$6"; then cat "$HOME/$6"; else echo Breeze; fi;;
    *blurEnabled*) if test -f "$HOME/blur"; then cat "$HOME/blur"; else echo false; fi;;
    *nothingglassEnabled*) if test -f "$HOME/glass"; then cat "$HOME/glass"; else echo false; fi;;
    *) cat "$HOME/theme";;
 esac
 ''')
         stub('kwriteconfig6','''#!/bin/sh
+if test "$2" = ksplashrc; then printf "%s" "$7" > "$HOME/$6"; exit 0; fi
 if test "$6" = blurEnabled; then printf "%s" "$7" > "$HOME/blur"; exit 0; fi
 test "$2" = kwinrc && test "$6" = nothingglassEnabled || exit 1
 printf "%s" "$9" > "$HOME/glass"
@@ -269,6 +271,7 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
         button = base/'button'
         for _ in range(2):
             run('--glass')
+            assert (base/'Theme').read_text() == 'org.nothinginspired.desktop'
             assert (base/'blur').read_text() == 'true'
             assert (base/'glass').read_text() == 'true'
             assert (base/'theme').read_text() == 'breeze-dark'
@@ -277,6 +280,7 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
             assert (base/'calls').read_text().splitlines() == ['NothingInspired']
             (base/'calls').unlink()
         run('--no-glass')
+        assert (base/'Theme').read_text() == 'Breeze'
         assert (base/'blur').read_text() == 'false'
         assert (base/'glass').read_text() == 'false'
         classic = str(data/'icons/NothingMono/scalable/apps/nothing-start-classic.svg')

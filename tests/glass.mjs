@@ -6,9 +6,9 @@ const win=(id,attrs={})=>({resourceClass:id,normalWindow:true,opacity:1,...attrs
 const existing = [win('org.kde.dolphin'),win('steam'),win('plasmashell')];
 let added;
 vm.runInNewContext(script,{workspace:{stackingOrder:existing, windowAdded:{connect(f){added=f;}}}});
-assert.deepEqual(existing.map(x=>x.opacity),[.86,1,1]);
+assert.deepEqual(existing.map(x=>x.opacity),[.78,1,1]);
 for (const w of [win('Dolphin'),win('systemsettings6'),win('',{desktopFileName:'org.kde.systemsettings.desktop'})]) {
-    added(w); added(w); assert.equal(w.opacity,.86);
+    added(w); added(w); assert.equal(w.opacity,.78);
 }
 for (const w of [win('dolphin-emu'), win('org.kde.konsole'),win('systemsettings',{dialog:true}),
     win('dolphin',{popupWindow:true}),win('org.kde.dolphin',{fullScreen:true}),win('dolphin',{opacity:.6})]) {

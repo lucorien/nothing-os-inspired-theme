@@ -4,7 +4,7 @@ from xml.etree import ElementTree as ET
 
 def paint(cfg, accent, ink):
     cfg['%General'] = dict(composite='true', translucent_windows='true', blurring='true',
-                           popup_blurring='true', reduce_window_opacity='16',
+                           popup_blurring='true', reduce_window_opacity='36',
                            joined_inactive_tabs='false', group_toolbar_buttons='false',
                            scrollbar_width='10', slim_toolbars='false')
     cfg['Hacks'] = dict(transparent_dolphin_view='true', blur_translucent='true')
@@ -45,7 +45,7 @@ def paint(cfg, accent, ink):
         for col, (state, color) in enumerate(zip(states, colors)):
             group = ET.SubElement(svg, 'g', transform=f'translate({col*48} {row*48})',
                                   fill=color if color != clear else '#000000',
-                                  opacity='0' if color == clear else '1')
+                                  opacity='0' if color == clear else {'Toolbar':'0.23', 'Dock':'0.30'}.get(section,'1'))
             base = prefix + '-' + state
             def rect(suffix, x, y, w, h):
                 ET.SubElement(group, 'rect', id=base+suffix, x=str(x), y=str(y),
@@ -67,4 +67,5 @@ def paint(cfg, accent, ink):
         for child in group:
             child.set('fill', group.get('fill'))
             child.set('fill-opacity', group.get('opacity'))
+        del group.attrib['opacity']
     return ET.tostring(svg, encoding='unicode')

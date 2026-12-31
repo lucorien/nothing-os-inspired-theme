@@ -1,4 +1,4 @@
-"""Offline checks for the generated Dolphin profile and 0.5.0 rollback."""
+"""Offline checks for the generated Dolphin profile and 0.5.1 rollback."""
 from pathlib import Path
 import sys
 import tempfile
@@ -11,8 +11,8 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.root = root
     frost.previous = root/'previous.txt'
     frost.read = lambda key: '50,139,255'
-    old = 'NothingLucentd71920'
-    new = 'NothingLucent051-328bff'
+    old = 'NothingLucent051-d71920'
+    new = 'NothingLucent052-328bff'
     (root/old).mkdir()
     for ext in ('.kvconfig','.svg'):
         (root/old/(old+ext)).write_text('original')
@@ -26,9 +26,10 @@ with tempfile.TemporaryDirectory() as tmp:
     svg = ET.parse(profile/(new+'.svg'))
     items = {el.get('id'):el for el in svg.iter() if el.get('id')}
     assert len(items) == 290
+    assert items["lucenttoolbar-normal"].get("fill-opacity") == "0.23"
     assert items['lucenttab-toggled'].get('fill') == '#328bff'
     assert items['lucentwindow-normal'].get('fill') == '#08090c'
-    assert 'reduce_window_opacity=16' in (profile/(new+'.kvconfig')).read_text()
+    assert 'reduce_window_opacity=36' in (profile/(new+'.kvconfig')).read_text()
     path.write_text(f'[Applications]\n{old}=kate\n{new}=dolphin\n')
     back = frost.profile(True)
     assert back[str(path),'Applications',old] == 'kate,dolphin'

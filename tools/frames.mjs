@@ -73,10 +73,10 @@ function surface(file, radius, mx, my, alpha) {
     save(file,source)
 }
 for (const [file,radius,mx,my,alpha] of [
-    ["widgets/panel-background",22,10,5,0.70],
-    ["dialogs/background",22,13,13,0.75],
-    ["widgets/background",22,14,14,0.72],
-    ["widgets/tooltip",12,11,8,0.78]
+    ["widgets/panel-background",22,10,5,0.50],
+    ["dialogs/background",22,13,13,0.55],
+    ["widgets/background",22,14,14,0.56],
+    ["widgets/tooltip",12,11,8,0.66]
 ]) {
     surface(file,radius,mx,my,alpha)
     surface("opaque/"+file,radius,mx,my,1)

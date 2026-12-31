@@ -8,7 +8,7 @@
             return eligible.test(String(id || ""));
         })) return;
         // Respect existing transparency rules and avoid dimming a window twice.
-        if (w.opacity >= 0.999) w.opacity = 0.86;
+        if (w.opacity >= 0.999) w.opacity = 0.78;
     }
     workspace.windowAdded.connect(applyGlass);
     const windows = workspace.stackingOrder || [];

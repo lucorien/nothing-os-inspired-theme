@@ -26,7 +26,7 @@ def ink(accent):
 
 
 def generate(root, accent):
-    name = 'NothingLucent051-' + accent[1:]
+    name = 'NothingLucent052-' + accent[1:]
     dest = root / name
     cfg = configparser.ConfigParser(interpolation=None, delimiters=('=',))
     cfg.optionxform = str
@@ -81,9 +81,9 @@ def restore():
 def profile(rollback=False):
     if rollback:
         target = previous.read_text().strip() if previous.is_file() else ''
-        if not re.fullmatch(r'NothingLucent[0-9a-fA-F]{6}', target) or not all(
+        if not re.fullmatch(r'NothingLucent(?:051-)?[0-9a-fA-F]{6}', target) or not all(
                 (root/target/(target+ext)).is_file() for ext in ('.svg', '.kvconfig')):
-            raise SystemExit('No saved 0.5.0 Dolphin profile.')
+            raise SystemExit('No saved earlier Dolphin profile.')
     else:
         target = generate(root, selection()).name
     path = root/'kvantum.kvconfig'
@@ -96,7 +96,7 @@ def profile(rollback=False):
         values = [v.strip() for v in apps.get(name,'').split(',') if v.strip()]
         if name != target and 'dolphin' not in values:
             continue
-        if not rollback and 'dolphin' in values and re.fullmatch(r'NothingLucent[0-9a-fA-F]{6}', name):
+        if not rollback and 'dolphin' in values and re.fullmatch(r'NothingLucent(?:051-)?[0-9a-fA-F]{6}', name):
             with tempfile.NamedTemporaryFile('w', dir=root, delete=False) as tmp:
                 tmp.write(name)
             os.replace(tmp.name, previous)
@@ -108,8 +108,11 @@ def profile(rollback=False):
     return changes
 
 
-def enable(required=False, rollback=False):
+def enable(required=False, rollback=False, splash=False):
     changes = {blur:'true'}
+    if splash:
+        changes[('ksplashrc','KSplash','Theme')] = 'org.nothinginspired.desktop'
+        changes[('ksplashrc','KSplash','Engine')] = 'KSplashQML'
     available = any(Path('/usr').glob('lib*/qt6/plugins/styles/*kvantum*.so')) or any(
         Path('/usr/lib').glob('*/qt6/plugins/styles/*kvantum*.so'))
     if available:
@@ -137,4 +140,4 @@ if __name__ == '__main__':
     if sys.argv[1] == '--restore':
         restore()
     else:
-        enable(sys.argv[1] == '--frost', sys.argv[1] == '--previous-glass')
+        enable(sys.argv[1] == '--frost', sys.argv[1] == '--previous-glass', sys.argv[1] == '--glass')
