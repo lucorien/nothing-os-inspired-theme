@@ -112,11 +112,38 @@ Item {
         }
     }
     Component { id: factory; Highlight {} }
+    Component { id: symbolFactory; PanelSymbol {} }
+    function symbol(node, owner) {
+        if (owner === "digitalclock" && node.font !== undefined && /^\d{1,2}:\d{2}(:\d{2})?$/.test(String(node.text).trim())) return "clock"
+        if (node.source === undefined || node.active === undefined) return ""
+        const name = String(node.source).replace(/-symbolic$/, "")
+        if (owner === "folder" || owner === "showdesktop" || owner === "minimizeall") return "files"
+        if (owner === "trash" && /^user-trash(-full)?$/.test(name)) return "trash"
+        if (owner !== "systemtray") return ""
+        if (/^(klipper|edit-paste|edit-copy|clipboard|user-clipboard)$/.test(name)) return "clip"
+        if (/^audio-volume-(high|medium|low|muted|off)$/.test(name)) return "sound"
+        if (/^network-wired(-activated|model100|model1000)?$/.test(name)) return "wired"
+        if (/^(arrow|go|expand|pan)-up$/.test(name)) return "up"
+        if (/^(arrow|go|expand|pan)-down$/.test(name)) return "down"
+        return ""
+    }
     function scan() {
         const panel = manager.Window.window?.contentItem
         if (!panel) return
         const keep = []
-        function visit(node) {
+        function visit(node, owner) {
+            if (node.objectName === "nothing-panel-symbol") return
+            const plugin = node.plasmoid?.pluginName || node.applet?.pluginName || node.applet?.plasmoid?.pluginName || node.pluginName
+            if (plugin && owner !== "systemtray") owner = String(plugin).split(".").pop()
+            if (owner && node.visible && node.width > 0 && node.height > 0) {
+                const kind = symbol(node,owner)
+                if (kind) {
+                    const old = manager.overlays.find(o => o && o.icon === node && o.kind === kind)
+                    const item = old || symbolFactory.createObject(manager,{icon:node,kind:kind})
+                    if (item) keep.push(item)
+                    return
+                }
+            }
             if (!node.visible || node === manager || node.objectName === "nothing-task-disc") return
             if (node.tasksRoot?.iconsOnly && !node.inPopup && node.model && node.containsMouse !== undefined) {
                 for (const box of node.children) {
@@ -130,7 +157,7 @@ Item {
                 }
                 return
             }
-            for (const child of node.children) visit(child)
+            for (const child of node.children) visit(child,owner)
         }
         visit(panel)
         for (const old of overlays) if (old && !keep.includes(old)) old.destroy()
