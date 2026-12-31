@@ -6,6 +6,25 @@ import shutil
 import subprocess
 import sys
 
+NATIVE = Path(__file__).resolve().parents[1] / 'native'
+BINARY = NATIVE / 'target/release/nothing-icons'
+
+
+def native(*args, raw=None):
+    """Use only the locally built helper, with no build or downloads during install."""
+    if not BINARY.is_file():
+        return None
+    try:
+        built = BINARY.stat().st_mtime_ns
+        if any((NATIVE / f).stat().st_mtime_ns > built
+               for f in ('Cargo.toml', 'Cargo.lock', 'src/main.rs')):
+            return None
+        return subprocess.run([BINARY, *args], input=raw, capture_output=True,
+                              check=True, timeout=12).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 INDEX = b"""[Icon Theme]
 Name=Nothing Game Art
 Hidden=true
@@ -49,9 +68,9 @@ def resolve(value, data):
 def render(value, data):
     source = resolve(value, data)
     tool = shutil.which('magick') or shutil.which('convert')
-    if not source or not source.is_file() or not tool:
+    if not source or not source.is_file():
         print('Keeping original game icon:', value,
-              '(install ImageMagick)' if not tool else '(artwork not found)', file=sys.stderr)
+              '(artwork not found)', file=sys.stderr)
         return None
     try:
         if source.stat().st_size > 16*1024*1024:
@@ -61,6 +80,11 @@ def render(value, data):
                     (b'\x00\x00\x01\x00','ico')] if raw.startswith(sig)),None)
         if not fmt:
             raise ValueError('unsupported icon format')
+        png = native('render', raw=raw)
+        if png and png.startswith(b'\x89PNG\r\n\x1a\n'):
+            return png
+        if not tool:
+            raise ValueError('build the Rust helper or install ImageMagick')
         result = subprocess.run([tool,'-limit','memory','96MiB','-limit','disk','0',
             '-size','256x256','xc:none','-fill','rgba(10,10,10,0.52)',
             '-stroke','rgba(255,255,255,0.10)','-strokewidth','3','-draw','circle 128,128 128,5',
@@ -73,8 +97,10 @@ def render(value, data):
         return None
 
 
-def steam_icons(data,atomic):
-    root = data/'icons/NothingGameArt'
+def steam_names(data):
+    result = native('steam', data, Path.home())
+    if result is not None:
+        return set(result.decode('ascii').splitlines())
     dirs = [data/'icons/hicolor',Path.home()/'.var/app/com.valvesoftware.Steam/data/icons/hicolor']
     names = {p.stem for d in dirs for p in d.glob('*/apps/steam_icon_*.png')}
     for entry in (data/'applications').glob('*.desktop'):
@@ -83,6 +109,12 @@ def steam_icons(data,atomic):
                 names.update(re.findall(r'(?m)^Icon=(steam_icon_[1-9][0-9]*)\s*$',entry.read_text(errors='replace')))
             except OSError:
                 continue
+    return names
+
+
+def steam_icons(data,atomic):
+    root = data/'icons/NothingGameArt'
+    names = steam_names(data)
     count = 0
     for name in sorted(names):
         if not re.fullmatch(r'steam_icon_[1-9][0-9]*',name):

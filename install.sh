@@ -8,6 +8,7 @@ bash install.sh                 Apply icons, glass and bottom panel order, keep 
 bash install.sh --install       Install files only
 bash install.sh --frost         Enable blur and require Qt 6 Kvantum
 bash install.sh --settings      Open Nothing Settings or pass panel / popup / dolphin / blur and a number
+bash install.sh --build-rust    Compile the optional local Rust game icon helper
 bash install.sh --check         Report desktop dependencies
 bash install.sh --previous-glass Restore saved older Lucent Dolphin assignment
 bash install.sh --glass         Update files, select Plasma style, enable Dolphin/Settings transparency
@@ -41,12 +42,20 @@ if [[ "$mode" == --settings || "$mode" == --check ]]; then
 fi
 (( $# <= 1 )) || { usage >&2; exit 2; }
 case "$mode" in
-    --install|--layout|--preview|--login|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost|--previous-glass) ;;
+    --build-rust|--install|--layout|--preview|--login|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost|--previous-glass) ;;
     -h|--help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
 esac
 (( EUID != 0 )) || stop 'Use your own account, without sudo.'
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+if [[ "$mode" == --build-rust ]]; then
+    command -v cargo >/dev/null || stop 'Cargo is required to build the optional Rust helper.'
+    cd native
+    cargo build --locked --release --target-dir target
+    # Cargo can reuse an older artifact after a checkout or dependency rollback.
+    touch -c target/release/nothing-icons
+    exit 0
+fi
 src="$PWD/share"
 if [[ "$mode" == --layout || "$mode" == --preview ]]; then
     [[ "$mode" == --layout ]] || command -v plasma-apply-wallpaperimage >/dev/null || stop "Missing plasma-apply-wallpaperimage"

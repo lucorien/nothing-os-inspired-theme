@@ -97,7 +97,19 @@ Choose Nothing Red or Nothing Ice in KDE Colors, or select a custom or wallpaper
 
 [![Nothing Mono icon gallery](docs/mono.svg)](docs/mono.svg)
 
-With ImageMagick available, `--fix` can convert original game artwork to grayscale locally. User-level shortcut overrides can hide later changes from application packages. Run `--restore-icons` to remove managed overrides and undo the launcher change.
+### Game artwork
+
+`--fix` converts locally installed game artwork to grayscale. The optional Rust helper scans Steam icon names and renders PNG, JPEG and ICO files. It runs only during icon setup. ImageMagick remains the fallback if the helper is missing, outdated or cannot decode an image.
+
+With a current stable Rust toolchain, Cargo and a linker, run these commands from the repository root. The first build downloads the locked dependencies from crates.io. Rebuild after updates to the Rust source or its dependencies.
+
+```bash
+bash install.sh --build-rust && bash install.sh --fix
+```
+
+The binary stays in `native/target/release` inside the checkout. Regular installs work without Rust. To return to ImageMagick, remove `native/target/release/nothing-icons` and rerun `--fix`.
+
+User-level shortcut overrides can hide later changes from application packages. Run `--restore-icons` to remove managed overrides and undo the launcher change.
 
 ## Wallpapers
 
