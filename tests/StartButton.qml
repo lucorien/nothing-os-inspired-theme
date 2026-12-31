@@ -4,6 +4,7 @@ import "../share/plasma/plasmoids/org.nothinginspired.start/contents/ui" as Menu
 Window {
     visible: true
     width: 80; height: 40
+    x: 400; y: 400
     Item {
         anchors.fill: parent
         objectName: "org.kde.desktop-CompactApplet"
@@ -20,13 +21,13 @@ Window {
     Timer {
         interval: 100; running: true
         onTriggered: {
-            if (line.visible || !Qt.colorEqual(button.ink,"white")) return Qt.exit(1)
+            if (line.visible || !Qt.colorEqual(button.ink,button.containsMouse ? "#328bff" : "white")) return Qt.exit(1)
             button.clicked(null)
             if (!Qt.colorEqual(button.ink,"#328bff")) return Qt.exit(1)
             button.iconName = "/icons/nothing-menu.svg"
             if (!button.dots) return Qt.exit(1)
             button.toggle()
-            if (!Qt.colorEqual(button.ink,"white")) return Qt.exit(1)
+            if (!Qt.colorEqual(button.ink,button.containsMouse ? "#328bff" : "white")) return Qt.exit(1)
             console.log("StartButton passed")
             Qt.quit()
         }

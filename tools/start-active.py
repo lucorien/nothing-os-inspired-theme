@@ -9,4 +9,6 @@ out.mkdir(exist_ok=True)
 keys = set(re.findall(r': "([a-z0-9-]+)"', (base/'ui/AppIcons.js').read_text()))
 for name in sorted(keys | {'nothing-menu','nothing-start-classic'}):
     source = share/'icons/NothingMono/scalable/apps'/(name+'.svg')
-    (out/source.name).write_text(source.read_text().replace('#ffffff','#328bff'))
+    svg = source.read_text()
+    rim, rest = svg.split('/>', 1)
+    (out/source.name).write_text(rim + '/>' + rest.replace('#ffffff', '#328bff'))

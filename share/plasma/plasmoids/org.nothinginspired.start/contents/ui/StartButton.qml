@@ -10,7 +10,7 @@ MouseArea {
     signal toggle()
     readonly property string keyName: iconName.split("/").pop().replace(/\.svg$/, "")
     readonly property bool dots: keyName === "nothing-menu"
-    readonly property color ink: opened || pressed ? "#328bff" : "#ffffff"
+    readonly property color ink: opened || pressed || containsMouse ? "#328bff" : "#ffffff"
     // Plasma reparents the compact item into its own focus scope.
     readonly property Item feedback: {
         for (let node = parent; node; node = node.parent) {
@@ -26,6 +26,7 @@ MouseArea {
         when: button.feedback !== null
         restoreMode: Binding.RestoreBindingOrValue
     }
+    hoverEnabled: true
     acceptedButtons: Qt.LeftButton
     activeFocusOnTab: true
     Accessible.role: Accessible.Button

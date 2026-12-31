@@ -202,11 +202,6 @@ FocusScope {
             Accessible.role: Accessible.Button
             Accessible.name: modelData.label
             Accessible.onPressAction: view.launch(index)
-            Rectangle {
-                anchors.fill: parent; anchors.margins: 3; radius: 17
-                color: pointer.pressed ? "#46328bff" : cell.indicated ? "#24328bff" : "transparent"
-                border.color: grid.activeFocus && grid.currentIndex === cell.index ? "#328bff" : "transparent"
-            }
             Item {
                 id: logo
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -217,8 +212,8 @@ FocusScope {
                     width: parent.width * 0.965
                     height: width
                     radius: width / 2
-                    visible: view.adaptiveIcons || cell.indicated
-                    color: cell.indicated ? "#88328bff" : view.disc
+                    visible: view.adaptiveIcons
+                    color: view.disc
                     border.color: "#44ffffff"
                     Behavior on color { ColorAnimation { duration: 220 } }
                 }
@@ -241,10 +236,9 @@ FocusScope {
                     anchors.fill: parent
                     anchors.margins: view.adaptiveIcons ? Math.round(logo.width * 0.14) : 0
                     visible: !localAsset.visible && !activeIcon.visible
+                    color: cell.indicated ? "#328bff" : "#ffffff"
                     source: visible ? cell.modelData.glyph : ""
                 }
-                scale: pointer.pressed ? 0.94 : pointer.containsMouse ? 1.055 : 1
-                Behavior on scale { NumberAnimation { duration: 135; easing.type: Easing.OutCubic } }
             }
             Text {
                 anchors { top: logo.bottom; topMargin: 5; left: parent.left; right: parent.right; leftMargin: 6; rightMargin: 6 }
