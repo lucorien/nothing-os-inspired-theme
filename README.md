@@ -35,9 +35,15 @@ The links below open the upscaled **4K UHD** images and separately framed **3440
 
 ## Nothing Mono
 
-108 monochrome glyphs cover 300 icon names, including KDE utilities, Flatpaks and Steam games. Run `bash install.sh --fix` to apply the icons and handle supported shortcuts that bypass the theme. Sign out and back in to refresh the panel.
+99 monochrome glyphs cover 284 icon names, including KDE utilities and Flatpaks. Run `bash install.sh --fix` to apply the icons and handle supported shortcuts that bypass the theme. Sign out and back in to refresh the panel.
 
 ![Nothing Mono icon gallery](docs/mono.png)
+
+## Original game icons
+
+Run `bash install.sh --fix` with ImageMagick installed on the host. Steam artwork is read locally from hicolor or the Steam library cache and converted to grayscale on a translucent disc. The hidden NothingGameArt theme supplies these copies to Nothing Mono. Silver Palace and supported desktop entries in the Game category use local shortcut overrides. No game images are uploaded.
+
+Run the same command after installing more games. Missing or unsupported artwork stays unchanged. Running games can supply their own window icons. Use `--restore-icons` to restore shortcuts and your previous theme. Generated copies are kept locally.
 
 ## Adaptive icon backgrounds
 

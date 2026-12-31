@@ -69,8 +69,6 @@ function dots(rows,pitch=3.35){
 }
 make('8bitdo 8bitdo-ultimate-software 8bitdo-ultimate 8BitDo 8BitDoUltimateSoftware 8bitdo-ultimate-software-v2 8bitdo-ultimate-software-2 8bitdo-ultimate-software-v2-linux nothing-gamepad',
   dots(['0000000010000','0000000100000','0011101111100','0111111111110','1110111110111','1100011101011','1110111110111','1111111111111','1111000001111','1110000000111','1100000000011']))
-make('silver-palace SilverPalace Silver-Palace silver_palace silverpalace nadare-silver-palace nadare-silver_palace io.github.frostlinuxdev.Nadare.silver-palace',
-  fill('M32 10L37 29L46 20L43 44H21L18 20L27 29Z')+line('M21 50H43',3.6)+fill('M32 28L36 36L32 41L28 36Z',bg)+circle(17,15,2)+circle(47,15,2))
 make('nothing-bomb',dots(['0000000001100','0000000010010','0000000100001','0000011110000','0000111111000','0001111111100','0011101111110','0011011111110','0011011111110','0011111111110','0001111111100','0000111111000','0000011110000'],3.2))
 make('audiotube org.kde.audiotube org.kde.AudioTube',ring(32,32,19,3.8)+fill('M27 21L42 32L27 43Z'))
 make('appimagelauncher appimagekit appimage appimagelaunchersettings',line('M15 46L29 17Q32 12 35 17L49 46M21 35H43',4.5))
@@ -161,12 +159,4 @@ for(const [id,path] of Object.entries({
 glyph('org.libreoffice.LibreOffice',documentOutline)
 make('org.openrgb.OpenRGB',ring(32,23,11,3.6)+ring(23,39,11,3.6)+ring(41,39,11,3.6))
 glyph('se.sjoerd.lockpicker','M17 29H47V50H17ZM24 29V21A9 9 0 0 1 42 21M32 37V43',circle(32,37,3))
-glyph('steam_icon_1888160','M14 17L26 24H38L50 17L45 37L32 50L19 37ZM22 30L29 33M42 30L35 33M32 39V49')
-make('steam_icon_2416450',circle(21,23,9)+circle(43,23,9)+circle(32,36,14)+circle(27,34,2.4,bg)+circle(37,34,2.4,bg)+circle(32,41,3,bg))
-glyph('steam_icon_420530','M26 42C26 35 17 33 17 26A15 14 0 0 1 47 26C47 34 38 35 38 42ZM27 49H37M32 42V32L27 27M32 32L37 27')
-glyph('steam_icon_5614660','M26 42V20L46 15V37M26 27L46 22',circle(20,43,6)+circle(40,38,6))
-glyph('steam_icon_4115450','M16 48L27 37M20 30L34 44M26 36L40 17L51 13L46 25L30 39')
-glyph('steam_icon_4078430','M13 43L32 14L51 43L32 35ZM24 47L20 51M40 47L44 51M32 43V50')
-glyph('steam_icon_2154900','M19 48V40L14 33V24H21V18H28V15H36V18H44V22H50V35L43 42V48ZM21 24V31M28 18V29M36 18V29M44 21V31M20 40H44')
-glyph('steam_icon_973760','M17 40L13 21L24 30L32 14L40 30L51 21L47 40ZM19 48H45')
 console.log(Object.keys(icons).length,Object.values(icons).flat().length)

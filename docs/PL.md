@@ -20,6 +20,10 @@ Podgląd Nothing Start z przykładowymi aplikacjami i wizualizacją panelu. Wszy
 | [3840 × 2160](../share/wallpapers/NothingOrbit/contents/images/3840x2160.jpg?raw=true) | [3840 × 2160](../share/wallpapers/NothingOrbitWhite/contents/images/3840x2160.jpg?raw=true) |
 | [3440 × 1440](../share/wallpapers/NothingOrbit/contents/images/3440x1440.png?raw=true) | [3440 × 1440](../share/wallpapers/NothingOrbitWhite/contents/images/3440x1440.jpg?raw=true) |
 
+## Ikony gier
+
+Uruchom `bash install.sh --fix` z zainstalowanym w systemie ImageMagick. Motyw korzysta z lokalnych ikon Steam, Silver Palace i obsługiwanych skrótów z kategorii Game. Tworzy kopie w skali szarości na półprzezroczystym kole. Po instalacji nowych gier powtórz polecenie. Brak pliku lub brak obsługi formatu pozostawia oryginalną ikonę. Uruchomiona gra może narzucić własną ikonę.
+
 ## Kolor tła ikon w Nothing Start
 
 Kliknij prawym przyciskiem Nothing Start → ustawienia widżetu → **Wygląd** → **Dopasuj tła ikon do akcentu KDE**. Kliknij Zastosuj. W ustawieniach kolorów KDE wybierz akcent z bieżącej tapety, aby tła zmieniały się razem z nią. Ręcznie ustawiony akcent daje stały odcień.

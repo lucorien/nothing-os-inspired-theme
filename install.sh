@@ -40,7 +40,7 @@ state="${XDG_STATE_HOME:-$HOME/.local/state}"
 [[ "$state" == /* && "$state" != / ]] || stop "Invalid XDG_STATE_HOME"
 [[ "$(realpath -m -- "$data")" != "$(realpath -m -- "$src")" ]] || stop 'The source and installation directories are the same.'
 if [[ "$mode" == --restore-icons ]]; then
-    exec python3 tools/integrate.py restore
+    exec python3 -B tools/integrate.py restore
 fi
 theme=org.nothinginspired.desktop
 items=(
@@ -115,7 +115,7 @@ old_release() {
     [[ -d "$1" ]] || return 1
     [[ -z "$(find "$1" ! -type f ! -type d -print -quit)" ]] || return 1
     actual="$(cd -- "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum)" || return 1
-    for version in 0.3.1e 0.3.1d 0.3.1b 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
+    for version in 0.3.1f 0.3.1e 0.3.1d 0.3.1b 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
         manifest="$PWD/tools/${1##*/}.$version.sha256"
         [[ -f "$manifest" ]] || continue
         # A standalone network fix may already have removed this one alias.
@@ -149,7 +149,7 @@ if [[ "$mode" == --dry-run ]]; then exit 0; fi
 
 if [[ "$mode" == --uninstall ]]; then
     if [[ -e "$state/nothing-inspired/icons/changes.json" ]]; then
-        python3 tools/integrate.py restore || stop "Review the icon restore warning before removing files."
+        python3 -B tools/integrate.py restore || stop "Review the icon restore warning before removing files."
     fi
     python3 tools/frost.py --restore
     if [[ -d "$data/kwin/scripts/nothingglass" ]] && command -v kreadconfig6 >/dev/null &&
@@ -216,7 +216,7 @@ for item in "${items[@]}"; do
 done
 retire_wallpapers
 if [[ "$mode" == --start-classic || "$mode" == --start-dots ]]; then
-    exec python3 tools/integrate.py "${mode#--}"
+    exec python3 -B tools/integrate.py "${mode#--}"
 fi
 if [[ "$mode" == --apply || "$mode" == --apply-16x9 ]]; then
     NOTHING_PRIOR_STYLE="$(kreadconfig6 --file kdeglobals --group KDE --key widgetStyle --default __nothing_absent__)"
@@ -248,5 +248,5 @@ printf 'Optional launcher icon: %s\n' "$data/icons/NothingMono/scalable/apps/not
 
 if [[ "$mode" == --fix || "$mode" == --apply || "$mode" == --apply-16x9 ]]; then
     printf 'Panel edit mode > Opacity > Translucent.\n'
-    python3 tools/integrate.py apply
+    python3 -B tools/integrate.py apply
 fi

@@ -65,12 +65,15 @@ def validate_assets():
     assert 'breeze-dark' in icon_config['Icon Theme']['Inherits'].split(',')
     favorites = ("firefox steam net.lutris.Lutris preferences-system io.github.kolunmi.Bazaar "
                  "bazzite-portal org.kde.konsole org.kde.dolphin io.github.flattool.Ignition "
-                 "8bitdo io.github.frostlinuxdev.Nadare silver-palace")
+                 "8bitdo io.github.frostlinuxdev.Nadare")
     panel = ("nothing-menu nothing-start-classic start-here-kde-symbolic jellyfin discord messenger krita code "
              "youtube-music antigravity transmission org.kde.spectacle nothing-gamepad nothing-bomb")
     assert set((favorites+" "+panel).split()) <= names
     app_icons = icon_dir/'scalable/apps'
-    assert len({p.read_bytes() for p in app_icons.glob('*.svg')}) == 108
+    assert len({p.read_bytes() for p in app_icons.glob('*.svg')}) == 99
+    assert not list(app_icons.glob('steam_icon_[1-9]*.svg'))
+    assert not (app_icons/'silver-palace.svg').exists()
+    assert icon_config['Icon Theme']['Inherits'].split(',')[0] == 'NothingGameArt'
     for icon in app_icons.glob('*.svg'):
         root = ET.parse(icon).getroot()
         assert root[0].get('fill-opacity') == '0.52', icon
@@ -96,7 +99,7 @@ def validate_assets():
     assert 'org.kde.plasma.launchermenu' in json.loads((start/'metadata.json').read_text())['X-Plasma-Provides']
     ET.parse(start/'contents/config/main.xml')
     assert all((start/f'contents/images/{key}.png').is_file() for key in
-               ['bazzite-portal','8bitdo','silver-palace','search','power','restart','sleep','more','lock','logout','switch'])
+               ['bazzite-portal','8bitdo','search','power','restart','sleep','more','lock','logout','switch'])
     script = SHARE/'kwin/scripts/nothingglass'
     assert json.loads((script/'metadata.json').read_text())['KPackageStructure']=='KWin/Script'
     subprocess.run(['node', ROOT/'tests/glass.mjs'],check=True)
@@ -243,7 +246,7 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,print:console.log});
                     '\r\nIcon=/opt/color.png\r\nIcon[pl]=colorful\r\nExec=example %U\r\n'
                     '[Desktop Action Test]\r\nIcon=other\r\nExec=example --test\r\n').encode()
         originals = {'wine/Programs/Tools/pad.desktop':('8bitdo Ultimate Software','8bitdo'),
-                     'game42.desktop':('Silver Palace','silver-palace'),
+                     'game42.desktop':('YouTube Music','youtube-music'),
                      'nad.desktop':('Nadare','nadare')}
         for file,(name,_) in originals.items():
             (apps/file).parent.mkdir(parents=True,exist_ok=True)

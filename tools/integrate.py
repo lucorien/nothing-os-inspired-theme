@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Apply or undo the per-user Kickoff icon and selected launcher overrides."""
 import ast
+import game_art
 import hashlib
 import json
 import os
@@ -181,14 +182,25 @@ def mapping(raw, stem):
     names = re.findall(r"(?m)^Name(?:\[pl\])?=([^\r\n]+)",block)
     names.append(stem)
     target = next((BY_NAME[key(n)] for n in names if key(n) in BY_NAME),None)
-    if not target:
-        return
     icon = re.search(r"(?m)^Icon=([^\r\n]*)",block)
     if not icon:
         return
-    dest = ICONS/(target+".svg")
-    if not dest.is_file():
-        raise RuntimeError("Missing "+str(dest))
+    value = icon[1].strip()
+    if re.fullmatch(r'steam_icon_[0-9]+',value):
+        return
+    if target=="silver-palace" or (not target and re.search(r"(?m)^Categories=(?:[^;\r\n]+;)*Game(?:;|$)",block)):
+        art=game_art.render(value,DATA)
+        if not art:
+            return
+        dest=STATE/"games"/(digest(value.encode())+".png")
+        atomic(dest,art)
+        target="game"
+    elif target:
+        dest=ICONS/(target+".svg")
+        if not dest.is_file():
+            raise RuntimeError("Missing "+str(dest))
+    else:
+        return
     def matches(value):
         alias = ICONS/(value+".svg")
         return value == str(dest) or ("/" not in value and alias.is_file()
@@ -206,12 +218,16 @@ def mapping(raw, stem):
 
 def shortcuts(changes, restore=False):
     items=changes.setdefault("entries",{})
-    if restore:
+    if restore or items:
         for name, rec in list(items.items()):
             if (Path(name).is_absolute() or ".." in Path(name).parts or
                     not name.endswith(".desktop") or not (APP/name).parent.resolve().is_relative_to(APP.resolve())):
                 raise RuntimeError("Invalid backup record")
             dst=APP/name
+            if not restore and not rec.get("game") and not (
+                    dst.is_file() and not dst.is_symlink() and
+                    str(ICONS/"silver-palace.svg").encode() in dst.read_bytes()):
+                continue
             if dst.is_symlink() or (dst.exists() and digest(dst.read_bytes()) != rec["after"]):
                 print("Keeping edited launcher:",name)
                 continue
@@ -229,7 +245,9 @@ def shortcuts(changes, restore=False):
                 dst.unlink(missing_ok=True)
             del items[name]
             save(changes)
-        return
+        if restore:
+            return
+    game_art.steam_icons(DATA,atomic)
     for p, name in entries():
         try:
             raw=p.read_bytes()
@@ -251,7 +269,7 @@ def shortcuts(changes, restore=False):
         mode=stat.S_IMODE(p.stat().st_mode)&0o777 if local else 0o644
         if local:
             atomic(STATE/"originals"/name,raw)
-        items[name]={"local":local,"mode":mode,"after":digest(new),"before":digest(raw)}
+        items[name]={"game":target=="game","local":local,"mode":mode,"after":digest(new),"before":digest(raw)}
         save(changes)
         atomic(dst,new,mode)
         print("Icon override:",name,"->",target)
