@@ -102,11 +102,7 @@ The links below open the upscaled **4K UHD** images and separately framed **3440
 
 135 monochrome glyphs cover 356 icon names, including KDE utilities and Flatpaks. Run `bash install.sh --fix` to apply the icons and handle supported shortcuts that bypass the theme. Sign out and back in to refresh the panel.
 
-![Nothing Mono icon gallery](docs/mono.png)
-
-### Flathub additions · 0.7.9
-
-![Flathub icon sheet](docs/flathub.svg)
+[![Nothing Mono · all 135 icons, including 36 Flathub additions](docs/mono.svg)](docs/mono.svg)
 
 [36 new application icons](share/icons/NothingMono/flathub.json) include Bottles, Prism Launcher, ProtonUp-Qt, qBittorrent, Nextcloud, Sunshine, Moonlight and LocalSend. Nothing Start matches Flatpak desktop IDs and common names. Hover and keyboard selection turn only the symbol blue. Individual game artwork is unchanged.
 
