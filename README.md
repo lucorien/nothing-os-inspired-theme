@@ -106,7 +106,7 @@ The links below open the upscaled **4K UHD** images and separately framed **3440
 
 [![Nothing Mono · all 135 icons, including 36 Flathub additions](docs/mono.svg)](docs/mono.svg)
 
-[36 new application icons](share/icons/NothingMono/flathub.json) include Bottles, Prism Launcher, ProtonUp-Qt, qBittorrent, Nextcloud, Sunshine, Moonlight and LocalSend. Nothing Start matches Flatpak desktop IDs and common names. Hover and keyboard selection fade the circular background to blue while keeping the symbol white. Start and session buttons use the same 170 ms transition. Nothing Start 0.7.12 adds round highlights to the Plasma Icons-only Task Manager on the same panel. Hover shows a white symbol on blue, overriding the active window’s black symbol on white. This depends on Plasma’s task delegate structure. Unsupported layouts keep the normal icon and running dots. Individual game artwork is unchanged.
+[36 new application icons](share/icons/NothingMono/flathub.json) include Bottles, Prism Launcher, ProtonUp-Qt, qBittorrent, Nextcloud, Sunshine, Moonlight and LocalSend. Nothing Start matches Flatpak desktop IDs and common names. Hover and keyboard selection fade the circular background to blue while keeping the symbol white. Start and session buttons use the same 170 ms transition. Nothing Start 0.7.12 adds round highlights to the Plasma Icons-only Task Manager on the same panel. Hover shows a white symbol on blue, overriding the active window’s black symbol on white. This depends on Plasma’s task delegate structure. Unsupported layouts keep the normal icon. Task indicators no longer use dots. Individual game artwork is unchanged.
 
 ## Original game icons
 

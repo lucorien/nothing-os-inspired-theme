@@ -89,18 +89,12 @@ save("widgets/plasmoidheading",
 
 // Plasma task frames. The unprefixed south layout is also the fallback.
 const states = ["normal","focus","minimized","hover","attention","progress"]
-const sides = ["bottom","top","left","right"]
-const tasks = states.flatMap((state,row) => sides.map((edge,col) => {
-    const prefix = ["","north-","west-","east-"][col]+state+"-"
-    const active = state==="focus" || state==="attention" || state==="progress"
+const sides = ["","north-","west-","east-"]
+const tasks = states.flatMap((state,row) => sides.map((side,col) => {
+    const prefix = side+state+"-"
     const fill = style("Highlight",state==="progress" ? 0.28 : 0)
     const horizontal = col<2
-    const x = horizontal ? 25 : col===2 ? 9.5 : 40.5
-    const y = horizontal ? (col===0 ? 42.5 : 11.5) : 27
-    const dot = state==="progress" || state==="hover" ? "" :
-        '<circle cx="'+x+'" cy="'+y+'" r="2.25" '+style(active?"Highlight":"Text",state==="minimized"?0.48:1)+'/>'
     const body = frame(prefix,6,7,horizontal?7:5,horizontal?5:7,fill,0)
-        .replace(new RegExp('(<g id="'+prefix+edge+'">.*?)(</g>)'), '$1'+dot+'$2')
     return '<g transform="translate('+col*80+' '+row*112+')">'+body+'</g>'
 })).join("\n")
 save("widgets/tasks",tasks)
