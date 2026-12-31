@@ -7,7 +7,10 @@ import org.kde.plasma.private.sessions as Sessions
 
 PlasmoidItem {
     id: root
-    Plasmoid.icon: Plasmoid.configuration.icon || "nothing-start-classic"
+    readonly property string idleIcon: Plasmoid.configuration.icon || "nothing-start-classic"
+    readonly property string iconKey: idleIcon.split("/").pop().replace(/\.svg$/, "")
+    Plasmoid.icon: root.expanded && ["nothing-start-classic", "nothing-menu"].includes(root.iconKey)
+        ? Qt.resolvedUrl("../active/" + root.iconKey + ".svg").toString() : root.idleIcon
     preferredRepresentation: compactRepresentation
     switchWidth: 450
     switchHeight: 450

@@ -196,15 +196,16 @@ FocusScope {
             required property int index
             required property var modelData
             width: grid.cellWidth; height: grid.cellHeight
+            readonly property bool indicated: pointer.containsMouse || pointer.pressed ||
+                (grid.activeFocus && grid.currentIndex === cell.index)
             readonly property string customIcon: Icons.resolve(modelData.label)
             Accessible.role: Accessible.Button
             Accessible.name: modelData.label
             Accessible.onPressAction: view.launch(index)
             Rectangle {
                 anchors.fill: parent; anchors.margins: 3; radius: 17
-                color: pointer.pressed ? "#40ffffff" : pointer.containsMouse ||
-                       (grid.activeFocus && grid.currentIndex === cell.index) ? "#24ffffff" : "transparent"
-                border.color: grid.activeFocus && grid.currentIndex === cell.index ? view.accent : "transparent"
+                color: pointer.pressed ? "#46328bff" : cell.indicated ? "#24328bff" : "transparent"
+                border.color: grid.activeFocus && grid.currentIndex === cell.index ? "#328bff" : "transparent"
             }
             Item {
                 id: logo
@@ -216,22 +217,30 @@ FocusScope {
                     width: parent.width * 0.965
                     height: width
                     radius: width / 2
-                    visible: view.adaptiveIcons
-                    color: view.disc
+                    visible: view.adaptiveIcons || cell.indicated
+                    color: cell.indicated ? "#88328bff" : view.disc
                     border.color: "#44ffffff"
                     Behavior on color { ColorAnimation { duration: 220 } }
                 }
                 Image {
                     id: localAsset
                     anchors.fill: parent
-                    visible: status === Image.Ready
+                    visible: status === Image.Ready && !activeIcon.visible
                     mipmap: true
                     source: cell.customIcon ? Qt.resolvedUrl("../images/" + cell.customIcon + ".png") : ""
+                }
+                Image {
+                    id: activeIcon
+                    anchors.fill: parent
+                    visible: cell.indicated && status === Image.Ready
+                    source: cell.customIcon && cell.indicated ? Qt.resolvedUrl("../active/" + cell.customIcon + ".svg") : ""
+                    sourceSize.width: 144
+                    mipmap: true
                 }
                 Kirigami.Icon {
                     anchors.fill: parent
                     anchors.margins: view.adaptiveIcons ? Math.round(logo.width * 0.14) : 0
-                    visible: !localAsset.visible
+                    visible: !localAsset.visible && !activeIcon.visible
                     source: visible ? cell.modelData.glyph : ""
                 }
                 scale: pointer.pressed ? 0.94 : pointer.containsMouse ? 1.055 : 1

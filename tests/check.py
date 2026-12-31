@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == {'NothingInspired':'0.7.3', 'org.nothinginspired.monitor':'0.7.2'}.get(path.parent.name,'0.7.0')
+        assert pkg['KPlugin']['Version'] == {'NothingInspired':'0.7.4', 'org.nothinginspired.start':'0.7.4', 'org.nothinginspired.monitor':'0.7.2'}.get(path.parent.name,'0.7.0')
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -122,12 +122,10 @@ def validate_assets():
             if svg.stem == "tasks":
                 prefixes = [side + state + "-" for side in ("", "north-", "west-", "east-")
                             for state in ("focus", "normal", "minimized", "attention", "hover", "progress")]
-                assert not tree.findall(".//{*}circle")
-                for side, edge in [("", "top"), ("north-", "bottom"), ("west-", "right"), ("east-", "left")]:
+                for side, edge in [("", "bottom"), ("north-", "top"), ("west-", "left"), ("east-", "right")]:
                     for state in ("focus", "normal", "minimized", "attention"):
-                        line = tree.findall(f".//*[@id='{side}{state}-{edge}']/{{*}}rect")[-1]
-                        assert line.get("class") == "ColorScheme-Highlight"
-                        assert "3" in (line.get("width"), line.get("height"))
+                        dot = tree.find(f".//*[@id='{side}{state}-{edge}']/{{*}}circle")
+                        assert dot.get("class") == ("ColorScheme-Highlight" if state in ("focus","attention") else "ColorScheme-Text")
             if svg.stem == 'panel-background':
                 prefixes.extend(['floating-', 'floating-mask-'])
             for prefix in prefixes:

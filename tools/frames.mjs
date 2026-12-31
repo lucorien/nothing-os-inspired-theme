@@ -89,19 +89,19 @@ save("widgets/plasmoidheading",
 
 // Plasma task frames. The unprefixed south layout is also the fallback.
 const states = ["normal","focus","minimized","hover","attention","progress"]
-const sides = ["top","bottom","right","left"]
+const sides = ["bottom","top","left","right"]
 const tasks = states.flatMap((state,row) => sides.map((edge,col) => {
     const prefix = ["","north-","west-","east-"][col]+state+"-"
     const active = state==="focus" || state==="attention" || state==="progress"
     const fill = style(active?"Highlight":"Text",
         ({hover:0.14,progress:0.28,attention:0.24,focus:0.08})[state] ?? 0)
     const horizontal = col<2
-    const lineStyle = style("Highlight", state==="minimized" ? 0.35 : active ? 1 : 0.70)
-    const line = state==="progress" || state==="hover" ? "" :
-        horizontal ? box(13,col===0 ? 8 : 43,24,3,lineStyle) :
-                     box(col===2 ? 41 : 6,15,3,24,lineStyle)
+    const x = horizontal ? 25 : col===2 ? 9.5 : 40.5
+    const y = horizontal ? (col===0 ? 42.5 : 11.5) : 27
+    const dot = state==="progress" || state==="hover" ? "" :
+        '<circle cx="'+x+'" cy="'+y+'" r="2.25" '+style(active?"Highlight":"Text",state==="minimized"?0.48:1)+'/>'
     const body = frame(prefix,6,7,horizontal?7:5,horizontal?5:7,fill,0)
-        .replace(new RegExp('(<g id="'+prefix+edge+'">.*?)(</g>)'), '$1'+line+'$2')
+        .replace(new RegExp('(<g id="'+prefix+edge+'">.*?)(</g>)'), '$1'+dot+'$2')
     return '<g transform="translate('+col*80+' '+row*112+')">'+body+'</g>'
 })).join("\n")
 save("widgets/tasks",tasks)
