@@ -1,44 +1,52 @@
-// Run through PlasmaShell.evaluateScript. Never remove widgets or duplicate launchers.
+// Run through PlasmaShell.evaluateScript. Preserve existing applets and launchers.
 (function () {
     var candidates = panels().filter(function (p) { return String(p.location).toLowerCase() === "bottom"; });
-    if (candidates.length !== 1) {
-        print("Choose a single bottom panel or configure your panels manually.");
+    if (candidates.length !== 1 || candidates[0].locked) {
+        print("Unlock a single bottom panel or configure your panels manually.");
         return;
     }
-    var panel = candidates[0];
-    function find(types) {
-        var items = panel.widgets();
-        for (var i = 0; i < items.length; i++) {
-            if (types.indexOf(items[i].type) >= 0) return items[i];
+    var panel = candidates[0], screen = screenGeometry(panel.screen);
+    if (!screen || !(screen.width > 0)) { print("No panel screen available."); return; }
+    var kde = "org.kde.plasma.", start = "org.nothinginspired.start";
+    var apps = panel.widgets().slice().sort(function(a,b) { return a.index-b.index; });
+    function ensure(types) {
+        for (var i = 0; i < types.length; i++) {
+            for (var j = 0; j < apps.length; j++) {
+                if (apps[j].type === types[i]) return apps.splice(j,1)[0];
+            }
         }
-        return null;
+        var widget = panel.addWidget(types[0]);
+        if (!widget || widget.type !== types[0]) throw Error("Cannot add " + types[0]);
+        return widget;
     }
-    var start = "org.nothinginspired.start";
-    var controls = "org.nothinginspired.controls";
-    var other = find(["org.kde.plasma.kickoff", "org.kde.plasma.kicker", "org.kde.plasma.kickerdash"]);
-    if (!find([start]) && !other) {
-        var button = panel.addWidget(start);
-        if (button) button.index = 0;
-    }
-    if (!find([controls])) {
-        var tray = find(["org.kde.plasma.systemtray"]) || find(["org.kde.plasma.digitalclock"]);
-        var pos = tray ? tray.index : -1;
-        var widget = panel.addWidget(controls);
-        if (widget && pos >= 0) widget.index = pos;
+    var launcher = ensure([start,kde+"kickoff",kde+"kicker",kde+"kickerdash"]);
+    var tasks = ensure([kde+"icontasks",kde+"taskmanager"]);
+    var spacer = ensure([kde+"panelspacer"]);
+    var controls = ensure(["org.nothinginspired.controls"]);
+    var tray = ensure([kde+"systemtray"]);
+    var clock = ensure([kde+"digitalclock"]);
+    var order = [launcher,tasks].concat(apps,[spacer,controls,tray,clock]);
+    // Moving to the front avoids Plasma's last-index insertion clamp.
+    for (var i = 0; i < order.length; i++) {
+        if (order[i].index !== i) {
+            for (var j = order.length-1; j >= 0; j--) order[j].index = 0;
+            break;
+        }
     }
     panel.floating = true;
     panel.opacity = "translucent";
     panel.alignment = "center";
+    panel.offset = 0;
     panel.height = 52;
-    var screen = screenGeometry(panel.screen);
-    if (screen && screen.width > 0) {
-        var width = Math.round(screen.width * 0.79);
-        panel.lengthMode = "custom";
-        panel.maximumLength = width;
-        panel.minimumLength = width;
-        panel.length = width;
+    var width = Math.round(screen.width * 0.79);
+    panel.lengthMode = "custom";
+    panel.minimumLength = 1;
+    panel.maximumLength = width;
+    panel.minimumLength = width;
+    panel.length = width;
+    if (launcher.type !== start) print("Right-click your launcher > Show Alternatives > Nothing Start.");
+    for (var k = 0; k < order.length; k++) {
+        if (order[k].index !== k) { print("Lucent order pending."); return; }
     }
-    if (!find([start])) print("Right-click your launcher > Show Alternatives > Nothing Start.");
-    if (!find([controls])) print("Add Nothing Controls to the panel after signing in again.");
     print("Lucent panel configured.");
 })();

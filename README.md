@@ -13,13 +13,16 @@ A Nothing OS–inspired desktop for **KDE Plasma 6**, designed with Bazzite in m
 From this checkout in a KDE Plasma desktop session, run as your regular user:
 
 ```bash
-git pull --ff-only
-bash install.sh --preview
+git pull --ff-only && bash install.sh
 ```
 
 Sign out and back in. If you still use Kickoff, right-click its icon and select **Show Alternatives → Nothing Start**. The installer keeps existing launchers, pinned apps and favorites. It adds Nothing Controls before the system tray if missing. For multiple bottom panels, configure the desired panel manually.
 
-This preset runs `--fix` and `--glass`, changes the desktop wallpaper to [Midnight, 3440 × 1440](docs/Midnight.jpg) and targets one bottom panel (centered, floating, translucent, 52 logical pixels high and 79% wide). Midnight is a clean reconstruction of the concept background. The preset does not back up panel geometry or wallpaper. To keep both unchanged, use `bash install.sh --glass` instead.
+The default installation runs `--fix` and `--glass` and preserves the wallpaper. Use `bash install.sh --preview` to also set [Midnight, 3440 × 1440](docs/Midnight.jpg) after verifying the panel order.
+
+**Default order** · Start → tasks → additional widgets → spacer → Nothing Controls → system tray → clock. Existing widgets are reused. The script checks the order and skips locked or ambiguous bottom panels. Individual pinned apps and tray icons keep their own configuration.
+
+Both modes target one bottom panel (centered, floating, translucent, 52 logical pixels high and 79% wide). Midnight is a clean reconstruction of the concept background. The preset does not back up panel geometry or wallpaper. To keep both unchanged, use `bash install.sh --glass` instead.
 
 ## Widgets rendered from the shipped QML
 
@@ -102,7 +105,7 @@ Open Nothing Start settings → **Appearance** → **Match icon backgrounds to t
 
 ## Files-only upgrade
 
-Extract the new package into its own folder, run `bash install.sh` there and sign out and back in. This keeps your current panel, launcher selection and transparency settings. The arrow beside **Shut down** opens **Lock**, **Log out** and **Switch user**. Unavailable session actions are disabled. Press Escape to dismiss the menu.
+Extract the new package into its own folder, run `bash install.sh --install` there and sign out and back in. This keeps your current panel, launcher selection and transparency settings. The arrow beside **Shut down** opens **Lock**, **Log out** and **Switch user**. Unavailable session actions are disabled. Press Escape to dismiss the menu.
 
 ![The session menu in Nothing Start](docs/session.png)
 
@@ -147,7 +150,8 @@ Choose one command. Installation is local and offline. The installer uses Bash, 
 | `bash install.sh --glass` | Upgrade without changing the wallpaper or the selected launcher. Enable blur. |
 | `bash install.sh --apply` | Install the global theme, select the 3440 × 1440 Orbit wallpaper and enable the glass and icon options. |
 | `bash install.sh --apply-16x9` | Apply with the 2560 × 1440 wallpaper. |
-| `bash install.sh` | Install or update files only. |
+| `bash install.sh` | Apply the panel layout, icons and glass with your current wallpaper. |
+| `bash install.sh --install` | Install or update files only. |
 | `bash install.sh --dry-run` | List the nine destinations and check for conflicts. |
 | `bash install.sh --fix` | Select the Plasma style and icon theme, set the four-pane button and repair recognized launchers. |
 | `bash install.sh --start-classic` | Update files and set the launcher button to four white panes. |

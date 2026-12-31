@@ -186,22 +186,22 @@ def check_install():
         probe.mkdir(parents=True)
         changed = probe/'custom.txt'
         changed.write_text('keep me')
-        run(error=True)
+        run('--install',error=True)
         assert not (data/'color-schemes').exists()
         assert changed.read_text() == 'keep me'
         changed.unlink()
         probe.rmdir()
         probe.symlink_to(base)
-        run(error=True)
+        run('--install',error=True)
         probe.unlink()
         old = os.environ.get('NOTHING_TEST_OLD_SHARE')
         if old:
             import shutil
             shutil.copytree(old, data, dirs_exist_ok=True)
-            assert 'Old version backup' in run()
+            assert 'Old version backup' in run('--install')
             assert len(list((state/'nothing-inspired').glob('before-0.6.1.*'))) == 1
         else:
-            run()
+            run('--install')
         fonts = data/'fonts/NothingGeist'
         cache = fonts/'.uuid'
         cache.write_text('leave me')
@@ -209,7 +209,7 @@ def check_install():
         regular = fonts/'Geist-Regular.ttf'
         original = regular.read_bytes()
         regular.unlink()
-        run()
+        run('--install')
         assert regular.read_bytes() == original
         regular.write_bytes(b'local font')
         run('--dry-run', error=True)
@@ -223,7 +223,7 @@ def check_install():
         regular.unlink()
         regular.write_bytes(original)
         assert not (data/'icons/NothingMono/scalable/places/network.svg').exists()
-        assert 'Installed ' not in run()
+        assert 'Installed ' not in run('--install')
         for src in SHARE.rglob('*'):
             if src.is_file():
                 assert (data/src.relative_to(SHARE)).read_bytes() == src.read_bytes()
@@ -266,8 +266,15 @@ const a={id:8,type:'org.kde.plasma.kickoff',readConfig:()=>fs.readFileSync(path,
     fs.writeFileSync(path,v)
   }, reloadConfig(){}};
 const widgets=[a,{type:'org.kde.plasma.icontasks', id:12}];
+function indexed(w) {
+  Object.defineProperty(w,'index',{get(){return widgets.indexOf(w)},set(i){
+    widgets.splice(widgets.indexOf(w),1); widgets.splice(i,0,w);
+  }});
+  return w;
+}
+widgets.forEach(indexed);
 const p=[{location:'top',id:1,widgets:()=>[{type:a.type,id:7}]},
-         {location:'bottom',id:2,widgets:()=>widgets,addWidget:type=>{const w={type}; widgets.push(w); return w}}];
+         {location:'bottom',id:2,widgets:()=>widgets,addWidget:type=>{const w=indexed({type}); widgets.push(w); return w}}];
 if (process.argv[4]!=='org.kde.PlasmaShell.evaluateScript') throw Error('wrong call');
 vm.runInNewContext(process.argv.at(-1),{panels:()=>p,screenGeometry:()=>({width:3440}),print:console.log});
 ''')
@@ -362,6 +369,8 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,screenGeometry:()=>({width:
         assert (apps/'nad.desktop').read_bytes() == after+b'# custom\n'
         (apps/'nad.desktop').write_bytes(after)
         run('--restore-icons')
+        assert 'Lucent panel configured.' in run()
+        assert not (data/'nothing-inspired/Midnight-3440x1440.jpg').exists()
         assert 'Lucent panel configured.' in run('--preview')
         assert (data/'nothing-inspired/Midnight-3440x1440.jpg').read_bytes() == (ROOT/'docs/Midnight.jpg').read_bytes()
         assert (base/'Engine').read_text() == 'None'

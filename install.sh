@@ -4,7 +4,8 @@ set -euo pipefail
 
 usage() {
     cat <<'HELP'
-bash install.sh                 Install files only
+bash install.sh                 Apply icons, glass and bottom panel order, keep wallpaper
+bash install.sh --install       Install files only
 bash install.sh --frost         Enable blur and require Qt 6 Kvantum
 bash install.sh --previous-glass Restore saved older Lucent Dolphin assignment
 bash install.sh --glass         Update files, select Plasma style, enable Dolphin/Settings transparency
@@ -28,21 +29,21 @@ HELP
 }
 stop() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 
-mode="${1:---install}"
+mode="${1:---layout}"
 (( $# <= 1 )) || { usage >&2; exit 2; }
 case "$mode" in
-    --install|--preview|--login|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost|--previous-glass) ;;
+    --install|--layout|--preview|--login|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost|--previous-glass) ;;
     -h|--help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
 esac
 (( EUID != 0 )) || stop 'Use your own account, without sudo.'
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 src="$PWD/share"
-if [[ "$mode" == --preview ]]; then
-    command -v plasma-apply-wallpaperimage >/dev/null || stop "Missing plasma-apply-wallpaperimage"
+if [[ "$mode" == --layout || "$mode" == --preview ]]; then
+    [[ "$mode" == --layout ]] || command -v plasma-apply-wallpaperimage >/dev/null || stop "Missing plasma-apply-wallpaperimage"
     bash install.sh --fix
     bash install.sh --glass
-    python3 -B tools/preview.py
+    python3 -B tools/preview.py "$mode"
     exit 0
 fi
 if [[ "$mode" == --login ]]; then exec bash tools/login.sh; fi

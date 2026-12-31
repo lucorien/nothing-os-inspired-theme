@@ -11,11 +11,14 @@
 W katalogu repozytorium wykonaj bez sudo
 
 ```bash
-git pull --ff-only
-bash install.sh --preview
+git pull --ff-only && bash install.sh
 ```
 
 Wyloguj się i zaloguj. Jeśli nadal używasz Kickoff, kliknij jego ikonę prawym przyciskiem i wybierz **Pokaż zamienniki → Nothing Start**.
+
+**Domyślna kolejność** · Start → aplikacje → dodatkowe widżety → odstęp → Nothing Controls → zasobnik → zegar.
+
+Polecenie `bash install.sh` ustawia panel, ikony i szkło, zachowując obecną tapetę. Skrypt wykorzystuje istniejące widżety i sprawdza ich kolejność. Nie zmienia kolejności przypiętych aplikacji ani ikon wewnątrz zasobnika.
 
 Opcja `--preview` uruchamia `--fix` i `--glass`, ustawia odtworzoną tapetę [Midnight 3440 × 1440](Midnight.jpg) i dodaje Nothing Controls przed zasobnikiem, jeśli widżetu brakuje. Jeden dolny panel zostaje wycentrowany, pływający i przezroczysty, z wysokością 52 pikseli logicznych i szerokością 79% ekranu. Przy kilku dolnych panelach ustaw wybrany panel ręcznie. Instalator zachowuje aplikacje i ulubione. Nie tworzy kopii geometrii panelu ani tapety. Aby ich nie zmieniać, użyj samego `--glass`.
 
@@ -86,7 +89,7 @@ Bez tych zależności działa rozmycie Plazmy i przezroczystość całych okien 
 Otwórz folder **Nothing-KDE-0.6.1** z nowego archiwum. W Konsoli wykonaj bez sudo
 
 ```bash
-bash install.sh
+bash install.sh --install
 ```
 
 Wyloguj się i zaloguj ponownie. Jeśli masz już włączony **Nothing Start**, nie musisz ponownie wybierać widżetu. Ustawienia przezroczystości, panelu i tapety pozostają bez zmian.
@@ -141,7 +144,8 @@ Możesz również odznaczyć **Nothing Glass** w **Ustawienia systemowe → Zarz
 
 | Polecenie | Działanie |
 | --- | --- |
-| `bash install.sh` | Dodaje lub aktualizuje tylko pliki. |
+| `bash install.sh` | Ustawia panel, ikony i szkło bez zmiany tapety. |
+| `bash install.sh --install` | Dodaje lub aktualizuje tylko pliki. |
 | `bash install.sh --dry-run` | Sprawdza konflikty i wyświetla dziewięć ścieżek. |
 | `bash install.sh --apply` | Włącza motyw globalny, tapetę 3440 × 1440, przezroczystość okien i naprawę skrótów. |
 | `bash install.sh --apply-16x9` | Włącza te same funkcje z tapetą 2560 × 1440. |
