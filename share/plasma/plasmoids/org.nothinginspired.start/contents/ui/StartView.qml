@@ -9,9 +9,9 @@ FocusScope {
     property bool adaptiveIcons: true
     readonly property color accent: Kirigami.Theme.highlightColor
     // Keep a dark base even for bright accents. The monochrome PNG adds a smoke layer.
-    readonly property color disc: Qt.rgba(0.055 + accent.r * 0.10,
-                                           0.055 + accent.g * 0.10,
-                                           0.055 + accent.b * 0.10, 0.57)
+    readonly property color disc: Qt.rgba(0.035 + accent.r * 0.10,
+                                           0.035 + accent.g * 0.10,
+                                           0.035 + accent.b * 0.10, 0.38)
     property string userName: ""
     property var favorites: []
     property var applications: []

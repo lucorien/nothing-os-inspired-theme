@@ -1,23 +1,39 @@
-"""Offline smoke tests for the generated Dolphin profile."""
+"""Offline checks for the generated Dolphin profile and 0.5.0 rollback."""
 from pathlib import Path
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import frost
 
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
-    (root/'KvMojave.kvconfig').write_text('[%General]\n[Hacks]\n[GeneralColors]\n')
-    (root/'KvMojave.svg').write_text('<svg id="blue" fill="#007aff" style="stroke:#ffffff"/>')
-    frost.root = frost.source = root
-    frost.read = lambda key: '215,25,32'
-    (root/'kvantum.kvconfig').write_text('[Applications]\nNothingFrost=dolphin,kate\n')
+    frost.root = root
+    frost.previous = root/'previous.txt'
+    frost.read = lambda key: '50,139,255'
+    old = 'NothingLucentd71920'
+    new = 'NothingLucent051-328bff'
+    (root/old).mkdir()
+    for ext in ('.kvconfig','.svg'):
+        (root/old/(old+ext)).write_text('original')
+    path = root/'kvantum.kvconfig'
+    path.write_text(f'[Applications]\n{old}=dolphin,kate\n')
     changes = frost.profile()
-    assert list(v for k,v in changes.items() if k[2]=='NothingFrost') == ['kate']
+    assert changes[str(path),'Applications',old] == 'kate'
+    assert changes[str(path),'Applications',new] == 'dolphin'
     assert frost.profile() == changes
-    profile = root/'NothingLucentd71920'
-    assert 'fill="#d71920"' in next(profile.glob('*.svg')).read_text()
-    assert 'reduce_window_opacity=25' in next(profile.glob('*.kvconfig')).read_text()
+    profile = root/new
+    svg = ET.parse(profile/(new+'.svg'))
+    items = {el.get('id'):el for el in svg.iter() if el.get('id')}
+    assert len(items) == 290
+    assert items['lucenttab-toggled'].get('fill') == '#328bff'
+    assert items['lucentwindow-normal'].get('fill') == '#08090c'
+    assert 'reduce_window_opacity=16' in (profile/(new+'.kvconfig')).read_text()
+    path.write_text(f'[Applications]\n{old}=kate\n{new}=dolphin\n')
+    back = frost.profile(True)
+    assert back[str(path),'Applications',old] == 'kate,dolphin'
+    assert back[str(path),'Applications',new] == frost.missing
+    assert (root/old/(old+'.svg')).read_text() == 'original'
     assert frost.ink('#eeeeee') == '#000000' and frost.ink('#111111') == '#ffffff'
     frost.read = lambda key: 'invalid'
     assert frost.selection() == '#d71920'

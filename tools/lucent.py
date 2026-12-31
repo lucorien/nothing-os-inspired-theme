@@ -1,0 +1,70 @@
+"""Generate native Kvantum SVG slices and a Dolphin-specific dark palette."""
+from xml.etree import ElementTree as ET
+
+
+def paint(cfg, accent, ink):
+    cfg['%General'] = dict(composite='true', translucent_windows='true', blurring='true',
+                           popup_blurring='true', reduce_window_opacity='16',
+                           joined_inactive_tabs='false', group_toolbar_buttons='false',
+                           scrollbar_width='10', slim_toolbars='false')
+    cfg['Hacks'] = dict(transparent_dolphin_view='true', blur_translucent='true')
+    cfg['GeneralColors'] = {
+        'window.color': '#08090c', 'window.text.color': '#f5f5f5',
+        'base.color': '#08090c', 'alt.base.color': '#111318', 'text.color': '#f5f5f5',
+        'button.color': '#16181e', 'button.text.color': '#f5f5f5',
+        'highlight.color': accent, 'highlight.text.color': ink, 'highlighted.text.color': ink,
+        'focus.color': accent, 'hover.color': accent, 'link.color': '#78bcff',
+        'tooltip.base.color': '#111318', 'tooltip.text.color': '#ffffff'}
+    svg = ET.Element('svg', xmlns='http://www.w3.org/2000/svg', width='240', height='480')
+    states = ('normal', 'focused', 'pressed', 'toggled', 'disabled')
+    clear = 'transparent'
+    button = ('#16181e', '#292d35', accent, accent, '#141519')
+    surfaces = {
+        'Window': (0, ['#08090c']*5),
+        'Toolbar': (0, ['#0c0e12']*5),
+        'Tab': (8, ('#14161b', '#252832', accent, accent, '#111215')),
+        'PanelButtonCommand': (6, button),
+        'PanelButtonTool': (6, (clear, '#282b32', accent, accent, clear)),
+        'LineEdit': (6, ['#111318']*5),
+        'ItemView': (5, (clear, '#252831', accent, accent, clear)),
+        'ScrollbarGroove': (0, [clear]*5),
+        'ScrollbarSlider': (4, ('#777982', accent, accent, accent, '#42434a')),
+        'Dock': (0, ['#0c0e12']*5),
+    }
+    for row, (section, (r, colors)) in enumerate(surfaces.items()):
+        prefix = 'lucent' + section.lower()
+        props = {'frame': 'true' if r else 'false', 'frame.element': prefix,
+                 'interior': 'true', 'interior.element': prefix,
+                 'text.normal.color': '#f5f5f5', 'text.focus.color': '#ffffff',
+                 'text.press.color': ink if colors[2] == accent else '#ffffff',
+                 'text.toggle.color': ink if colors[3] == accent else '#ffffff',
+                 'text.disabled.color': '#9698a0'}
+        for side in ('top','bottom','left','right'):
+            props['frame.' + side] = str(r)
+        cfg[section] = props
+        for col, (state, color) in enumerate(zip(states, colors)):
+            group = ET.SubElement(svg, 'g', transform=f'translate({col*48} {row*48})',
+                                  fill=color if color != clear else '#000000',
+                                  opacity='0' if color == clear else '1')
+            base = prefix + '-' + state
+            def rect(suffix, x, y, w, h):
+                ET.SubElement(group, 'rect', id=base+suffix, x=str(x), y=str(y),
+                              width=str(w), height=str(h))
+            rect('', r, r, 20, 20)
+            if not r:
+                continue
+            end = r + 20
+            rect('-top', r, 0, 20, r)
+            rect('-bottom', r, end, 20, r)
+            rect('-left', 0, r, r, 20)
+            rect('-right', end, r, r, 20)
+            for v, y, dy in [('top', r, -1), ('bottom', end, 1)]:
+                for h, x, dx in [('left', r, -1), ('right', end, 1)]:
+                    path = f'M{x} {y} l{dx*r} 0 A{r} {r} 0 0 {int(dx==dy)} {x} {y+dy*r} Z'
+                    ET.SubElement(group, 'path', id=base+'-'+v+h, d=path)
+    # Keep each slice self-contained when rendered by element ID.
+    for group in svg:
+        for child in group:
+            child.set('fill', group.get('fill'))
+            child.set('fill-opacity', group.get('opacity'))
+    return ET.tostring(svg, encoding='unicode')

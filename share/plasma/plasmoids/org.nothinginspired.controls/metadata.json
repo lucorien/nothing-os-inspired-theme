@@ -10,7 +10,7 @@
         "Description": "Clock, focus timer and quick links to KDE settings.",
         "Description[pl]": "Zegar, minutnik i skróty do ustawień KDE.",
         "License": "MIT",
-        "Version": "0.5.0",
+        "Version": "0.5.1",
         "Category": "Date and Time",
         "Icon": "preferences-system-time"
     },

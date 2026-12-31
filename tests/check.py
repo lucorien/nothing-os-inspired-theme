@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == '0.5.0'
+        assert pkg['KPlugin']['Version'] == '0.5.1'
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -198,7 +198,7 @@ def check_install():
             import shutil
             shutil.copytree(old, data, dirs_exist_ok=True)
             assert 'Old version backup' in run()
-            assert len(list((state/'nothing-inspired').glob('before-0.5.0.*'))) == 1
+            assert len(list((state/'nothing-inspired').glob('before-0.5.1.*'))) == 1
         else:
             run()
         assert not (data/'icons/NothingMono/scalable/places/network.svg').exists()

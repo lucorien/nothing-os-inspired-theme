@@ -100,7 +100,7 @@ const tasks = states.flatMap((state,row) => sides.map((edge,col) => {
     const y = horizontal ? (col===0 ? 42.5 : 11.5) : 27
     const dot = state==="progress" || state==="hover" ? "" :
         '<circle cx="'+x+'" cy="'+y+'" r="2.25" '+style(active?"Highlight":"Text",state==="minimized"?0.48:1)+'/>'
-    const body = frame(prefix,6,7,5,5,fill,0)
+    const body = frame(prefix,6,7,horizontal?7:5,horizontal?5:7,fill,0)
         .replace(new RegExp('(<g id="'+prefix+edge+'">.*?)(</g>)'), '$1'+dot+'$2')
     return '<g transform="translate('+col*80+' '+row*112+')">'+body+'</g>'
 })).join("\n")

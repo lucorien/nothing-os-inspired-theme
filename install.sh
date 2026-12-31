@@ -5,7 +5,8 @@ set -euo pipefail
 usage() {
     cat <<'HELP'
 bash install.sh                 Install files only
-bash install.sh --frost         Enable blur and require Qt 6 Kvantum + KvMojave
+bash install.sh --frost         Enable blur and require Qt 6 Kvantum
+bash install.sh --previous-glass Restore saved Lucent 0.5.0 Dolphin assignment
 bash install.sh --glass         Update files, select Plasma style, enable Dolphin/Settings transparency
 bash install.sh --no-glass      Restore previous blur and style, disable window opacity
 bash install.sh --fix           Upgrade files, set Plasma style and icons, keep wallpaper
@@ -28,7 +29,7 @@ stop() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 mode="${1:---install}"
 (( $# <= 1 )) || { usage >&2; exit 2; }
 case "$mode" in
-    --install|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost) ;;
+    --install|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost|--previous-glass) ;;
     -h|--help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
 esac
@@ -86,7 +87,7 @@ enable_blur() {
         *) stop 'Unexpected blur configuration result.' ;;
     esac
 }
-if [[ "$mode" == --frost ]]; then
+if [[ "$mode" == --frost || "$mode" == --previous-glass ]]; then
     enable_blur
     exit 0
 fi
@@ -125,7 +126,7 @@ old_release() {
     [[ -d "$1" ]] || return 1
     [[ -z "$(find "$1" ! -type f ! -type d -print -quit)" ]] || return 1
     actual="$(cd -- "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum)" || return 1
-    for version in 0.4.0 0.3.1g 0.3.1f 0.3.1e 0.3.1d 0.3.1b 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
+    for version in 0.5.0 0.4.0 0.3.1g 0.3.1f 0.3.1e 0.3.1d 0.3.1b 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
         manifest="$PWD/tools/${1##*/}.$version.sha256"
         [[ -f "$manifest" ]] || continue
         # A standalone network fix may already have removed this one alias.
@@ -201,7 +202,7 @@ retire_wallpapers() {
 
 if (( ${#upgrade[@]} )); then
     mkdir -p -- "$state/nothing-inspired"
-    backup="$(mktemp -d -- "$state/nothing-inspired/before-0.5.0.XXXXXXXX")"
+    backup="$(mktemp -d -- "$state/nothing-inspired/before-0.5.1.XXXXXXXX")"
     printf 'Old version backup: %s\n' "$backup"
     for item in "${upgrade[@]}"; do
         dest="$data/$item"
