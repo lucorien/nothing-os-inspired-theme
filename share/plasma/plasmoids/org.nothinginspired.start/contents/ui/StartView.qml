@@ -252,7 +252,6 @@ FocusScope {
                     color: cell.indicated && activeIcon.status !== Image.Ready
                         ? (localAsset.visible ? "#328bff" : "#1765d0")
                         : view.adaptiveIcons ? view.disc : "transparent"
-                    border.color: view.adaptiveIcons ? "#44ffffff" : "transparent"
                     Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
                 }
                 Image {

@@ -83,15 +83,6 @@ Item {
                 overlay.ready = true
             }
         }
-        Rectangle {
-            objectName: "nothing-task-ring"
-            anchors.fill: parent
-            radius: width / 2
-            color: "transparent"
-            antialiasing: true
-            border.width: 1
-            border.color: overlay.current && !overlay.hover ? "#30000000" : "#44ffffff"
-        }
     }
     Component { id: factory; Highlight {} }
     function scan() {

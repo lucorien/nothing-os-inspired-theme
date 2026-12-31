@@ -28,11 +28,10 @@ Window {
         onTriggered: {
             const item = manager.overlays[0]
             if (!item || item.parent !== item.icon.parent || !item.ready || item.width !== 40 || item.height !== 40) return Qt.exit(1)
-            const ring = item.children[1]
-            if (!ring.visible || ring.width !== 40 || ring.height !== 40 || ring.radius !== 20 || ring.border.width !== 1) return Qt.exit(1)
+            if (item.children.length !== 1) return Qt.exit(1)
             if (step === 2) {
-                if (item.children[0].opacity !== 0 || item.opacity !== 1 || !Qt.colorEqual(ring.border.color, "#44ffffff")) return Qt.exit(1)
-                console.log("Idle outline passed")
+                if (item.children[0].opacity !== 0 || item.opacity !== 1) return Qt.exit(1)
+                console.log("No idle outline passed")
                 return Qt.quit()
             }
             const ctx = item.children[0].getContext("2d")

@@ -49,8 +49,6 @@ MouseArea {
         radius: width / 2
         color: button.discColor
         antialiasing: true
-        border.width: 1
-        border.color: "#44ffffff"
         Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
         visible: button.dots || button.keyName === "nothing-start-classic"
         Repeater {
