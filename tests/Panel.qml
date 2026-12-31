@@ -29,7 +29,7 @@ Window {
             const item = manager.overlays[0]
             if (!item || item.parent !== item.icon.parent || !item.ready || item.width !== 40 || item.height !== 40) return Qt.exit(1)
             if (item.children.length !== 1) return Qt.exit(1)
-            if (step === 2) {
+            if (step === 7) {
                 if (item.children[0].opacity !== 0 || item.opacity !== 1) return Qt.exit(1)
                 console.log("No idle outline passed")
                 return Qt.quit()
@@ -39,10 +39,16 @@ Window {
             const middle = (32*64+32)*4
             const rim = (32*64+10)*4
             console.log("RGB test",step,d[middle],d[rim],d[rim+2],d[3])
-            if (d[3] || d[middle] !== (step ? 255 : 0) || d[rim] !== (step ? 23 : 255)) return Qt.exit(1)
+            const expected = [[255,255,255],[23,101,208],[23,113,80],[23,113,80],[23,101,208],[23,113,80],[255,255,255]][step]
+            if (item.children[0].opacity !== 1 || d[3] || d[middle] !== (step === 0 || step === 6 ? 0 : 255)
+                || expected.some((value, i) => value !== d[rim+i])) return Qt.exit(1)
             step++
-            task.containsMouse = step === 1
-            if (step === 2) task.model = {IsActive:false}
+            task.containsMouse = step === 1 || step === 4
+            if (step === 2) task.model = {IsWindow:true, IsActive:false}
+            if (step === 3) task.model = {IsWindow:true, IsMinimized:true, IsActive:true}
+            if (step === 5) task.model = {IsGroupParent:true}
+            if (step === 6) task.model = {IsGroupParent:true, IsActive:true}
+            if (step === 7) task.model = {IsLauncher:true}
         }
     }
 }

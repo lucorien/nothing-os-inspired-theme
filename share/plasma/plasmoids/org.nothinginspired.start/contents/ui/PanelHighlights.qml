@@ -19,7 +19,9 @@ Item {
         objectName: "nothing-task-disc"
         readonly property bool hover: !!task?.containsMouse
         readonly property bool current: !!task?.model?.IsActive && !task?.model?.IsMinimized
-        readonly property bool wanted: (hover || current) && width > 0
+        readonly property bool running: !!task?.model?.IsWindow || !!task?.model?.IsGroupParent
+        readonly property string mode: hover ? "hover" : current ? "active" : running ? "running" : "idle"
+        readonly property bool wanted: mode !== "idle" && width > 0
         property int generation: 0
         property url imageUrl
         property bool ready: false
@@ -47,7 +49,7 @@ Item {
             function onSourceChanged() { overlay.invalidate() }
         }
         onWantedChanged: if (wanted) Qt.callLater(capture)
-        onHoverChanged: if (ready) art.requestPaint()
+        onModeChanged: if (ready && mode !== "idle") art.requestPaint()
         Component.onCompleted: Qt.callLater(capture)
         Canvas {
             id: art
@@ -66,8 +68,8 @@ Item {
                 ctx.drawImage(url,0,0,64,64)
                 const pixels = ctx.getImageData(0,0,64,64)
                 const data = pixels.data
-                const base = overlay.hover ? [23,101,208] : [255,255,255]
-                const ink = overlay.hover ? 255 : 0
+                const base = overlay.hover ? [23,101,208] : overlay.current ? [255,255,255] : [23,113,80]
+                const ink = overlay.mode === "active" ? 0 : 255
                 let peak = 0
                 for (let i=0; i<data.length; i+=4) {
                     const x = (i/4)%64 - 31.5
