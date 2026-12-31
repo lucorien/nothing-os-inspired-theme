@@ -5,7 +5,7 @@
     "Description": "CPU, GPU, memory and network activity from KDE System Monitor",
     "Category": "System Information",
     "Icon": "utilities-system-monitor",
-    "Version": "0.7.2",
+    "Version": "0.7.5",
     "License": "MIT"
   },
   "KPackageStructure": "Plasma/Applet",
