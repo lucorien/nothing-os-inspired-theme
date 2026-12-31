@@ -6,12 +6,12 @@ import "AppIcons.js" as Icons
 
 FocusScope {
     id: view
-    property bool adaptiveIcons: false
+    property bool adaptiveIcons: true
     readonly property color accent: Kirigami.Theme.highlightColor
     // Keep a dark base even for bright accents. The monochrome PNG adds a smoke layer.
     readonly property color disc: Qt.rgba(0.055 + accent.r * 0.22,
                                            0.055 + accent.g * 0.22,
-                                           0.055 + accent.b * 0.22, 0.92)
+                                           0.055 + accent.b * 0.22, 0.78)
     property string userName: ""
     property var favorites: []
     property var applications: []
@@ -94,16 +94,16 @@ FocusScope {
         height: 44; spacing: 11
         Rectangle {
             Layout.preferredWidth: 40; Layout.preferredHeight: 40; radius: 20
-            color: "#343436"; border.color: "#56ffffff"
+            color: view.adaptiveIcons ? view.disc : "#343436"; border.color: "#56ffffff"
             Text {
                 anchors.centerIn: parent
                 text: view.userName.slice(0,1).toUpperCase()
-                color: "#ffffff"; font.pixelSize: 18; font.weight: Font.Medium
+                color: "#ffffff"; font.family: "Geist"; font.pixelSize: 18; font.weight: Font.Medium
             }
         }
         Text {
             text: view.userName
-            font.pixelSize: 16; font.weight: Font.DemiBold
+            font.family: "Geist"; font.pixelSize: 16; font.weight: Font.DemiBold
             color: "#ffffff"; elide: Text.ElideRight
             Layout.maximumWidth: view.width * 0.26
             Layout.rightMargin: 13
@@ -113,13 +113,13 @@ FocusScope {
             objectName: "search"
             Layout.fillWidth: true; Layout.preferredHeight: 42
             color: "#ffffff"; placeholderTextColor: "#c5c5ca"
-            font.pixelSize: 14; leftPadding: 43; rightPadding: 38
+            font.family: "Geist"; font.pixelSize: 14; leftPadding: 43; rightPadding: 38
             placeholderText: view.polish ? "Szukaj aplikacji" : "Search applications"
             Accessible.name: placeholderText
             selectByMouse: true
             selectionColor: "#737376"; selectedTextColor: "white"
             background: Rectangle {
-                radius: height / 2; color: "#78040406"
+                radius: height / 2; color: "#59040406"
                 border.color: search.activeFocus ? "#6dffffff" : "#34ffffff"
                 Image {
                     source: "../images/search.png"; width: 18; height: 18; sourceSize: Qt.size(36,36)
@@ -132,7 +132,7 @@ FocusScope {
                 anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
                 Accessible.name: view.polish ? "Wyczyść" : "Clear"
                 onClicked: { search.clear(); search.forceActiveFocus() }
-                contentItem: Text { text: "×"; color: "white"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font.pixelSize: 20 }
+                contentItem: Text { text: "×"; color: "white"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font.family: "Geist"; font.pixelSize: 20 }
             }
             onAccepted: view.launch(Math.max(0,grid.currentIndex))
             Keys.onDownPressed: if (grid.count) { grid.forceActiveFocus(); grid.currentIndex = 0 }
@@ -145,7 +145,7 @@ FocusScope {
     Rectangle {
         id: tabs
         anchors { top: top.bottom; topMargin: 16; left: top.left; right: top.right }
-        height: 46; radius: 23; color: "#65030306"; border.color: "#1dffffff"
+        height: 46; radius: 23; color: "#50030306"; border.color: "#1dffffff"
         MenuButton {
             objectName: "favorites"
             x: 4; y: 4; height: 38; width: (parent.width-12) / 2
@@ -230,12 +230,12 @@ FocusScope {
                     visible: !localAsset.visible
                     source: visible ? cell.modelData.glyph : ""
                 }
-                scale: pointer.pressed ? 0.94 : 1
-                Behavior on scale { NumberAnimation { duration: 85 } }
+                scale: pointer.pressed ? 0.94 : pointer.containsMouse ? 1.055 : 1
+                Behavior on scale { NumberAnimation { duration: 135; easing.type: Easing.OutCubic } }
             }
             Text {
                 anchors { top: logo.bottom; topMargin: 5; left: parent.left; right: parent.right; leftMargin: 6; rightMargin: 6 }
-                text: cell.modelData.label; color: "#ffffff"; font.pixelSize: 13
+                text: cell.modelData.label; color: "#ffffff"; font.family: "Geist"; font.pixelSize: 14
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight; maximumLineCount: 2; wrapMode: Text.Wrap
                 textFormat: Text.PlainText
@@ -257,7 +257,7 @@ FocusScope {
         text: view.inFavorites ? (view.polish ? "Dodaj ulubione prawym przyciskiem\nw zakładce Wszystkie aplikacje." : "Right-click an app in All applications\nto add it to Favorites.") :
               (view.polish ? "Brak aplikacji" : "No applications found")
         horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
-        color: "#f7f7f7"; font.pixelSize: 14
+        color: "#f7f7f7"; font.family: "Geist"; font.pixelSize: 14
     }
     Controls.Menu {
         id: context

@@ -73,7 +73,7 @@ Item {
         height: u * 208
         anchors.centerIn: parent
         radius: 36 * u
-        color: "#db141517"
+        color: Qt.rgba(0.055 + face.accent.r * 0.08, 0.055 + face.accent.g * 0.08, 0.055 + face.accent.b * 0.08, 0.68)
         border.width: 1
         border.color: face.activeFocus ? face.ink : "#20ffffff"
         antialiasing: true
@@ -119,7 +119,7 @@ Item {
                 width: 180 * card.u
                 height: 48 * card.u
                 color: "#f3f5f7"
-                font.pixelSize: Math.max(1, 17 * card.u)
+                font.family: "Geist"; font.pixelSize: Math.max(1, 17 * card.u)
                 font.weight: Font.Medium
                 fontSizeMode: Text.HorizontalFit
                 minimumPixelSize: 8
@@ -132,7 +132,7 @@ Item {
                 width: 141 * card.u
                 height: 48 * card.u
                 color: "#c5c9d0"
-                font.pixelSize: Math.max(1, 14 * card.u)
+                font.family: "Geist"; font.pixelSize: Math.max(1, 14 * card.u)
                 font.weight: Font.Medium
                 font.letterSpacing: 1.3 * card.u
                 fontSizeMode: Text.HorizontalFit
@@ -151,7 +151,7 @@ Item {
                     x: card.u * 31
                     y: card.u * 13
                     color: "#f3f5f7"
-                    font.pixelSize: Math.max(1, 17 * card.u)
+                    font.family: "Geist"; font.pixelSize: Math.max(1, 17 * card.u)
                     font.weight: Font.DemiBold
                     width: 235 * card.u
                     fontSizeMode: Text.HorizontalFit
@@ -163,7 +163,7 @@ Item {
                     anchors.rightMargin: card.u * 31
                     y: card.u * 13
                     color: face.ink
-                    font.pixelSize: Math.max(1, 17 * card.u)
+                    font.family: "Geist"; font.pixelSize: Math.max(1, 17 * card.u)
                     font.weight: Font.DemiBold
                     text: face.clockText
                 }
@@ -190,7 +190,7 @@ Item {
                         }
                         Text {
                             anchors.centerIn: parent
-                            font.pixelSize: Math.max(1, (parent.row === 0 ? 11 : 14) * card.u)
+                            font.family: "Geist"; font.pixelSize: Math.max(1, (parent.row === 0 ? 11 : 14) * card.u)
                             font.weight: parent.today ? Font.Bold : Font.Medium
                             color: parent.today ? (face.brightness > 0.55 ? "#101113" : "white")
                                 : (parent.row === 0 ? "#a5a9ae" : "#f3f5f7")

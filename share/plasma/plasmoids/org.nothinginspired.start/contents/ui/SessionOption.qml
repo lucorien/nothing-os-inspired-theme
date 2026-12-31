@@ -22,7 +22,7 @@ Controls.MenuItem {
             anchors.verticalCenter: parent.verticalCenter
             text: option.text
             color: "#f6f6f7"
-            font.pixelSize: 14
+            font.family: "Geist"; font.pixelSize: 14
             font.weight: Font.Medium
         }
     }

@@ -1,12 +1,22 @@
 # Nothing OS Inspired Theme
 
-**0.3.1 preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
+**0.4.0 preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
 
 A Nothing OS–inspired desktop for **KDE Plasma 6**, designed with Bazzite in mind. Monochrome icons, translucent panels and a dot-matrix clock pair with two color schemes, Nothing Red and Nothing Ice.
 
 ![Nothing Start · Signal](docs/signal-desktop.jpg)
 
-_Preview of Nothing Start with sample apps and an illustrative panel layout._
+_Nothing Start and Nothing Controls rendered from QML with sample data and an illustrative panel._
+
+## New in 0.4.0
+
+Inspired by [Nothing OS 5.0](https://pl.nothing.tech/nothing-os), this update adds a translucent desktop widget, lighter Plasma surfaces, Geist typography and subtle hover animations. New Nothing Start instances follow the KDE accent by default. Existing preferences are preserved.
+
+Run `bash install.sh --glass` in a Plasma session to update without replacing the wallpaper or the panel layout. Sign out and back in. Open **Edit Mode → Add Widgets → Nothing Controls** and drag the widget onto the desktop.
+
+**Nothing Controls** shows the local time and date, a 5, 15, 25 or 45 minute countdown and shortcuts to KDE Network, Bluetooth, Sound and Display settings. The ring shows time remaining. Completion is visual only. The timer resets if Plasma restarts. Settings buttons open the corresponding KDE modules and never toggle devices directly.
+
+The widgets use [Geist](https://github.com/vercel/geist-font/tree/d07fbc10040381664adb11ca590ba9402ee1914c) from Vercel. The installer places the fonts in your user font directory and keeps the existing system font selection. The font files are covered by the [SIL Open Font License](share/fonts/NothingGeist/OFL.txt).
 
 ## Features
 
@@ -47,7 +57,7 @@ Run the same command after installing more games. Missing or unsupported artwork
 
 ## Adaptive icon backgrounds
 
-Open Nothing Start settings → **Appearance** → **Match icon backgrounds to the KDE accent** and apply. Select the wallpaper accent in KDE Colors to follow wallpaper changes. A fixed accent gives a fixed tint. This opt-in setting affects favorites, all apps and search results. Panel icons and original artwork stay unchanged.
+Open Nothing Start settings → **Appearance** → **Match icon backgrounds to the KDE accent** and apply. Select the wallpaper accent in KDE Colors to follow wallpaper changes. A fixed accent gives a fixed tint. This default setting affects favorites, all apps and search results. Panel icons and original artwork stay unchanged.
 
 ## Blur by default
 
@@ -55,7 +65,7 @@ Open Nothing Start settings → **Appearance** → **Match icon backgrounds to t
 
 `--no-glass` disables the opacity script and restores managed blur, application style and assignments if unchanged. The generated profile stays in ~/.config/Kvantum/NothingFrost. Files-only installation does not activate effects.
 
-## From 0.3.0 to 0.3.1
+## Files-only upgrade
 
 Extract the new package into its own folder, run `bash install.sh` there and sign out and back in. This keeps your current panel, launcher selection and transparency settings. The arrow beside **Shut down** opens **Lock**, **Log out** and **Switch user**. Unavailable session actions are disabled. Press Escape to dismiss the menu.
 
@@ -85,8 +95,8 @@ Sleep, restart and shut down are displayed when the session supports them. Logou
 | --- | ---: | --- |
 | Floating panel | 44% | Icons, tray and text |
 | Round application icon backgrounds | 52% | White symbols |
-| Plasma dialog and launcher backgrounds | 68% | Content |
-| Plasma widget backgrounds | 64% | Content |
+| Plasma dialog and launcher backgrounds | 60% | Content |
+| Plasma widget backgrounds | 56% | Content |
 | Tooltips | 78% | Content |
 | Dolphin and System Settings (fallback) | 86% | KWin applies opacity to the entire window, including text and icons. |
 
@@ -117,10 +127,10 @@ Add **Nothing Dot Clock** via the desktop widget picker. Click for a calendar an
 
 ## Compatibility and recovery
 
-- Upgrades recognize original 0.2.0–0.2.3 and 0.3.0 components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.3.1.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
+- Upgrades recognize original 0.2.0–0.2.3 and 0.3.x components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.4.0.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
 - Nothing Mono inherits network indicators from Breeze. The legacy [network repair](fix-network-icon.sh) is only needed on 0.2.0–0.2.2 installations that have not been upgraded.
 - The separate icon repair helper checks known app names and desktop entries. It can replace an absolute icon path in a local shortcut or create a per-user copy of a system or Flatpak launcher. Local copies may mask later updates. Use `--restore-icons` and then `--fix` to refresh them. The original files and button settings are recorded under `$XDG_STATE_HOME/nothing-inspired/icons`. Later user edits are preserved. Unknown programs and tray icons can supply their own artwork.
-- To uninstall, select Kickoff again, remove the clock and any remaining Nothing Start widget, then choose another global theme, desktop and lock wallpaper. Run `bash install.sh --uninstall` from the installed release. This disables the window script when active, restores managed icon overrides and moves matching components to the recovery directory. Manually selected preferences must be restored separately.
+- To uninstall, select Kickoff again, remove the controls widget, clock and any remaining Nothing Start widget, then choose another global theme, desktop and lock wallpaper. Run `bash install.sh --uninstall` from the installed release. This disables the window script when active, restores managed icon overrides and moves matching components to the recovery directory. Manually selected preferences must be restored separately.
 
 ## Project notes
 

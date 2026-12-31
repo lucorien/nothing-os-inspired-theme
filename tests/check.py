@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == '0.3.1'
+        assert pkg['KPlugin']['Version'] == '0.4.0'
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -91,10 +91,17 @@ def validate_assets():
             rect = frame.find(f".//*[@id='{role}']")[0]
             assert rect.get('fill-opacity') == ('1' if subdir in ('solid','opaque') else '0.44')
     for subdir in ('', 'translucent', 'solid', 'opaque'):
-        for element,alpha in [('dialogs/background',0.68),('widgets/background',0.64),('widgets/tooltip',0.78)]:
+        for element,alpha in [('dialogs/background',0.60),('widgets/background',0.56),('widgets/tooltip',0.78)]:
             surface = ET.parse(STYLE/subdir/(element+'.svg'))
             center = surface.find(".//*[@id='center']")[0]
             assert float(center.get('fill-opacity')) == (1 if subdir in ('solid','opaque') else alpha)
+    controls = SHARE/"plasma/plasmoids/org.nothinginspired.controls/contents/ui"
+    for component in ("Dashboard.qml", "Tile.qml", "main.qml"):
+        assert (controls/component).is_file()
+    fonts = SHARE/"fonts/NothingGeist"
+    assert (fonts/"OFL.txt").is_file()
+    for weight in ("Regular", "Medium", "SemiBold"):
+        assert (fonts/f"Geist-{weight}.ttf").read_bytes()[:4] == bytes([0,1,0,0])
     start = SHARE/'plasma/plasmoids/org.nothinginspired.start'
     assert 'org.kde.plasma.launchermenu' in json.loads((start/'metadata.json').read_text())['X-Plasma-Provides']
     ET.parse(start/'contents/config/main.xml')
@@ -167,7 +174,7 @@ def check_install():
                                cwd=tmp, capture_output=True, text=True)
             assert bool(r.returncode) == error, (args,r.stdout,r.stderr)
             return r.stdout
-        assert len(run('--dry-run').splitlines()) == 12
+        assert len(run('--dry-run').splitlines()) == 14
         assert not data.exists()
         probe = data/'plasma/look-and-feel'/LOOK.name
         probe.mkdir(parents=True)
@@ -186,7 +193,7 @@ def check_install():
             import shutil
             shutil.copytree(old, data, dirs_exist_ok=True)
             assert 'Old version backup' in run()
-            assert len(list((state/'nothing-inspired').glob('before-0.3.1.*'))) == 1
+            assert len(list((state/'nothing-inspired').glob('before-0.4.0.*'))) == 1
         else:
             run()
         assert not (data/'icons/NothingMono/scalable/places/network.svg').exists()

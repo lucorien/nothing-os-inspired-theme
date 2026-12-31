@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Nothing OS Inspired Theme contributors"
+            }
+        ],
+        "Id": "org.nothinginspired.controls",
+        "Name": "Nothing Controls",
+        "Description": "Clock, focus timer and quick links to KDE settings.",
+        "Description[pl]": "Zegar, minutnik i skróty do ustawień KDE.",
+        "License": "MIT",
+        "Version": "0.4.0",
+        "Category": "Date and Time",
+        "Icon": "preferences-system-time"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

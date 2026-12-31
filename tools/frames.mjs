@@ -74,8 +74,8 @@ function surface(file, radius, mx, my, alpha) {
 }
 for (const [file,radius,mx,my,alpha] of [
     ["widgets/panel-background",22,10,5,0.44],
-    ["dialogs/background",18,13,13,0.68],
-    ["widgets/background",18,14,14,0.64],
+    ["dialogs/background",22,13,13,0.60],
+    ["widgets/background",22,14,14,0.56],
     ["widgets/tooltip",12,11,8,0.78]
 ]) {
     surface(file,radius,mx,my,alpha)

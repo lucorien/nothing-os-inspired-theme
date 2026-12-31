@@ -42,7 +42,7 @@ Controls.AbstractButton {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: button.text
-                font.pixelSize: button.textSize
+                font.family: "Geist"; font.pixelSize: button.textSize
                 font.weight: button.selected ? Font.DemiBold : Font.Medium
                 color: button.selected && !button.down ? "#121214" : "#f7f7f8"
             }

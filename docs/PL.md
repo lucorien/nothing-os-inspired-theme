@@ -1,10 +1,16 @@
-# Nothing OS Inspired Theme 0.3.1
+# Nothing OS Inspired Theme 0.4.0
 
 [English](../README.md) · KDE Plasma 6 · Bazzite
 
 ![Nothing Start · Signal](signal-desktop.jpg)
 
 Podgląd Nothing Start z przykładowymi aplikacjami i wizualizacją panelu. Wszystkie cztery tapety znajdziesz po instalacji w ustawieniach pulpitu Plazmy. Domyślną tapetą pozostaje Orbit. Grafiki wygenerowane przez AI przeskalowano do 4K i osobno wykadrowano dla monitorów ultrawide.
+
+## Aktualizacja do 0.4.0
+
+Uruchom `bash install.sh --glass` w sesji Plazmy, a następnie wyloguj się i zaloguj. Tapeta i układ panelu zostaną zachowane. W trybie edycji pulpitu wybierz **Dodaj widżety → Nothing Controls**. Nowy widżet działa niezależnie od Nothing Dot Clock.
+
+Zegar pokazuje lokalny czas i datę. Wybierz 5, 15, 25 lub 45 minut i kliknij Start. Koniec odliczania sygnalizuje czerwony pierścień bez dźwięku. Restart Plazmy resetuje minutnik. Cztery przyciski otwierają ustawienia sieci, Bluetooth, dźwięku i ekranu. Czcionka Geist jest instalowana dla bieżącego użytkownika bez zmiany domyślnej czcionki systemowej.
 
 ## Tapety
 
@@ -28,7 +34,7 @@ Uruchom `bash install.sh --fix` z zainstalowanym w systemie ImageMagick. Motyw k
 
 Kliknij prawym przyciskiem Nothing Start → ustawienia widżetu → **Wygląd** → **Dopasuj tła ikon do akcentu KDE**. Kliknij Zastosuj. W ustawieniach kolorów KDE wybierz akcent z bieżącej tapety, aby tła zmieniały się razem z nią. Ręcznie ustawiony akcent daje stały odcień.
 
-Opcja jest domyślnie wyłączona. Dotyczy Ulubionych, wszystkich aplikacji i wyników wyszukiwania. Nie zmienia paska ani plików ikon. Aplikacje spoza zestawu zachowują własne symbole.
+Opcja jest domyślnie włączona dla nowych widżetów. Dotyczy Ulubionych, wszystkich aplikacji i wyników wyszukiwania. Nie zmienia paska ani plików ikon. Aplikacje spoza zestawu zachowują własne symbole.
 
 ## Domyślne rozmycie
 
@@ -40,7 +46,7 @@ Bez tych zależności działa rozmycie Plazmy i przezroczystość całych okien 
 
 ## Aktualizacja z 0.3.0
 
-Otwórz folder **Nothing-KDE-0.3.1** z nowego archiwum. W Konsoli wykonaj bez sudo
+Otwórz folder **Nothing-KDE-0.4.0** z nowego archiwum. W Konsoli wykonaj bez sudo
 
 ```bash
 bash install.sh
@@ -52,7 +58,7 @@ Wyloguj się i zaloguj ponownie. Jeśli masz już włączony **Nothing Start**, 
 
 ## Aktualizacja z 0.2.3
 
-1. Wypakuj archiwum do nowego folderu **Nothing-KDE-0.3.1**. W Dolphinie otwórz folder, w którym widzisz plik `install.sh` tej wersji.
+1. Wypakuj archiwum do nowego folderu **Nothing-KDE-0.4.0**. W Dolphinie otwórz folder, w którym widzisz plik `install.sh` tej wersji.
 2. Otwórz tam Konsolę i uruchom bez sudo
 
    ```bash
@@ -79,8 +85,8 @@ Na dole są **Uśpij**, **Uruchom ponownie** i **Wyłącz**, o ile bieżąca ses
 | --- | ---: |
 | Panel | 56% |
 | Tła okrągłych ikon | 48% |
-| Tło menu i okien podręcznych Plazmy | 32% |
-| Tła widżetów Plazmy | 36% |
+| Tło menu i okien podręcznych Plazmy | 40% |
+| Tła widżetów Plazmy | 44% |
 | Tła podpowiedzi | 22% |
 | Dolphin i Ustawienia systemowe (bez Kvantum) | 14% całego okna |
 
@@ -111,7 +117,7 @@ Opcje `--apply` i `--apply-16x9` mogą zmienić tapetę na wszystkich monitorach
 
 ## Kopie i powrót do poprzedniego wyglądu
 
-Instalator rozpoznaje niezmienione wydania 0.2.0–0.2.3 i 0.3.0 oraz wcześniejszą poprawkę sieci. Zamieniane elementy trafiają domyślnie do `~/.local/state/nothing-inspired/before-0.3.1.*`. Jeśli skrypt zgłosi różnice w plikach, nie kasuj własnych modyfikacji. Sprawdź najpierw, czy uruchamiasz skrypt z nowego folderu.
+Instalator rozpoznaje niezmienione wydania 0.2.0–0.2.3 i 0.3.x oraz wcześniejszą poprawkę sieci. Zamieniane elementy trafiają domyślnie do `~/.local/state/nothing-inspired/before-0.4.0.*`. Jeśli skrypt zgłosi różnice w plikach, nie kasuj własnych modyfikacji. Sprawdź najpierw, czy uruchamiasz skrypt z nowego folderu.
 
 Opcje naprawy ikon mogą utworzyć lokalną kopię systemowego skrótu lub skrótu Flatpaka. Kopie mogą przesłaniać nowsze wersje skrótów aplikacji. Aby je odświeżyć, uruchom kolejno `--restore-icons` i `--fix`. Dane potrzebne do wycofania podmian znajdują się w `~/.local/state/nothing-inspired/icons/`, o ile nie zmieniono katalogu XDG.
 

@@ -10,7 +10,7 @@
         "Description": "Dark Plasma desktop with monochrome icons, Orbit wallpaper and a red accent.",
         "Description[pl]": "Ciemny pulpit z monochromatycznymi ikonami, tapetą Orbit i czerwonym akcentem.",
         "License": "MIT",
-        "Version": "0.3.1"
+        "Version": "0.4.0"
     },
     "KPackageStructure": "Plasma/LookAndFeel"
 }
