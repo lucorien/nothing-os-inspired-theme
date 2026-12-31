@@ -29,7 +29,7 @@ def ink(accent):
 
 
 def generate(root, accent):
-    name = 'NothingLucent053-' + accent[1:]
+    name = 'NothingLucent054-' + accent[1:]
     dest = root / name
     cfg = configparser.ConfigParser(interpolation=None, delimiters=('=',))
     cfg.optionxform = str
@@ -84,7 +84,7 @@ def restore():
 def profile(rollback=False):
     if rollback:
         target = previous.read_text().strip() if previous.is_file() else ''
-        if not re.fullmatch(r'NothingLucent(?:05[12]-)?[0-9a-fA-F]{6}', target) or not all(
+        if not re.fullmatch(r'NothingLucent(?:05[123]-)?[0-9a-fA-F]{6}', target) or not all(
                 (root/target/(target+ext)).is_file() for ext in ('.svg', '.kvconfig')):
             raise SystemExit('No saved earlier Dolphin profile.')
     else:
@@ -95,17 +95,24 @@ def profile(rollback=False):
     parser.read(path)
     changes = {}
     apps = parser['Applications'] if 'Applications' in parser else {}
+    # Respect an existing explicit plasmashell style. Only manage our own assignment.
+    shell_custom = any('plasmashell' in [v.strip() for v in group.split(',')]
+                       and not name.startswith('NothingLucent054-')
+                       for name, group in apps.items())
+    managed = {'dolphin'} if shell_custom else {'dolphin', 'plasmashell'}
     for name in set(apps) | {target}:
         values = [v.strip() for v in apps.get(name,'').split(',') if v.strip()]
-        if name != target and 'dolphin' not in values:
+        if name != target and managed.isdisjoint(values):
             continue
-        if not rollback and 'dolphin' in values and re.fullmatch(r'NothingLucent(?:05[12]-)?[0-9a-fA-F]{6}', name):
+        if not rollback and 'dolphin' in values and re.fullmatch(r'NothingLucent(?:05[123]-)?[0-9a-fA-F]{6}', name):
             with tempfile.NamedTemporaryFile('w', dir=root, delete=False) as tmp:
                 tmp.write(name)
             os.replace(tmp.name, previous)
-        values = [v for v in values if v != 'dolphin']
+        values = [v for v in values if v not in managed]
         if name == target:
             values.append('dolphin')
+            if not rollback and not shell_custom:
+                values.append('plasmashell')
         changes[(str(path),'Applications',name)] = ','.join(values) or missing
     changes[style] = 'kvantum-dark'
     return changes

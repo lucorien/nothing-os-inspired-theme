@@ -1,9 +1,11 @@
+import org.kde.kirigami as Kirigami
 import QtQuick
 import QtQuick.Controls.Basic as Controls
 
 Controls.MenuItem {
     id: option
     required property string symbol
+    readonly property color accent: Kirigami.Theme.highlightColor
     implicitHeight: 40
     leftPadding: 12
     rightPadding: 12
@@ -14,8 +16,9 @@ Controls.MenuItem {
         spacing: 11
         Image {
             anchors.verticalCenter: parent.verticalCenter
+            visible: option.symbol.length > 0
             width: 18; height: 18
-            source: Qt.resolvedUrl("../images/" + option.symbol + ".png")
+            source: visible ? Qt.resolvedUrl("../images/" + option.symbol + ".png") : ""
             mipmap: true
         }
         Text {
@@ -28,7 +31,8 @@ Controls.MenuItem {
     }
     background: Rectangle {
         radius: 11
-        color: option.down ? "#42ffffff" : option.highlighted || option.hovered ? "#24ffffff" : "transparent"
-        border.color: option.visualFocus ? "#72ffffff" : "transparent"
+        color: option.down || option.highlighted || option.hovered
+               ? Qt.rgba(option.accent.r, option.accent.g, option.accent.b, option.down ? 0.42 : 0.26) : "transparent"
+        border.color: option.visualFocus ? option.accent : "transparent"
     }
 }

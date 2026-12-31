@@ -11,8 +11,8 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.root = root
     frost.previous = root/'previous.txt'
     frost.read = lambda key: '50,139,255'
-    old = 'NothingLucent052-d71920'
-    new = 'NothingLucent053-328bff'
+    old = 'NothingLucent053-d71920'
+    new = 'NothingLucent054-328bff'
     (root/old).mkdir()
     for ext in ('.kvconfig','.svg'):
         (root/old/(old+ext)).write_text('original')
@@ -20,17 +20,20 @@ with tempfile.TemporaryDirectory() as tmp:
     path.write_text(f'[Applications]\n{old}=dolphin,kate\n')
     changes = frost.profile()
     assert changes[str(path),'Applications',old] == 'kate'
-    assert changes[str(path),'Applications',new] == 'dolphin'
+    assert changes[str(path),'Applications',new] == 'dolphin,plasmashell'
     assert frost.profile() == changes
     profile = root/new
     svg = ET.parse(profile/(new+'.svg'))
     items = {el.get('id'):el for el in svg.iter() if el.get('id')}
-    assert len(items) == 290
+    assert len(items) == 380
+    assert items['lucentmenu-normal-topright'].get('fill-opacity') == '0.76'
+    assert items['lucentmenuitem-focused'].get('fill') == '#328bff'
+    assert items['lucentmenuitem-normal'].get('fill-opacity') == '0'
     assert items["lucenttoolbar-normal"].get("fill-opacity") == "0.23"
     assert items['lucenttab-toggled'].get('fill') == '#328bff'
     assert items['lucentwindow-normal'].get('fill') == '#040507'
     assert 'reduce_window_opacity=36' in (profile/(new+'.kvconfig')).read_text()
-    path.write_text(f'[Applications]\n{old}=kate\n{new}=dolphin\n')
+    path.write_text(f'[Applications]\n{old}=kate\n{new}=dolphin,plasmashell\n')
     back = frost.profile(True)
     assert back[str(path),'Applications',old] == 'kate,dolphin'
     assert back[str(path),'Applications',new] == frost.missing
@@ -44,3 +47,9 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.read = lambda key: '0,0,0,0' if key[2]=='AccentColor' else '94,94,94'
     assert frost.selection() == '#5e5e5e'
     assert items['lucenttab-normal'].get('fill-opacity') == '0'
+
+    path.write_text('[Applications]\nOther=plasmashell,kate\n')
+    frost.read = lambda key: '50,139,255'
+    custom = frost.profile()
+    assert custom[str(path),'Applications',new] == 'dolphin'
+    assert (str(path),'Applications','Other') not in custom

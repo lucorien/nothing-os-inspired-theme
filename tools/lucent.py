@@ -15,7 +15,7 @@ def paint(cfg, accent, ink):
         'highlight.color': accent, 'highlight.text.color': ink, 'highlighted.text.color': ink,
         'focus.color': accent, 'hover.color': accent, 'link.color': '#78bcff',
         'tooltip.base.color': '#111318', 'tooltip.text.color': '#ffffff'}
-    svg = ET.Element('svg', xmlns='http://www.w3.org/2000/svg', width='240', height='480')
+    svg = ET.Element('svg', xmlns='http://www.w3.org/2000/svg', width='240', height='576')
     states = ('normal', 'focused', 'pressed', 'toggled', 'disabled')
     clear = 'transparent'
     button = ('#16181e', '#292d35', accent, accent, '#141519')
@@ -29,6 +29,8 @@ def paint(cfg, accent, ink):
         'ItemView': (5, (clear, '#252831', accent, accent, clear)),
         'ScrollbarGroove': (0, [clear]*5),
         'ScrollbarSlider': (4, ('#777982', accent, accent, accent, '#42434a')),
+        'Menu': (12, ['#08090d']*5),
+        'MenuItem': (7, (clear, accent, accent, accent, clear)),
         'Dock': (0, ['#0c0e12']*5),
     }
     for row, (section, (r, colors)) in enumerate(surfaces.items()):
@@ -41,11 +43,15 @@ def paint(cfg, accent, ink):
                  'text.disabled.color': '#9698a0'}
         for side in ('top','bottom','left','right'):
             props['frame.' + side] = str(r)
+        if section == 'MenuItem':
+            props.update({'text.focus.color': ink, 'text.margin.top': '3',
+                          'text.margin.bottom': '3', 'text.margin.left': '6',
+                          'text.margin.right': '6'})
         cfg[section] = props
         for col, (state, color) in enumerate(zip(states, colors)):
             group = ET.SubElement(svg, 'g', transform=f'translate({col*48} {row*48})',
                                   fill=color if color != clear else '#000000',
-                                  opacity='0' if color == clear else {'Toolbar':'0.23', 'Dock':'0.44', 'LineEdit':'0.48'}.get(section,'1'))
+                                  opacity='0' if color == clear else {'Menu':'0.76', 'Toolbar':'0.23', 'Dock':'0.44', 'LineEdit':'0.48'}.get(section,'1'))
             base = prefix + '-' + state
             def rect(suffix, x, y, w, h):
                 ET.SubElement(group, 'rect', id=base+suffix, x=str(x), y=str(y),

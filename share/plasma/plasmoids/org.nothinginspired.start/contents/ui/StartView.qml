@@ -263,8 +263,16 @@ FocusScope {
     }
     Controls.Menu {
         id: context
-        Controls.MenuItem {
+        width: Math.max(226, pin.implicitWidth + 12)
+        padding: 6
+        background: Rectangle {
+            color: "#d008090c"
+            border.color: "#52ffffff"
+            radius: 16
+        }
+        SessionOption {
             id: pin
+            symbol: ""
             property bool adding: true
             property string keyId
             text: adding ? (view.polish ? "Dodaj do ulubionych" : "Add to favorites") :

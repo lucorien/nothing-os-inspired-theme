@@ -10,7 +10,7 @@
         "Description": "Translucent panels with rounded menus and notification surfaces.",
         "Description[pl]": "Półprzezroczyste panele, zaokrąglone menu i tła powiadomień.",
         "License": "MIT",
-        "Version": "0.5.3"
+        "Version": "0.5.4"
     },
     "KPackageStructure": "Plasma/Theme",
     "X-Plasma-API": "5.0"
