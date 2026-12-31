@@ -8,6 +8,7 @@ Run these commands from the repository root as a regular Linux user. Use Python 
 bash -n install.sh
 bash -n fix-network-icon.sh
 node tests/glass.mjs
+python3 -B tests/settings.py
 python3 tests/check.py
 ```
 
@@ -56,7 +57,7 @@ In the same isolated environment, 20 network icon names resolved to one Nothing 
 - [ ] Upgrade a test account from 0.2.0 with `--fix`. Check the panel, wallpaper, favorites, four-pane launcher and previous settings after `--restore-icons`.
 - [ ] Verify a Wine or Flatpak launcher with an absolute Icon path. Confirm it still launches and that the user override is removed on restore.
 
-- [ ] In a fresh Plasma 6 session on Bazzite 45, install without applying and confirm all nine components appear.
+- [ ] In a fresh Plasma 6 session on Bazzite 45, install without applying and confirm the installed components appear in their respective settings and widget pickers.
 - [ ] Apply Nothing Red, verify the existing panel layout and open Kickoff, KRunner and a notification.
 - [ ] Check the panel with maximized windows and at 100%, 125% and 150% scaling.
 - [ ] Check Dolphin folders, Breeze fallback icons, selected text and the Nothing Ice accent.
@@ -64,14 +65,21 @@ In the same isolated environment, 20 network icon names resolved to one Nothing 
 - [ ] Check Orbit at both aspect ratios, choose it manually for the lock screen and verify that no Plasma splash appears after signing back in.
 - [ ] Switch back to the original appearance, remove the widget, run the matching uninstaller and verify the recovery directory.
 
-## 0.4.0 desktop checks
+## Desktop widgets
 
 - [ ] Add Nothing Controls, resize it and verify all four buttons open their matching KDE settings modules.
 - [ ] Start a 5 minute countdown, pause, resume, suspend and verify that remaining time tracks the deadline. Check the completion ring and reset.
 - [ ] Verify Geist after signing back in, check the desktop font preference is unchanged and compare both launcher accent settings.
 
-## 0.6.1
+## Panel and session
 
 - [ ] Run `node tests/preview.mjs` to check repeated panel configuration and multi-panel handling.
 - [ ] Verify Midnight, Start and Nothing Controls in Plasma. Confirm volume and brightness percentages track their sliders.
 - [ ] On upgrade from 0.6.0, confirm that both KSplash keys are None and the old Splash.qml is absent.
+
+## Nothing Glass
+
+- [ ] Put Nothing Start and Icons-only Task Manager on the same panel. Launch, minimize, restore and close a pinned app. Check each state against the [README](../README.md).
+- [ ] Move the pointer between apps. Verify round highlights, white symbols and smooth transitions without dots or permanent rings.
+- [ ] Compare Monitor readings and blue dots under changing load. Check behavior when GPU sensors are missing.
+- [ ] Test Dolphin with and without Qt 6 Kvantum. Confirm that disabling glass restores the previous appearance.

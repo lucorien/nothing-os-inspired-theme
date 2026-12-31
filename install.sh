@@ -25,8 +25,8 @@ bash install.sh --apply-16x9    Install, select the global theme and set Orbit (
 bash install.sh --uninstall     Move this release to the local recovery folder
 
 Run as your regular user. Apply changes the wallpaper across the desktop.
-Switch back to Kickoff, choose another theme and wallpapers and remove the clock
-before uninstalling. Read README.md or docs/PL.md for details.
+Switch back to Kickoff, remove Nothing widgets and select another theme and wallpapers
+before uninstalling. Read README.md for details.
 HELP
 }
 stop() { printf 'Error: %s\n' "$*" >&2; exit 1; }
@@ -293,7 +293,6 @@ else
 fi
 if [[ "$mode" == --glass || "$mode" == --apply || "$mode" == --apply-16x9 ]]; then
     enable_blur
-    printf 'Po ponownym zalogowaniu kliknij Start prawym przyciskiem, pokaż zamienniki i wybierz Nothing Start.\n'
     printf 'After signing in again, right-click the launcher, open Alternatives and select Nothing Start.\n'
     if [[ "$mode" == --glass ]]; then exit 0; fi
 fi
