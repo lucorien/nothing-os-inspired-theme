@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Controls.Basic as Controls
 import org.kde.kirigami as Kirigami
 import "AppIcons.js" as Icons
+import "Flatpak.js" as Flatpak
 
 FocusScope {
     id: view
@@ -198,7 +199,15 @@ FocusScope {
             width: grid.cellWidth; height: grid.cellHeight
             readonly property bool indicated: pointer.containsMouse || pointer.pressed ||
                 (grid.activeFocus && grid.currentIndex === cell.index)
-            readonly property string customIcon: Icons.resolve(modelData.label)
+            readonly property string flatpakIcon: {
+                const id = String(modelData.key || "").toLowerCase().replace(/^applications:/, "").replace(/\.desktop$/, "")
+                const name = modelData.label.trim().toLowerCase()
+                for (const key of [id, name]) {
+                    if (Object.prototype.hasOwnProperty.call(Flatpak.icons, key)) return Flatpak.icons[key]
+                }
+                return ""
+            }
+            readonly property string customIcon: flatpakIcon || Icons.resolve(modelData.label)
             Accessible.role: Accessible.Button
             Accessible.name: modelData.label
             Accessible.onPressAction: view.launch(index)
@@ -222,7 +231,7 @@ FocusScope {
                     anchors.fill: parent
                     visible: status === Image.Ready && !activeIcon.visible
                     mipmap: true
-                    source: cell.customIcon ? Qt.resolvedUrl("../images/" + cell.customIcon + ".png") : ""
+                    source: cell.customIcon ? Qt.resolvedUrl("../images/" + cell.customIcon + (cell.flatpakIcon ? ".svg" : ".png")) : ""
                 }
                 Image {
                     id: activeIcon

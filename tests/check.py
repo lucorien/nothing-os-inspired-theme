@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == {'NothingInspired':'0.7.4', 'org.nothinginspired.start':'0.7.8', 'org.nothinginspired.monitor':'0.7.5'}.get(path.parent.name,'0.7.0')
+        assert pkg['KPlugin']['Version'] == {'NothingInspired':'0.7.4', 'org.nothinginspired.start':'0.7.9', 'org.nothinginspired.monitor':'0.7.5'}.get(path.parent.name,'0.7.0')
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -70,7 +70,15 @@ def validate_assets():
              "youtube-music antigravity transmission org.kde.spectacle nothing-gamepad nothing-bomb")
     assert set((favorites+" "+panel).split()) <= names
     app_icons = icon_dir/'scalable/apps'
-    assert len({p.read_bytes() for p in app_icons.glob('*.svg')}) == 99
+    assert len({p.read_bytes() for p in app_icons.glob('*.svg')}) == 135
+    hub = json.loads((icon_dir/'flathub.json').read_text())
+    assert len(hub) == len(set(hub.values())) == 36
+    launcher = SHARE/'plasma/plasmoids/org.nothinginspired.start/contents'
+    for app, alias in hub.items():
+        art = (app_icons/(app+'.svg')).read_text()
+        assert art == (app_icons/(alias+'.svg')).read_text() == (launcher/'images'/(alias+'.svg')).read_text()
+        blue = (launcher/'active'/(alias+'.svg')).read_text()
+        assert '#328bff' in blue and blue.replace('#328bff','#ffffff') == art
     assert not list(app_icons.glob('steam_icon_[1-9]*.svg'))
     assert not (app_icons/'silver-palace.svg').exists()
     assert icon_config['Icon Theme']['Inherits'].split(',')[0] == 'NothingGameArt'

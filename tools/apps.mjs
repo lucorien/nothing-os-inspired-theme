@@ -159,4 +159,62 @@ for(const [id,path] of Object.entries({
 glyph('org.libreoffice.LibreOffice',documentOutline)
 make('org.openrgb.OpenRGB',ring(32,23,11,3.6)+ring(23,39,11,3.6)+ring(41,39,11,3.6))
 glyph('se.sjoerd.lockpicker','M17 29H47V50H17ZM24 29V21A9 9 0 0 1 42 21M32 37V43',circle(32,37,3))
+// Flathub additions. Each entry supplies the exact ID, native alias, labels and vector.
+const hub = [
+['org.vinegarhq.Sober','sober','Sober',line('M23 13L51 23L41 51L13 41Z',6)+fill('M29 26L38 29L35 38L26 35Z')],
+['com.usebottles.bottles','bottles','Bottles',line('M25 14H39M27 15V24L18 37V47Q18 50 22 50H42Q46 50 46 47V37L37 24V15',3.6)+fill('M21 39Q27 33 33 38T43 38V47H21Z')],
+['org.prismlauncher.PrismLauncher','prismlauncher','Prism Launcher',line('M32 13L49 23V41L32 51L15 41V23ZM15 23L32 33L49 23M32 33V51M24 18L41 28V46',3.5)],
+['net.davidotek.pupgui2','protonup-qt','ProtonUp-Qt',line('M32 41V14M20 26L32 14L44 26M15 38V49H49V38',4.6)],
+['org.libretro.RetroArch','retroarch','RetroArch',fill('M18 15H23V21H41V15H46V22H41V27H47V33H52V46H46V39H41V45H35V40H29V45H23V39H18V46H12V33H17V27H23V22H18Z')+circle(25,32,3,bg)+circle(39,32,3,bg)],
+['org.onlyoffice.desktopeditors','desktopeditors','ONLYOFFICE Desktop Editors|ONLYOFFICE',fill('M12 24L32 14L52 24L32 34Z')+line('M14 33L32 42L50 33M14 41L32 50L50 41',3.6)],
+['md.obsidian.Obsidian','obsidian','Obsidian',fill('M32 11L48 25L43 46L31 53L16 43L20 23Z')+line('M31 14L27 29L33 49M27 29L45 25M27 29L19 42',2.4,bg)],
+['org.DolphinEmu.dolphin-emu','dolphin-emu','Dolphin Emulator|Dolphin Emu',fill('M11 36Q16 22 29 22L37 15L36 23Q44 24 48 32L54 35L46 37Q37 31 30 34L34 44L24 36Q19 37 15 43Z')+circle(42,30,1.6,bg)],
+['app.zen_browser.zen','zen-browser','Zen Browser|Zen',ring(32,32,20,3)+ring(32,32,14,3)+ring(32,32,8,3)],
+['org.ppsspp.PPSSPP','ppsspp','PPSSPP',line('M32 15V24M32 40V49M15 32H24M40 32H49',8)+circle(32,32,3)],
+['com.mattjakeman.ExtensionManager','extension-manager','Extension Manager|Menedżer rozszerzeń',line('M16 20H26A6 6 0 1 1 38 20H46V29A6 6 0 1 1 46 41V48H36A6 6 0 1 0 24 48H16Z',3.6)],
+['org.qbittorrent.qBittorrent','qbittorrent','qBittorrent',ring(32,32,21,2.4)+ring(24,33,7.5,3)+ring(41,33,7.5,3)+line('M30 27V45M35 20V39',3)],
+['org.localsend.localsend_app','localsend','LocalSend',line('M15 25V16H24M40 16H49V25M15 39V48H24M40 48H49V39M21 32H43M35 24L43 32L35 40',3.8)],
+['net.kuribo64.melonDS','melonds','melonDS',line('M15 13H49V30H15ZM15 34H49V51H15ZM22 42H28M25 39V45',3)+circle(40,44,2)+circle(44,40,2)],
+['it.mijorus.gearlever','gearlever','Gear Lever',line('M16 47H48M21 40H43M32 40L39 23',4)+circle(41,18,7)+line('M14 29Q15 20 24 16',3)],
+['com.stremio.Stremio','stremio','Stremio',line('M32 12L52 32L32 52L12 32Z',4)+fill('M28 23L41 32L28 41Z')],
+['com.bitwarden.desktop','bitwarden','Bitwarden',line('M16 16H48V29Q48 43 32 51Q16 43 16 29Z',3.8)+fill('M32 21H43V29Q43 39 32 45Z')],
+['org.signal.Signal','signal-desktop','Signal|Signal Desktop',fill('M16 44L19 37A14 14 0 1 1 26 45Z')+Array.from({length:24},(_,i)=>circle(32+20*Math.cos(i*Math.PI/12),32+20*Math.sin(i*Math.PI/12),1.45)).join('')],
+['com.opera.Opera','opera','Opera',fill('M32 12A18 20 0 1 0 32 52A18 20 0 1 0 32 12')+fill('M32 16A10 16 0 1 0 32 48A10 16 0 1 0 32 16',bg)],
+['com.anydesk.Anydesk','anydesk','AnyDesk',fill('M11 32L26 17L41 32L26 47Z')+line('M36 17L51 32L36 47',4)],
+['io.gitlab.librewolf-community','librewolf','LibreWolf',line('M15 15L26 22H38L49 15L45 36L32 50L19 36ZM22 30L28 33M42 30L36 33M30 40H34',3.5)],
+['org.mozilla.Thunderbird','thunderbird','Thunderbird|Mozilla Thunderbird',line('M16 25H48V45H16ZM16 25L32 37L48 25M12 31Q12 13 32 14Q46 14 51 24',3.4)+fill('M12 23L22 19L13 37Z')],
+['com.protonvpn.www','protonvpn','Proton VPN|ProtonVPN',line('M13 18H51L32 50ZM14 19L39 34M50 19L25 34',3.8)],
+['io.github.peazip.PeaZip','peazip','PeaZip',line('M18 19H46V49H18ZM16 14H48M32 20V33M27 33H37V42H27Z',3.4)],
+['io.freetubeapp.FreeTube','freetube','FreeTube',line('M19 19H45Q51 19 51 25V39Q51 45 45 45H19Q13 45 13 39V25Q13 19 19 19Z',4)+fill('M27 24L41 32L27 40Z')],
+['com.github.IsmaelMartinez.teams_for_linux','teams-for-linux','Teams for Linux|Portal for Teams',circle(34,19,7)+circle(47,23,4)+fill('M26 29H51V39Q47 47 42 42Q37 54 26 46Z')+fill('M11 23H35V47H11Z')+line('M17 29H29M23 29V41',3.4,bg)],
+['io.github.streetpea.Chiaki4deck','chiaki-ng','Chiaki-ng|Chiaki4deck',line('M14 18H50V41H14ZM26 48H38M32 41V48M21 29H29M25 25V33',3.4)+circle(39,32,2.3)+circle(44,27,2.3)],
+['net.pcsx2.PCSX2','pcsx2','PCSX2',line('M13 17H20V47H13ZM28 23Q30 15 40 17Q51 19 47 28L28 46H49',4)],
+['com.microsoft.Edge','microsoft-edge','Microsoft Edge',fill('M12 34Q13 11 35 12Q55 14 51 32Q48 38 40 36Q46 26 34 24Q22 23 12 34M16 32Q22 26 29 28Q21 39 36 42Q44 43 50 38Q44 55 25 50Q14 46 16 32Z')],
+['com.rtosta.zapzap','zapzap','ZapZap',line('M15 49L18 40A18 18 0 1 1 25 49Z',3)+fill('M34 17L22 34H31L29 45L42 28H33Z')],
+['us.zoom.Zoom','zoom','Zoom|Zoom Workplace',fill('M12 21H32Q37 21 37 26V43H18Q12 43 12 37ZM40 28L51 21V43L40 36Z')],
+['dev.lizardbyte.app.Sunshine','sunshine','Sunshine',ring(32,32,11,4)+Array.from({length:8},(_,i)=>circle(32+18*Math.cos(i*Math.PI/4),32+18*Math.sin(i*Math.PI/4),2.6)).join('')],
+['com.nextcloud.desktopclient.nextcloud','nextcloud','Nextcloud|Nextcloud Desktop Client',ring(32,32,10,3.8)+ring(16,32,6.8,3.3)+ring(48,32,6.8,3.3)],
+['com.moonlight_stream.Moonlight','moonlight','Moonlight',fill('M42 15A19 19 0 1 0 49 41Q31 45 29 31Q27 19 42 15Z')+fill('M37 22L50 30L37 38Z')],
+['com.github.zocker_160.SyncThingy','syncthingy','SyncThingy',line('M19 22L45 24L32 46ZM19 22L32 46',3)+circle(19,22,6)+circle(45,24,6)+circle(32,46,6)],
+['org.filezillaproject.Filezilla','filezilla','FileZilla',line('M17 45V16H37M17 29H27M31 29H48L30 48H48',4.5)]
+]
+const contents = root+'../../plasma/plasmoids/org.nothinginspired.start/contents/'
+const map = {}
+for (const [id,alias,labels,art] of hub) {
+  make(id+' '+alias,art)
+  fs.copyFileSync(dir+id+'.svg',contents+'images/'+alias+'.svg')
+  for (const key of [id,alias,...labels.split('|')]) map[key.toLowerCase()] = alias
+}
+fs.writeFileSync(contents+'ui/Flatpak.js','.pragma library\nvar icons = '+JSON.stringify(map,null,2)+'\n')
+fs.writeFileSync(root+'flathub.json',JSON.stringify(Object.fromEntries(hub.map(([id,alias])=>[id,alias])),null,2)+'\n')
 console.log(Object.keys(icons).length,Object.values(icons).flat().length)
+const sheet = hub.map(([,alias,labels],i)=>{
+  const label = labels.split('|')[0].replace('ONLYOFFICE Desktop Editors','ONLYOFFICE')
+  const x = 90 + 172*(i%6), y = 22 + Math.floor(i/6)*123
+  const svg = fs.readFileSync(dir+alias+'.svg','utf8').replace('<svg ', '<svg x="'+(x-32)+'" y="'+y+'" ')
+  return svg+'<text x="'+x+'" y="'+(y+86)+'">'+label+'</text>'
+}).join('\n')
+fs.writeFileSync(new URL('../docs/flathub.svg',import.meta.url),
+  '<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="744" viewBox="0 0 1040 744">\n'+
+  '<rect width="1040" height="744" rx="26" fill="#17191e"/>\n'+
+  '<g text-anchor="middle" fill="#eeeeef" font-family="sans-serif" font-size="14">'+sheet+'</g></svg>\n')

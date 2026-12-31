@@ -47,6 +47,7 @@ def key(s):
     return re.sub(r"[^a-z0-9]", "", s.casefold())
 
 
+FLATHUB = json.loads((Path(__file__).resolve().parents[1]/"share/icons/NothingMono/flathub.json").read_text())
 BY_NAME = {key(v): n for n, aliases in NAMES.items() for v in aliases}
 
 
@@ -181,7 +182,7 @@ def mapping(raw, stem):
         return
     names = re.findall(r"(?m)^Name(?:\[pl\])?=([^\r\n]+)",block)
     names.append(stem)
-    target = next((BY_NAME[key(n)] for n in names if key(n) in BY_NAME),None)
+    target = FLATHUB.get(stem) or next((BY_NAME[key(n)] for n in names if key(n) in BY_NAME),None)
     icon = re.search(r"(?m)^Icon=([^\r\n]*)",block)
     if not icon:
         return

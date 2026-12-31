@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="744" viewBox="0 0 1040 744">
+<rect width="1040" height="744" rx="26" fill="#17191e"/>
+<g text-anchor="middle" fill="#eeeeef" font-family="sans-serif" font-size="14"><svg x="58" y="22" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="6" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M23 13L51 23L41 51L13 41Z"/><path fill="#ffffff" d="M29 26L38 29L35 38L26 35Z"/>
+</svg>
+<text x="90" y="108">Sober</text>
+<svg x="230" y="22" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3.6" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M25 14H39M27 15V24L18 37V47Q18 50 22 50H42Q46 50 46 47V37L37 24V15"/><path fill="#ffffff" d="M21 39Q27 33 33 38T43 38V47H21Z"/>
+</svg>
+<text x="262" y="108">Bottles</text>
+<svg x="402" y="22" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3.5" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M32 13L49 23V41L32 51L15 41V23ZM15 23L32 33L49 23M32 33V51M24 18L41 28V46"/>
+</svg>
+<text x="434" y="108">Prism Launcher</text>
+<svg x="574" y="22" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="4.6" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M32 41V14M20 26L32 14L44 26M15 38V49H49V38"/>
+</svg>
+<text x="606" y="108">ProtonUp-Qt</text>
+<svg x="746" y="22" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path fill="#ffffff" d="M18 15H23V21H41V15H46V22H41V27H47V33H52V46H46V39H41V45H35V40H29V45H23V39H18V46H12V33H17V27H23V22H18Z"/><circle cx="25" cy="32" r="3" fill="#111113"/><circle cx="39" cy="32" r="3" fill="#111113"/>
+</svg>
+<text x="778" y="108">RetroArch</text>
+<svg x="918" y="22" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path fill="#ffffff" d="M12 24L32 14L52 24L32 34Z"/><path stroke-width="3.6" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M14 33L32 42L50 33M14 41L32 50L50 41"/>
+</svg>
+<text x="950" y="108">ONLYOFFICE</text>
+<svg x="58" y="145" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path fill="#ffffff" d="M32 11L48 25L43 46L31 53L16 43L20 23Z"/><path stroke-width="2.4" stroke="#111113" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M31 14L27 29L33 49M27 29L45 25M27 29L19 42"/>
+</svg>
+<text x="90" y="231">Obsidian</text>
+<svg x="230" y="145" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path fill="#ffffff" d="M11 36Q16 22 29 22L37 15L36 23Q44 24 48 32L54 35L46 37Q37 31 30 34L34 44L24 36Q19 37 15 43Z"/><circle cx="42" cy="30" r="1.6" fill="#111113"/>
+</svg>
+<text x="262" y="231">Dolphin Emulator</text>
+<svg x="402" y="145" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<circle cx="32" cy="32" r="18.5" fill="none" stroke="#ffffff" stroke-width="3"/><circle cx="32" cy="32" r="12.5" fill="none" stroke="#ffffff" stroke-width="3"/><circle cx="32" cy="32" r="6.5" fill="none" stroke="#ffffff" stroke-width="3"/>
+</svg>
+<text x="434" y="231">Zen Browser</text>
+<svg x="574" y="145" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="8" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M32 15V24M32 40V49M15 32H24M40 32H49"/><circle cx="32" cy="32" r="3" fill="#ffffff"/>
+</svg>
+<text x="606" y="231">PPSSPP</text>
+<svg x="746" y="145" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3.6" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M16 20H26A6 6 0 1 1 38 20H46V29A6 6 0 1 1 46 41V48H36A6 6 0 1 0 24 48H16Z"/>
+</svg>
+<text x="778" y="231">Extension Manager</text>
+<svg x="918" y="145" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<circle cx="32" cy="32" r="19.8" fill="none" stroke="#ffffff" stroke-width="2.4"/><circle cx="24" cy="33" r="6" fill="none" stroke="#ffffff" stroke-width="3"/><circle cx="41" cy="33" r="6" fill="none" stroke="#ffffff" stroke-width="3"/><path stroke-width="3" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M30 27V45M35 20V39"/>
+</svg>
+<text x="950" y="231">qBittorrent</text>
+<svg x="58" y="268" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3.8" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M15 25V16H24M40 16H49V25M15 39V48H24M40 48H49V39M21 32H43M35 24L43 32L35 40"/>
+</svg>
+<text x="90" y="354">LocalSend</text>
+<svg x="230" y="268" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M15 13H49V30H15ZM15 34H49V51H15ZM22 42H28M25 39V45"/><circle cx="40" cy="44" r="2" fill="#ffffff"/><circle cx="44" cy="40" r="2" fill="#ffffff"/>
+</svg>
+<text x="262" y="354">melonDS</text>
+<svg x="402" y="268" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="4" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M16 47H48M21 40H43M32 40L39 23"/><circle cx="41" cy="18" r="7" fill="#ffffff"/><path stroke-width="3" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M14 29Q15 20 24 16"/>
+</svg>
+<text x="434" y="354">Gear Lever</text>
+<svg x="574" y="268" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="4" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M32 12L52 32L32 52L12 32Z"/><path fill="#ffffff" d="M28 23L41 32L28 41Z"/>
+</svg>
+<text x="606" y="354">Stremio</text>
+<svg x="746" y="268" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3.8" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M16 16H48V29Q48 43 32 51Q16 43 16 29Z"/><path fill="#ffffff" d="M32 21H43V29Q43 39 32 45Z"/>
+</svg>
+<text x="778" y="354">Bitwarden</text>
+<svg x="918" y="268" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path fill="#ffffff" d="M16 44L19 37A14 14 0 1 1 26 45Z"/><circle cx="52" cy="32" r="1.45" fill="#ffffff"/><circle cx="51.31851652578136" cy="37.17638090205041" r="1.45" fill="#ffffff"/><circle cx="49.32050807568878" cy="42" r="1.45" fill="#ffffff"/><circle cx="46.14213562373095" cy="46.14213562373095" r="1.45" fill="#ffffff"/><circle cx="42" cy="49.32050807568877" r="1.45" fill="#ffffff"/><circle cx="37.17638090205041" cy="51.31851652578136" r="1.45" fill="#ffffff"/><circle cx="32" cy="52" r="1.45" fill="#ffffff"/><circle cx="26.82361909794959" cy="51.31851652578136" r="1.45" fill="#ffffff"/><circle cx="22.000000000000004" cy="49.32050807568878" r="1.45" fill="#ffffff"/><circle cx="17.85786437626905" cy="46.14213562373095" r="1.45" fill="#ffffff"/><circle cx="14.679491924311225" cy="42" r="1.45" fill="#ffffff"/><circle cx="12.681483474218638" cy="37.17638090205042" r="1.45" fill="#ffffff"/><circle cx="12" cy="32" r="1.45" fill="#ffffff"/><circle cx="12.681483474218634" cy="26.823619097949585" r="1.45" fill="#ffffff"/><circle cx="14.679491924311222" cy="22.000000000000007" r="1.45" fill="#ffffff"/><circle cx="17.857864376269042" cy="17.857864376269056" r="1.45" fill="#ffffff"/><circle cx="21.999999999999993" cy="14.679491924311229" r="1.45" fill="#ffffff"/><circle cx="26.82361909794959" cy="12.681483474218634" r="1.45" fill="#ffffff"/><circle cx="31.999999999999996" cy="12" r="1.45" fill="#ffffff"/><circle cx="37.176380902050404" cy="12.68148347421863" r="1.45" fill="#ffffff"/><circle cx="42" cy="14.679491924311229" r="1.45" fill="#ffffff"/><circle cx="46.14213562373095" cy="17.857864376269045" r="1.45" fill="#ffffff"/><circle cx="49.320508075688764" cy="21.999999999999993" r="1.45" fill="#ffffff"/><circle cx="51.31851652578136" cy="26.823619097949567" r="1.45" fill="#ffffff"/>
+</svg>
+<text x="950" y="354">Signal</text>
+<svg x="58" y="391" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path fill="#ffffff" d="M32 12A18 20 0 1 0 32 52A18 20 0 1 0 32 12"/><path fill="#111113" d="M32 16A10 16 0 1 0 32 48A10 16 0 1 0 32 16"/>
+</svg>
+<text x="90" y="477">Opera</text>
+<svg x="230" y="391" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path fill="#ffffff" d="M11 32L26 17L41 32L26 47Z"/><path stroke-width="4" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M36 17L51 32L36 47"/>
+</svg>
+<text x="262" y="477">AnyDesk</text>
+<svg x="402" y="391" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3.5" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M15 15L26 22H38L49 15L45 36L32 50L19 36ZM22 30L28 33M42 30L36 33M30 40H34"/>
+</svg>
+<text x="434" y="477">LibreWolf</text>
+<svg x="574" y="391" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3.4" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M16 25H48V45H16ZM16 25L32 37L48 25M12 31Q12 13 32 14Q46 14 51 24"/><path fill="#ffffff" d="M12 23L22 19L13 37Z"/>
+</svg>
+<text x="606" y="477">Thunderbird</text>
+<svg x="746" y="391" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3.8" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M13 18H51L32 50ZM14 19L39 34M50 19L25 34"/>
+</svg>
+<text x="778" y="477">Proton VPN</text>
+<svg x="918" y="391" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3.4" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M18 19H46V49H18ZM16 14H48M32 20V33M27 33H37V42H27Z"/>
+</svg>
+<text x="950" y="477">PeaZip</text>
+<svg x="58" y="514" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="4" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M19 19H45Q51 19 51 25V39Q51 45 45 45H19Q13 45 13 39V25Q13 19 19 19Z"/><path fill="#ffffff" d="M27 24L41 32L27 40Z"/>
+</svg>
+<text x="90" y="600">FreeTube</text>
+<svg x="230" y="514" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<circle cx="34" cy="19" r="7" fill="#ffffff"/><circle cx="47" cy="23" r="4" fill="#ffffff"/><path fill="#ffffff" d="M26 29H51V39Q47 47 42 42Q37 54 26 46Z"/><path fill="#ffffff" d="M11 23H35V47H11Z"/><path stroke-width="3.4" stroke="#111113" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M17 29H29M23 29V41"/>
+</svg>
+<text x="262" y="600">Teams for Linux</text>
+<svg x="402" y="514" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3.4" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M14 18H50V41H14ZM26 48H38M32 41V48M21 29H29M25 25V33"/><circle cx="39" cy="32" r="2.3" fill="#ffffff"/><circle cx="44" cy="27" r="2.3" fill="#ffffff"/>
+</svg>
+<text x="434" y="600">Chiaki-ng</text>
+<svg x="574" y="514" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="4" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M13 17H20V47H13ZM28 23Q30 15 40 17Q51 19 47 28L28 46H49"/>
+</svg>
+<text x="606" y="600">PCSX2</text>
+<svg x="746" y="514" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path fill="#ffffff" d="M12 34Q13 11 35 12Q55 14 51 32Q48 38 40 36Q46 26 34 24Q22 23 12 34M16 32Q22 26 29 28Q21 39 36 42Q44 43 50 38Q44 55 25 50Q14 46 16 32Z"/>
+</svg>
+<text x="778" y="600">Microsoft Edge</text>
+<svg x="918" y="514" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M15 49L18 40A18 18 0 1 1 25 49Z"/><path fill="#ffffff" d="M34 17L22 34H31L29 45L42 28H33Z"/>
+</svg>
+<text x="950" y="600">ZapZap</text>
+<svg x="58" y="637" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path fill="#ffffff" d="M12 21H32Q37 21 37 26V43H18Q12 43 12 37ZM40 28L51 21V43L40 36Z"/>
+</svg>
+<text x="90" y="723">Zoom</text>
+<svg x="230" y="637" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<circle cx="32" cy="32" r="9" fill="none" stroke="#ffffff" stroke-width="4"/><circle cx="50" cy="32" r="2.6" fill="#ffffff"/><circle cx="44.72792206135786" cy="44.72792206135786" r="2.6" fill="#ffffff"/><circle cx="32" cy="50" r="2.6" fill="#ffffff"/><circle cx="19.272077938642145" cy="44.72792206135786" r="2.6" fill="#ffffff"/><circle cx="14" cy="32" r="2.6" fill="#ffffff"/><circle cx="19.27207793864214" cy="19.272077938642145" r="2.6" fill="#ffffff"/><circle cx="31.999999999999996" cy="14" r="2.6" fill="#ffffff"/><circle cx="44.72792206135785" cy="19.27207793864214" r="2.6" fill="#ffffff"/>
+</svg>
+<text x="262" y="723">Sunshine</text>
+<svg x="402" y="637" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<circle cx="32" cy="32" r="8.1" fill="none" stroke="#ffffff" stroke-width="3.8"/><circle cx="16" cy="32" r="5.15" fill="none" stroke="#ffffff" stroke-width="3.3"/><circle cx="48" cy="32" r="5.15" fill="none" stroke="#ffffff" stroke-width="3.3"/>
+</svg>
+<text x="434" y="723">Nextcloud</text>
+<svg x="574" y="637" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path fill="#ffffff" d="M42 15A19 19 0 1 0 49 41Q31 45 29 31Q27 19 42 15Z"/><path fill="#ffffff" d="M37 22L50 30L37 38Z"/>
+</svg>
+<text x="606" y="723">Moonlight</text>
+<svg x="746" y="637" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="3" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M19 22L45 24L32 46ZM19 22L32 46"/><circle cx="19" cy="22" r="6" fill="#ffffff"/><circle cx="45" cy="24" r="6" fill="#ffffff"/><circle cx="32" cy="46" r="6" fill="#ffffff"/>
+</svg>
+<text x="778" y="723">SyncThingy</text>
+<svg x="918" y="637" xmlns="http://www.w3.org/2000/svg" height="64" width="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#09090b" fill-opacity="0.52" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+<path stroke-width="4.5" stroke="#ffffff" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M17 45V16H37M17 29H27M31 29H48L30 48H48"/>
+</svg>
+<text x="950" y="723">FileZilla</text></g></svg>
