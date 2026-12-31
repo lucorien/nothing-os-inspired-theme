@@ -12,6 +12,7 @@ bash install.sh --fix           Upgrade files, set Plasma style and icons, keep 
 bash install.sh --start-classic Upgrade files and change only the Start button to four panes
 bash install.sh --start-dots    Upgrade files and change only the Start button to nine dots
 bash install.sh --restore-icons Undo managed icon overrides and the launcher change
+bash install.sh --repair        Back up conflicting components and reinstall package files only
 bash install.sh --dry-run       Check for conflicts and list destinations
 bash install.sh --apply         Install, select the global theme and set Orbit (3440x1440)
 bash install.sh --apply-16x9    Install, select the global theme and set Orbit (2560x1440)
@@ -27,7 +28,7 @@ stop() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 mode="${1:---install}"
 (( $# <= 1 )) || { usage >&2; exit 2; }
 case "$mode" in
-    --install|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost) ;;
+    --install|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost) ;;
     -h|--help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
 esac
@@ -110,7 +111,14 @@ if [[ "$mode" == --fix || "$mode" == --apply || "$mode" == --apply-16x9 || "$mod
     command -v python3 >/dev/null || stop 'Python 3 is required for launcher integration.'
     [[ -n ${DBUS_SESSION_BUS_ADDRESS:-} ]] || stop 'Run in a terminal in your Plasma desktop session.'
 fi
-# Only unmodified files from a known release qualify for an upgrade.
+# Unknown versions require explicit repair. Never follow links or move special files.
+repairable() {
+    local special
+    [[ ! -L "$1" && -f "$1" ]] && return 0
+    [[ ! -L "$1" && -d "$1" ]] || return 1
+    special="$(find "$1" ! -type f ! -type d -print -quit)" || return 1
+    [[ -z "$special" ]]
+}
 upgrade=()
 old_release() {
     local manifest version actual expected
@@ -139,7 +147,9 @@ for item in "${items[@]}"; do
     [[ -z "$unexpected" ]] || stop "Unexpected file type. $unexpected"
     [[ ! -L "$to" ]] || stop "Refusing to replace a symlink. $to"
     if [[ -e "$to" ]] && ! diff -qr --no-dereference -- "$from" "$to" >/dev/null; then
-        if [[ "$mode" != --uninstall ]] && old_release "$to"; then
+        if [[ "$mode" == --repair ]] && repairable "$to"; then
+            upgrade+=("$item")
+        elif [[ "$mode" != --uninstall ]] && old_release "$to"; then
             upgrade+=("$item")
         else
             stop "Locally modified or different version. No files replaced. $to"
@@ -199,7 +209,11 @@ if (( ${#upgrade[@]} )); then
         mkdir -p -- "$backup/${item%/*}"
         stage="$(mktemp -d -- "$parent/.nothing-update.XXXXXXXX")"
         cp -R -- "$src/$item" "$stage/new"
-        old_release "$dest" || stop "Files changed during setup. $dest"
+        if [[ "$mode" == --repair ]]; then
+            repairable "$dest" || stop "Unsafe component. $dest"
+        else
+            old_release "$dest" || stop "Files changed during setup. $dest"
+        fi
         mv -T -- "$dest" "$backup/$item"
         if ! mv -T -- "$stage/new" "$dest"; then
             mv -T -- "$backup/$item" "$dest"
