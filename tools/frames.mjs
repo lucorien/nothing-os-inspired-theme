@@ -61,7 +61,7 @@ function save(file,content) {
 function surface(file, radius, mx, my, alpha) {
     // Put the alpha on the surface only. Masks, launchers and text stay opaque.
     const glass = alpha < 1
-    const tint = file.endsWith("panel-background") ? "#060608" : "#09090b"
+    const tint = file.endsWith("panel-background") ? "#08090c" : "#09090b"
     const fill = glass ? `fill="${tint}" fill-opacity="${alpha}"` : style("Background",alpha)
     const rim = glass ? {top:0.30, side:0.18, bottom:0.11} : 0.16
     let source = frame("",6,radius,mx,my,fill,rim) + "\n" +
@@ -73,7 +73,7 @@ function surface(file, radius, mx, my, alpha) {
     save(file,source)
 }
 for (const [file,radius,mx,my,alpha] of [
-    ["widgets/panel-background",22,10,5,0.50],
+    ["widgets/panel-background",22,10,5,0.58],
     ["dialogs/background",22,13,13,0.55],
     ["widgets/background",22,14,14,0.56],
     ["widgets/tooltip",12,11,8,0.66]

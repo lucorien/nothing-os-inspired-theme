@@ -132,7 +132,7 @@ old_release() {
     [[ -d "$1" ]] || return 1
     [[ -z "$(find "$1" ! -type f ! -type d -print -quit)" ]] || return 1
     actual="$(cd -- "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum)" || return 1
-    for version in 0.5.3 0.5.2 0.5.1 0.5.0 0.4.0 0.3.1g 0.3.1f 0.3.1e 0.3.1d 0.3.1b 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
+    for version in 0.5.4 0.5.3 0.5.2 0.5.1 0.5.0 0.4.0 0.3.1g 0.3.1f 0.3.1e 0.3.1d 0.3.1b 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
         manifest="$PWD/tools/${1##*/}.$version.sha256"
         [[ -f "$manifest" ]] || continue
         # A standalone network fix may already have removed this one alias.
@@ -213,7 +213,7 @@ retire_wallpapers() {
 
 if (( ${#upgrade[@]} )); then
     mkdir -p -- "$state/nothing-inspired"
-    backup="$(mktemp -d -- "$state/nothing-inspired/before-0.5.4.XXXXXXXX")"
+    backup="$(mktemp -d -- "$state/nothing-inspired/before-0.6.0.XXXXXXXX")"
     printf 'Old version backup: %s\n' "$backup"
     for item in "${upgrade[@]}"; do
         dest="$data/$item"

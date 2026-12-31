@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == '0.5.4'
+        assert pkg['KPlugin']['Version'] == '0.6.0'
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -89,14 +89,14 @@ def validate_assets():
         frame = ET.parse(STYLE/subdir/'widgets/panel-background.svg')
         for role in ('center','floating-center'):
             rect = frame.find(f".//*[@id='{role}']")[0]
-            assert rect.get('fill-opacity') == ('1' if subdir in ('solid','opaque') else "0.5")
+            assert rect.get('fill-opacity') == ('1' if subdir in ('solid','opaque') else "0.58")
     for subdir in ('', 'translucent', 'solid', 'opaque'):
         for element,alpha in [('dialogs/background',0.55),('widgets/background',0.56),('widgets/tooltip',0.66)]:
             surface = ET.parse(STYLE/subdir/(element+'.svg'))
             center = surface.find(".//*[@id='center']")[0]
             assert float(center.get('fill-opacity')) == (1 if subdir in ('solid','opaque') else alpha)
     controls = SHARE/"plasma/plasmoids/org.nothinginspired.controls/contents/ui"
-    for component in ("Dashboard.qml", "Tile.qml", "main.qml"):
+    for component in ("Dashboard.qml", "Tile.qml", "main.qml", "ControlCenter.qml", "Level.qml", "Glyph.qml", "SwitchTile.qml", "Music.qml", "Bluetooth.qml", "Wireless.qml", "Brightness.qml", "Quiet.qml", "Sound.qml"):
         assert (controls/component).is_file()
     fonts = SHARE/"fonts/NothingGeist"
     assert (fonts/"OFL.txt").is_file()
@@ -198,7 +198,7 @@ def check_install():
             import shutil
             shutil.copytree(old, data, dirs_exist_ok=True)
             assert 'Old version backup' in run()
-            assert len(list((state/'nothing-inspired').glob('before-0.5.4.*'))) == 1
+            assert len(list((state/'nothing-inspired').glob('before-0.6.0.*'))) == 1
         else:
             run()
         fonts = data/'fonts/NothingGeist'

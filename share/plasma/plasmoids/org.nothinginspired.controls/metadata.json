@@ -7,12 +7,12 @@
         ],
         "Id": "org.nothinginspired.controls",
         "Name": "Nothing Controls",
-        "Description": "Clock, focus timer and quick links to KDE settings.",
-        "Description[pl]": "Zegar, minutnik i skróty do ustawień KDE.",
+        "Description": "Panel quick controls and desktop focus timer.",
+        "Description[pl]": "Centrum sterowania na panelu i minutnik na pulpicie.",
         "License": "MIT",
-        "Version": "0.5.4",
+        "Version": "0.6.0",
         "Category": "Date and Time",
-        "Icon": "preferences-system-time"
+        "Icon": "configure-symbolic"
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0"

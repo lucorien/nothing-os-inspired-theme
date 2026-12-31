@@ -1,4 +1,4 @@
-# Nothing OS Inspired Theme 0.5.4
+# Nothing OS Inspired Theme 0.6.0
 
 [English](../README.md) · KDE Plasma 6 · Bazzite
 
@@ -6,7 +6,11 @@
 
 Podgląd Nothing Start z przykładowymi aplikacjami i wizualizacją panelu. Wszystkie cztery tapety znajdziesz po instalacji w ustawieniach pulpitu Plazmy. Domyślną tapetą pozostaje Orbit. Grafiki wygenerowane przez AI przeskalowano do 4K i osobno wykadrowano dla monitorów ultrawide.
 
-## Aktualizacja do 0.5.4
+## Aktualizacja do 0.6.0
+
+Po `bash install.sh --glass` wyloguj się i zaloguj. W trybie edycji przeciągnij **Nothing Controls** z listy widżetów na pasek obok zasobnika i kliknij ikonę. Na pulpicie ten sam widżet zachowuje zegar i minutnik.
+
+Przełączniki Wi-Fi i Bluetooth zmieniają stan urządzeń. Siatka otwiera ustawienia sieci, a ikona suwaków ustawienia Bluetooth. Panel obsługuje też tryb Nie przeszkadzać, dźwięk, pierwszy ekran wykryty przez PowerDevil, odtwarzacze MPRIS oraz potwierdzenie wyłączenia komputera. Brakujące moduły Plazmy mogą ograniczyć dostępne funkcje. Aktywna karta Startu jest biała niezależnie od akcentu systemu.
 
 Menu ulubionych w Nothing Start i menu sesji mają wspólne podświetlenie. Menu Kvantum mają 24% przezroczystości. Po uruchomieniu `bash install.sh --glass` wyloguj się i zaloguj. Menu pulpitu obsługiwane przez inny mechanizm mogą zachować poprzedni wygląd.
 
@@ -54,7 +58,7 @@ Po zmianie akcentu odśwież profil Kvantum poleceniem `bash install.sh --glass`
 
 ## Domyślne rozmycie
 
-`--glass`, `--apply` i `--apply-16x9` włączają efekt Rozmycie w KWin. Jeśli w systemie jest Kvantum dla Qt 6, instalator wybiera **Kvantum Dark dla zgodnych aplikacji Qt** i przypisuje NothingLucent054- z kodem koloru do Dolphina oraz plasmashell, jeśli powłoka nie ma własnego przypisania. Profil generuje własne elementy SVG i ustawia redukcję krycia na 36%. Aby wrócić do zapisanego profilu 0.5.3, wykonaj `bash install.sh --previous-glass` i uruchom ponownie Dolphina. Widoki QML mogą pozostać nieprzezroczyste.
+`--glass`, `--apply` i `--apply-16x9` włączają efekt Rozmycie w KWin. Jeśli w systemie jest Kvantum dla Qt 6, instalator wybiera **Kvantum Dark dla zgodnych aplikacji Qt** i przypisuje NothingLucent054- z kodem koloru do Dolphina oraz plasmashell, jeśli powłoka nie ma własnego przypisania. Profil generuje własne elementy SVG i ustawia redukcję krycia na 36%. Aby wrócić do zapisanego profilu 0.5.4, wykonaj `bash install.sh --previous-glass` i uruchom ponownie Dolphina. Widoki QML mogą pozostać nieprzezroczyste.
 
 Bez tych zależności działa rozmycie Plazmy i przezroczystość całych okien Dolphina i Ustawień. Opcja `--frost` wymaga Kvantum dla Qt 6. Samo kopiowanie plików bez parametrów nie aktywuje efektów. Po zmianach wyloguj się i zaloguj ponownie.
 
@@ -62,7 +66,7 @@ Bez tych zależności działa rozmycie Plazmy i przezroczystość całych okien 
 
 ## Aktualizacja z 0.3.0
 
-Otwórz folder **Nothing-KDE-0.5.4** z nowego archiwum. W Konsoli wykonaj bez sudo
+Otwórz folder **Nothing-KDE-0.6.0** z nowego archiwum. W Konsoli wykonaj bez sudo
 
 ```bash
 bash install.sh
@@ -74,7 +78,7 @@ Wyloguj się i zaloguj ponownie. Jeśli masz już włączony **Nothing Start**, 
 
 ## Aktualizacja z 0.2.3
 
-1. Wypakuj archiwum do nowego folderu **Nothing-KDE-0.5.4**. W Dolphinie otwórz folder, w którym widzisz plik `install.sh` tej wersji.
+1. Wypakuj archiwum do nowego folderu **Nothing-KDE-0.6.0**. W Dolphinie otwórz folder, w którym widzisz plik `install.sh` tej wersji.
 2. Otwórz tam Konsolę i uruchom bez sudo
 
    ```bash
@@ -99,7 +103,7 @@ Na dole są **Uśpij**, **Uruchom ponownie** i **Wyłącz**, o ile bieżąca ses
 
 | Element | Przezroczystość |
 | --- | ---: |
-| Panel | 50% |
+| Panel | 42% |
 | Tła okrągłych ikon | 48% |
 | Tło menu i okien podręcznych Plazmy | 45% |
 | Tła widżetów Plazmy | 44% |
@@ -133,7 +137,7 @@ Opcje `--apply` i `--apply-16x9` mogą zmienić tapetę na wszystkich monitorach
 
 ## Kopie i powrót do poprzedniego wyglądu
 
-Instalator rozpoznaje niezmienione wydania 0.2.0–0.2.3 do 0.5.3 oraz wcześniejszą poprawkę sieci. Zamieniane elementy trafiają domyślnie do `~/.local/state/nothing-inspired/before-0.5.4.*`. Jeśli skrypt zgłosi różnice w plikach, nie kasuj własnych modyfikacji. Sprawdź najpierw, czy uruchamiasz skrypt z nowego folderu.
+Instalator rozpoznaje niezmienione wydania 0.2.0–0.2.3 do 0.5.4 oraz wcześniejszą poprawkę sieci. Zamieniane elementy trafiają domyślnie do `~/.local/state/nothing-inspired/before-0.6.0.*`. Jeśli skrypt zgłosi różnice w plikach, nie kasuj własnych modyfikacji. Sprawdź najpierw, czy uruchamiasz skrypt z nowego folderu.
 
 Opcje naprawy ikon mogą utworzyć lokalną kopię systemowego skrótu lub skrótu Flatpaka. Kopie mogą przesłaniać nowsze wersje skrótów aplikacji. Aby je odświeżyć, uruchom kolejno `--restore-icons` i `--fix`. Dane potrzebne do wycofania podmian znajdują się w `~/.local/state/nothing-inspired/icons/`, o ile nie zmieniono katalogu XDG.
 

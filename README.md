@@ -1,6 +1,6 @@
 # Nothing OS Inspired Theme
 
-**0.5.4 Lucent preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
+**0.6.0 Lucent preview** · [Polish guide](docs/PL.md) · [Test checklist](docs/TESTING.md)
 
 A Nothing OS–inspired desktop for **KDE Plasma 6**, designed with Bazzite in mind. Monochrome icons, translucent panels and a dot-matrix clock pair with two color schemes, Nothing Red and Nothing Ice.
 
@@ -8,7 +8,11 @@ A Nothing OS–inspired desktop for **KDE Plasma 6**, designed with Bazzite in m
 
 _Nothing Start and Nothing Controls rendered from QML with sample data and an illustrative panel._
 
-## Lucent · 0.5.4
+## Lucent · 0.6.0
+
+Run `bash install.sh --glass` in your Plasma session, then sign out and in. Open **Edit Mode → Add Widgets** and drag **Nothing Controls** onto the panel beside the tray. Click its icon to open quick settings. The installer preserves your existing layout. A desktop instance keeps the focus timer.
+
+The panel includes Wi-Fi, Bluetooth, Do Not Disturb, mute, audio and display settings, a shutdown prompt, volume, first available display brightness and an MPRIS player with cover-based color. A radio button changes device state and can disconnect active devices. The grid opens network settings and the sliders icon opens Bluetooth settings. Unavailable integrations fall back to settings or disabled controls. Plasma private QML modules vary by distribution. Brightness requires a display recognized by PowerDevil. The Start tab now uses white and black independently of the desktop accent.
 
 Right-click a Nothing Start app to see the new favorites menu. Kvantum menus use a 76% opaque dark background, rounded corners and accent highlights. Sign out and back in after running `bash install.sh --glass`. Desktop menus using a different renderer may keep their existing appearance.
 
@@ -20,7 +24,7 @@ Run `bash install.sh --login` separately. Choose the printed image in the KDE lo
 
 Choose **System Settings → Colors & Themes → Colors** and select an accent from the wallpaper or pick a custom color. Nothing Start and Plasma task indicators follow the system highlight. Signal and Orbit wallpaper packages suggest red, their White variants suggest silver. For standalone images Plasma extracts the color. The installer preserves your current accent and panel layout.
 
-Use a floating, translucent Plasma panel and the standard task manager for the intended effect. With Kvantum, rerun `bash install.sh --glass` after changing accents and restart Dolphin. The local profile samples KDE selection colors at install time and draws its own rounded tabs, buttons, flat toolbar and scrollbars. Window opacity reduction is set to 36%. To reassign the saved 0.5.3 profile, run `bash install.sh --previous-glass` and restart Dolphin. Native tabs, window decorations and Places indicators can differ from the concept.
+Use a floating, translucent Plasma panel and the standard task manager for the intended effect. With Kvantum, rerun `bash install.sh --glass` after changing accents and restart Dolphin. The local profile samples KDE selection colors at install time and draws its own rounded tabs, buttons, flat toolbar and scrollbars. Window opacity reduction is set to 36%. To reassign the saved 0.5.4 profile, run `bash install.sh --previous-glass` and restart Dolphin. Native tabs, window decorations and Places indicators can differ from the concept.
 
 ## Previous preview · 0.4.0
 
@@ -28,7 +32,7 @@ Inspired by [Nothing OS 5.0](https://pl.nothing.tech/nothing-os), this update ad
 
 Run `bash install.sh --glass` in a Plasma session to update without replacing the wallpaper or the panel layout. Sign out and back in. Open **Edit Mode → Add Widgets → Nothing Controls** and drag the widget onto the desktop.
 
-**Nothing Controls** shows the local time and date, a 5, 15, 25 or 45 minute countdown and shortcuts to KDE Network, Bluetooth, Sound and Display settings. The ring shows time remaining. Completion is visual only. The timer resets if Plasma restarts. Settings buttons open the corresponding KDE modules and never toggle devices directly.
+On the desktop, **Nothing Controls** shows the local time and date, a 5, 15, 25 or 45 minute countdown and shortcuts to KDE Network, Bluetooth, Sound and Display settings. The ring shows time remaining. Completion is visual only. The timer resets if Plasma restarts. On the desktop, settings buttons open the corresponding KDE modules and never toggle devices directly.
 
 The widgets use [Geist](https://github.com/vercel/geist-font/tree/d07fbc10040381664adb11ca590ba9402ee1914c) from Vercel. The installer places the fonts in your user font directory and keeps the existing system font selection. The font files are covered by the [SIL Open Font License](share/fonts/NothingGeist/OFL.txt).
 
@@ -107,7 +111,7 @@ Sleep, restart and shut down are displayed when the session supports them. Logou
 
 | Surface | Opacity | What stays opaque |
 | --- | ---: | --- |
-| Floating panel | 50% | Icons, tray and text |
+| Floating panel | 58% | Icons, tray and text |
 | Round application icon backgrounds | 52% | White symbols |
 | Plasma dialog and launcher backgrounds | 55% | Content |
 | Plasma widget backgrounds | 56% | Content |
@@ -141,7 +145,7 @@ Add **Nothing Dot Clock** via the desktop widget picker. Click for a calendar an
 
 ## Compatibility and recovery
 
-- Upgrades recognize original 0.2.0–0.2.3 through 0.5.3 components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.5.4.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
+- Upgrades recognize original 0.2.0–0.2.3 through 0.5.4 components, including the network alias repair. Replaced components go into `$XDG_STATE_HOME/nothing-inspired/before-0.6.0.*`. The default state directory is `~/.local/state`. The installer stops on local changes. Keep your older archive for rollback.
 - Nothing Mono inherits network indicators from Breeze. The legacy [network repair](fix-network-icon.sh) is only needed on 0.2.0–0.2.2 installations that have not been upgraded.
 - The separate icon repair helper checks known app names and desktop entries. It can replace an absolute icon path in a local shortcut or create a per-user copy of a system or Flatpak launcher. Local copies may mask later updates. Use `--restore-icons` and then `--fix` to refresh them. The original files and button settings are recorded under `$XDG_STATE_HOME/nothing-inspired/icons`. Later user edits are preserved. Unknown programs and tray icons can supply their own artwork.
 - To uninstall, select Kickoff again, remove the controls widget, clock and any remaining Nothing Start widget, then choose another global theme, desktop and lock wallpaper. Run `bash install.sh --uninstall` from the installed release. This disables the window script when active, restores managed icon overrides and moves matching components to the recovery directory. Manually selected preferences must be restored separately.

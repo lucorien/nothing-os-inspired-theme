@@ -16,7 +16,7 @@ Controls.AbstractButton {
     Accessible.name: text
     background: Rectangle {
         radius: height / 2
-        color: button.down ? "#48ffffff" : button.selected ? Kirigami.Theme.highlightColor :
+        color: button.down ? "#48ffffff" : button.selected ? "#ffffff" :
             button.hovered ? "#32ffffff" : button.prominent ? "#28ffffff" : "transparent"
         border.color: button.visualFocus ? Kirigami.Theme.highlightColor : "transparent"
         border.width: 2
@@ -31,7 +31,7 @@ Controls.AbstractButton {
             spacing: 8
             Rectangle {
                 visible: button.badge && button.selected
-                width: 7; height: 7; radius: 4; color: Kirigami.Theme.highlightedTextColor; opacity: 0.8
+                width: 7; height: 7; radius: 4; color: "#161616"; opacity: 0.8
                 anchors.verticalCenter: parent.verticalCenter
             }
             Image {
@@ -45,7 +45,7 @@ Controls.AbstractButton {
                 text: button.text
                 font.family: "Geist"; font.pixelSize: button.textSize
                 font.weight: button.selected ? Font.DemiBold : Font.Medium
-                color: button.selected && !button.down ? Kirigami.Theme.highlightedTextColor : "#f7f7f8"
+                color: button.selected && !button.down ? "#111111" : "#f7f7f8"
             }
         }
     }
