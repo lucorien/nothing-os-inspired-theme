@@ -5,6 +5,15 @@ Rectangle {
     color: "#cc08090c"; border.color: "#34ffffff"; radius: 26
     property color accent: "#fc5252"
     property bool live: true
+    property var samples: null
+    function fraction(i, a, b) {
+        const value = Number.isFinite(a) && a > 0 ? a : 0
+        const other = Number.isFinite(b) && b > 0 ? b : 0
+        if (i < 3) return Math.min(1, value / 100)
+        if (i === 3) return other ? Math.min(1, value / other) : 0
+        // Logarithmic combined throughput in bytes/s, full at 1 GiB/s.
+        return Math.min(1, Math.log(1 + (value + other) / 1024) / Math.log(1 + 1048576))
+    }
     readonly property var rows: [
         ["CPU","cpu/all/usage","cpu/all/averageTemperature"],
         ["GPU","gpu/all/usage","gpu/gpu0/temperature"],
@@ -19,6 +28,11 @@ Rectangle {
                 id: row
                 required property var modelData
                 required property int index
+                readonly property real level: root.samples
+                    ? root.fraction(index, root.samples[index][0], root.samples[index][1])
+                    : root.fraction(index, left.item?.reading, right.item?.reading)
+                readonly property int countDots: Math.max(4,Math.floor((width-257)/8))
+                readonly property int lit: level > 0 ? Math.max(1, Math.round(countDots * level)) : 0
                 width: parent.width; height: (root.height-24)/5
                 Loader { id: left; active: root.live; source: "Probe.qml"; onLoaded: item.key = row.modelData[1] }
                 Loader { id: right; active: root.live; source: "Probe.qml"; onLoaded: item.key = row.modelData[2] }
@@ -29,11 +43,12 @@ Rectangle {
                 Row {
                     x: 56; anchors.verticalCenter: parent.verticalCenter; spacing: 3
                     Repeater {
-                        model: Math.max(4,Math.floor((row.width-257)/8))
+                        model: row.countDots
                         Rectangle {
                             required property int index
                             width: 5; height: 5; radius: 3
-                            color: index < Math.round(parent.children.length * (left.item?.fraction || 0)) ? root.accent : "#43ffffff"
+                            objectName: "dot-" + row.index + "-" + index
+                            color: index < row.lit ? root.accent : "#43ffffff"
                         }
                     }
                 }
