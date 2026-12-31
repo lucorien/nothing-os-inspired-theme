@@ -5,7 +5,8 @@ Rectangle {
     color: "#cc08090c"; border.color: "#34ffffff"; radius: 26
     property color accent: "#fc5252"
     property bool live: true
-    property var samples: null
+    readonly property color activeDot: accent.a < 0.7 || accent.hsvSaturation < 0.16 || accent.hsvValue < 0.55
+        ? "#328bff" : accent
     function fraction(i, a, b) {
         const value = Number.isFinite(a) && a > 0 ? a : 0
         const other = Number.isFinite(b) && b > 0 ? b : 0
@@ -28,9 +29,7 @@ Rectangle {
                 id: row
                 required property var modelData
                 required property int index
-                readonly property real level: root.samples
-                    ? root.fraction(index, root.samples[index][0], root.samples[index][1])
-                    : root.fraction(index, left.item?.reading, right.item?.reading)
+                readonly property real level: root.fraction(row.index, left.item?.reading, right.item?.reading)
                 readonly property int countDots: Math.max(4,Math.floor((width-257)/8))
                 readonly property int lit: level > 0 ? Math.max(1, Math.round(countDots * level)) : 0
                 width: parent.width; height: (root.height-24)/5
@@ -47,8 +46,9 @@ Rectangle {
                         Rectangle {
                             required property int index
                             width: 5; height: 5; radius: 3
+                            scale: index < row.lit ? 1.24 : 0.8
                             objectName: "dot-" + row.index + "-" + index
-                            color: index < row.lit ? root.accent : "#43ffffff"
+                            color: index < row.lit ? root.activeDot : "#35ffffff"
                         }
                     }
                 }

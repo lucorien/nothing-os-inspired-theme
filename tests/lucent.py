@@ -45,7 +45,9 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.read = lambda key: '50,139,255' if key[2]=='AccentColor' else '94,94,94'
     assert frost.selection() == '#328bff'
     frost.read = lambda key: '0,0,0,0' if key[2]=='AccentColor' else '94,94,94'
-    assert frost.selection() == '#5e5e5e'
+    assert frost.selection() == '#328bff'
+    frost.read = lambda key: '#4455ff'
+    assert frost.selection() == '#4455ff'
     assert items['lucenttab-normal'].get('fill-opacity') == '0'
 
     path.write_text('[Applications]\nOther=plasmashell,kate\n')

@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == ('0.7.1' if pkg['KPlugin']['Id'] == 'org.nothinginspired.monitor' else '0.7.0')
+        assert pkg['KPlugin']['Version'] == ('0.7.2' if pkg['KPlugin']['Id'] == 'org.nothinginspired.monitor' else '0.7.0')
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()

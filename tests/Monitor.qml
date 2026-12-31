@@ -3,7 +3,7 @@ import QtQuick.Window
 import "../share/plasma/plasmoids/org.nothinginspired.monitor/contents/ui" as UI
 Window {
     visible: true; width: 410; height: 258
-    UI.Monitor { id: monitor; anchors.fill: parent; live: false }
+    UI.Monitor { id: monitor; anchors.fill: parent; accent: "#909090" }
     Timer {
         interval: 200; running: true; repeat: true
         property int step: 0
@@ -12,7 +12,7 @@ Window {
             for (let i=0; i<5; ++i) {
                 for (let j=0; j<14; ++j) {
                     const dot = lookup(monitor,"dot-"+i+"-"+j)
-                    if (!dot || Qt.colorEqual(dot.color,monitor.accent) !== (j < expected[step][i])) {
+                    if (!dot || Qt.colorEqual(dot.color,step < 2 ? "#328bff" : "#fc5252") !== (j < expected[step][i])) {
                         console.error("Incorrect dot",step,i,j)
                         Qt.exit(1)
                         return
@@ -20,9 +20,20 @@ Window {
                 }
             }
             if (step === 3) { console.log("Monitor dots passed"); Qt.quit(); return }
-            monitor.samples = [[[0.3,44],[3,31],[17.2,5.2],[1.5,15.9],[1946,1229]],
-                               [[100,0],[50,0],[105,0],[16,16],[0,1073741824]],
-                               [[0,0],[NaN,0],[-1,0],[3,0],[0,0]]][step++]
+            const sets = [
+                [["0,3 %","44"],["3,0%","31"],["17,2%","5,2 GiB"],["1,5 GiB","15,9 GiB"],["1,9 KiB/s","1,2 KiB/s"]],
+                [[100,0],[50,0],[105,0],[16,16],[0,1073741824]],
+                [[0,0],[NaN,0],[-1,0],[3,0],[0,0]]]
+            if (step === 1) monitor.accent = "#fc5252"
+            for (let r=0; r<5; r++) {
+                for (let k=0; k<2; k++) {
+                    const sensor = lookup(monitor,"mock-"+monitor.rows[r][k+1])
+                    if (!sensor) { console.error("Set QML_IMPORT_PATH to tests/mocks"); Qt.exit(1); return }
+                    sensor.formattedValue = step === 0 ? sets[step][r][k] : "—"
+                    sensor.value = step === 0 ? undefined : sets[step][r][k]
+                }
+            }
+            step++
         }
     }
     function lookup(obj, name) {

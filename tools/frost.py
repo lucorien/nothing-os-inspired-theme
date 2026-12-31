@@ -15,11 +15,16 @@ def selection():
     for section, key in [('General','AccentColor'), ('Colors:Selection','BackgroundNormal')]:
         raw = read(('kdeglobals', section, key)).strip()
         if re.fullmatch(r'#[a-fA-F0-9]{6}', raw):
-            return raw.lower()
-        if re.fullmatch(r'\d{1,3}(?:,\s*\d{1,3}){2}(?:,255)?', raw):
+            rgb = bytes.fromhex(raw[1:])
+        elif re.fullmatch(r'\d{1,3}(?:,\s*\d{1,3}){2}(?:,255)?', raw):
             rgb = tuple(map(int, raw.split(',')[:3]))
-            if max(rgb) <= 255:
-                return '#%02x%02x%02x' % rgb
+        else:
+            continue
+        if max(rgb) > 255:
+            continue
+        if section == 'Colors:Selection' and max(rgb) - min(rgb) < 0.16 * max(1, max(rgb)):
+            return '#328bff'
+        return '#%02x%02x%02x' % tuple(rgb)
     return '#d71920'
 
 
