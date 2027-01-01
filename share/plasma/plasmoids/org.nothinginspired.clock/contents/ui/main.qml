@@ -8,6 +8,7 @@ import org.kde.plasma.plasmoid
 PlasmoidItem {
     Settings {
         id: appearance
+        property bool motion: true
         property string accentHex: "#328bff"
         property bool wallpaper: false
         location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/nothing-inspired/widgets.ini"
@@ -23,6 +24,7 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
 
     fullRepresentation: ClockFace {
+        motion: appearance.motion
         black: appearance.amoled; corners: appearance.radius
         accent: appearance.wallpaper ? ThemeKit.Theme.highlightColor : appearance.accentHex
     }

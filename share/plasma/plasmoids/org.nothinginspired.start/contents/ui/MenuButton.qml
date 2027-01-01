@@ -4,6 +4,8 @@ import QtQuick.Controls.Basic as Controls
 
 Controls.AbstractButton {
     id: button
+    property bool motion: true
+    transform: PressFeedback { targetItem: button; pushed: button.down; motion: button.motion }
     property color themeAccent: "#328bff"
     readonly property color activeFill: Qt.colorEqual(themeAccent,"#328bff") ? "#1765d0" : Qt.darker(themeAccent,1.3)
     property string symbol: ""

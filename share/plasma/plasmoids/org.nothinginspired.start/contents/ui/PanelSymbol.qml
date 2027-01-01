@@ -3,6 +3,14 @@ import QtQuick
 // Keep the visual outside Plasma rows and grids. Only the native applet handles clicks.
 Canvas {
     id: face
+    property bool motion: true
+    TapHandler {
+        id: tap
+        parent: face.icon
+        gesturePolicy: TapHandler.DragThreshold
+        acceptedButtons: Qt.LeftButton
+    }
+    transform: PressFeedback { targetItem: face; pushed: tap.pressed; motion: face.motion }
     property color accent: "#328bff"
     onAccentChanged: requestPaint()
     required property Item icon

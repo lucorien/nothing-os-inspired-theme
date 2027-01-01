@@ -3,6 +3,7 @@ import QtQuick.Controls.Basic as C
 
 C.Slider {
     id: slider
+    property bool motion: true
     property color themeAccent: "#328bff"
     property string glyph
     property string label
@@ -16,6 +17,8 @@ C.Slider {
     onMoved: service.change(value)
     handle: Item {}
     background: Rectangle {
+        id: track
+        transform: PressFeedback { targetItem: track; pushed: slider.pressed; motion: slider.motion }
         radius: height/2; color: "#222226"
         border.color: slider.visualFocus ? "white" : "transparent"
         Rectangle {

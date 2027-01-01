@@ -2,6 +2,7 @@ import QtQuick
 
 Item {
     id: face
+    property bool motion: true
     property bool black: false
     property int corners: 24
     implicitWidth: 410
@@ -78,6 +79,7 @@ Item {
     }
     Item {
         id: card
+        transform: PressFeedback { targetItem: card; pushed: clockTap.pressed; motion: face.motion }
         readonly property real u: Math.min(face.width / 384, face.height / 208)
         width: u * 384
         height: u * 208
@@ -204,6 +206,6 @@ Item {
                 }
             }
         }
-        TapHandler { acceptedButtons: Qt.LeftButton; onTapped: face.flip() }
+        TapHandler { id: clockTap; acceptedButtons: Qt.LeftButton; onTapped: face.flip() }
     }
 }

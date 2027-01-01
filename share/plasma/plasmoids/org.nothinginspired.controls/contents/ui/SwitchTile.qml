@@ -3,6 +3,8 @@ import QtQuick.Controls.Basic as C
 
 C.AbstractButton {
     id: tile
+    property bool motion: true
+    transform: PressFeedback { targetItem: tile; pushed: tile.down; motion: tile.motion }
     property color themeAccent: "#328bff"
     readonly property color activeFill: Qt.colorEqual(themeAccent,"#328bff") ? "#1765d0" : Qt.darker(themeAccent,1.3)
     property string glyph

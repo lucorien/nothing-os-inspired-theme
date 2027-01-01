@@ -4,6 +4,8 @@ import QtQuick.Controls.Basic as Controls
 
 Controls.MenuItem {
     id: option
+    property bool motion: true
+    transform: PressFeedback { targetItem: option; pushed: option.down; motion: option.motion }
     property color themeAccent: "#328bff"
     readonly property color activeFill: Qt.colorEqual(themeAccent,"#328bff") ? "#1765d0" : Qt.darker(themeAccent,1.3)
     required property string symbol

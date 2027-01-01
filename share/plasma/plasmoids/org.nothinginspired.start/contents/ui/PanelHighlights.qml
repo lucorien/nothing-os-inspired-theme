@@ -49,6 +49,14 @@ Item {
     Divider { source: manager.clockGroup; height: 20 }
     component Highlight: Item {
         id: overlay
+        // Observe native task presses without taking the drag or click grab.
+        TapHandler {
+            id: tap
+            parent: overlay.task
+            gesturePolicy: TapHandler.DragThreshold
+            acceptedButtons: Qt.LeftButton
+        }
+        transform: PressFeedback { targetItem: overlay; pushed: tap.pressed; motion: manager.motion; depth: 0.1 }
         scale: manager.motion && hover ? 1.08 : 1
         Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
         required property Item task
@@ -160,7 +168,7 @@ Item {
         }
     }
     Component { id: factory; Highlight {} }
-    Component { id: symbolFactory; PanelSymbol { accent: manager.accent } }
+    Component { id: symbolFactory; PanelSymbol { accent: manager.accent; motion: manager.motion } }
     function symbol(node, owner) {
         if (owner === "digitalclock" && node.font !== undefined && /^\d{1,2}:\d{2}(:\d{2})?$/.test(String(node.text).trim())) return "clock"
         if (node.source === undefined || node.active === undefined) return ""

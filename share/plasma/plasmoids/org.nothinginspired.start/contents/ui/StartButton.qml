@@ -59,13 +59,14 @@ MouseArea {
     }
     Rectangle {
         id: disc
+        transform: PressFeedback { targetItem: disc; pushed: button.pressed; motion: button.motion }
         anchors.centerIn: parent
         width: Math.min(parent.width, parent.height)
         height: width
         radius: width / 2
         color: button.discColor
         antialiasing: true
-        Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
+        Behavior on color { enabled: button.motion; ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
         visible: button.dots || button.keyName === "nothing-start-classic"
         Repeater {
             model: button.dots ? 9 : 4
@@ -84,6 +85,8 @@ MouseArea {
         }
     }
     Kirigami.Icon {
+        id: customIcon
+        transform: PressFeedback { targetItem: customIcon; pushed: button.pressed; motion: button.motion }
         anchors.centerIn: parent
         width: Math.min(parent.width, parent.height)
         height: width

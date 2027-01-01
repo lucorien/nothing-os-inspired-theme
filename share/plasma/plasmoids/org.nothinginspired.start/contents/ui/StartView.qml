@@ -156,6 +156,8 @@ FocusScope {
                 }
             }
             Controls.AbstractButton {
+                id: clearSearch
+                transform: PressFeedback { targetItem: clearSearch; pushed: clearSearch.down; motion: view.motion }
                 width: 34; height: 34
                 visible: search.text.length > 0
                 anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
@@ -176,6 +178,8 @@ FocusScope {
         anchors { top: top.bottom; topMargin: 8; left: top.left; right: top.right }
         height: 42; color: "transparent"
         component SectionTab: Controls.AbstractButton {
+            id: sectionButton
+            transform: PressFeedback { targetItem: sectionButton; pushed: sectionButton.down; motion: view.motion }
             required property bool current
             width: tabs.width / 2
             height: tabs.height
@@ -268,6 +272,7 @@ FocusScope {
             Accessible.onPressAction: view.launch(index)
             Item {
                 id: logo
+                transform: PressFeedback { targetItem: logo; pushed: pointer.pressed && !pointer.moving; motion: view.motion; depth: 0.1 }
                 scale: view.motion && cell.indicated ? 1.08 : 1
                 Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -374,6 +379,7 @@ FocusScope {
             radius: 16
         }
         SessionOption {
+            motion: view.motion
             themeAccent: view.highlight
             id: pin
             symbol: ""
@@ -392,18 +398,21 @@ FocusScope {
         Row {
             anchors.centerIn: parent; spacing: view.width < 490 ? 2 : 12
             MenuButton {
+                motion: view.motion
                 themeAccent: view.highlight
                 visible: view.canSleep; symbol: "sleep"; textSize: 13
                 text: view.polish ? "Uśpij" : "Sleep"
                 onClicked: view.power("sleep")
             }
             MenuButton {
+                motion: view.motion
                 themeAccent: view.highlight
                 visible: view.canRestart; symbol: "restart"; textSize: 13
                 text: view.polish ? "Uruchom ponownie" : "Restart"
                 onClicked: view.power("restart")
             }
             MenuButton {
+                motion: view.motion
                 themeAccent: view.highlight
                 visible: view.canPowerOff; symbol: "power"; textSize: 13
                 text: view.polish ? "Wyłącz" : "Shut down"
@@ -411,6 +420,7 @@ FocusScope {
             }
             Controls.AbstractButton {
                 id: more
+                transform: PressFeedback { targetItem: more; pushed: more.down; motion: view.motion }
                 objectName: "sessionButton"
                 width: 40; height: 40
                 hoverEnabled: true
@@ -452,6 +462,7 @@ FocusScope {
                         radius: 16
                     }
                     SessionOption {
+                        motion: view.motion
                         themeAccent: view.highlight
                         symbol: "lock"
                         text: view.polish ? "Zablokuj" : "Lock"
@@ -459,6 +470,7 @@ FocusScope {
                         onTriggered: if (enabled) view.power("lock")
                     }
                     SessionOption {
+                        motion: view.motion
                         themeAccent: view.highlight
                         symbol: "logout"
                         text: view.polish ? "Wyloguj" : "Log out"
@@ -466,6 +478,7 @@ FocusScope {
                         onTriggered: if (enabled) view.power("logout")
                     }
                     SessionOption {
+                        motion: view.motion
                         themeAccent: view.highlight
                         symbol: "switch"
                         text: view.polish ? "Przełącz użytkownika" : "Switch user"

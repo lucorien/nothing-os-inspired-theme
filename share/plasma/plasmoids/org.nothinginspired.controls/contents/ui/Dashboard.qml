@@ -2,6 +2,7 @@ import QtQuick
 
 Item {
     id: panel
+    property bool motion: true
     property bool black: false
     property int corners: 24
     implicitWidth: 432
@@ -76,6 +77,7 @@ Item {
             }
         }
         Tile {
+            motion: panel.motion
             themeAccent: panel.accent
             x: 300; y: 21; width: 110; height: 38
             surface: Qt.darker(panel.accent,1.3)
@@ -84,6 +86,7 @@ Item {
             onClicked: panel.toggle()
         }
         Tile {
+            motion: panel.motion
             themeAccent: panel.accent
             x: 300; y: 65; width: 110; height: 36
             text: panel.pl ? "Wyzeruj" : "Reset"
@@ -94,6 +97,7 @@ Item {
             Repeater {
                 model: [5,15,25,45]
                 Tile {
+                    motion: panel.motion
                     themeAccent: panel.accent
                     required property int modelData
                     width: 91; height: 36
@@ -110,6 +114,7 @@ Item {
             Repeater {
                 model: ["kcm_networkmanagement","kcm_bluetooth","kcm_pulseaudio","kcm_kscreen"]
                 Tile {
+                    motion: panel.motion
                     themeAccent: panel.accent
                     required property int index
                     required property string modelData

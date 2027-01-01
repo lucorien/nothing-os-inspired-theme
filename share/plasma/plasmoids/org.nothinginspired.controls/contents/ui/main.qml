@@ -10,6 +10,7 @@ import org.kde.plasma.private.sessions as Sessions
 PlasmoidItem {
     Settings {
         id: appearance
+        property bool motion: true
         property bool wallpaper: false
         property string accentHex: "#328bff"
         location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/nothing-inspired/widgets.ini"
@@ -22,6 +23,8 @@ PlasmoidItem {
                                     Plasmoid.formFactor === PlasmaCore.Types.Vertical
     Plasmoid.icon: "configure"
     compactRepresentation: MouseArea {
+        id: compactButton
+        transform: PressFeedback { targetItem: compactButton; pushed: compactButton.pressed; motion: appearance.motion }
         implicitWidth: 32; implicitHeight: 32
         Layout.minimumWidth: 24; Layout.minimumHeight: 24
         Accessible.name: "Nothing Controls"
@@ -54,6 +57,7 @@ PlasmoidItem {
     Component {
         id: desktop
         Dashboard {
+            motion: appearance.motion
             accent: root.themeAccent
             black: appearance.amoled; corners: appearance.radius
             onOpenModule: name => KCMUtils.KCMLauncher.openSystemSettings(name)
@@ -62,6 +66,7 @@ PlasmoidItem {
     Component {
         id: center
         ControlCenter {
+            motion: appearance.motion
             themeAccent: root.themeAccent
             color: appearance.amoled ? "#000000" : "#c908090c"
             radius: appearance.radius
