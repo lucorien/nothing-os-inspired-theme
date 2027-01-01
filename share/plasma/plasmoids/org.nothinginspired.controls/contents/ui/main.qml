@@ -1,3 +1,4 @@
+import org.kde.kirigami as ThemeKit
 import QtCore
 import QtQuick
 import QtQuick.Layouts
@@ -9,11 +10,14 @@ import org.kde.plasma.private.sessions as Sessions
 PlasmoidItem {
     Settings {
         id: appearance
+        property bool wallpaper: false
+        property string accentHex: "#328bff"
         location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/nothing-inspired/widgets.ini"
         property bool amoled: false
         property int radius: 24
     }
     id: root
+    readonly property color themeAccent: appearance.wallpaper ? ThemeKit.Theme.highlightColor : appearance.accentHex
     readonly property bool inPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal ||
                                     Plasmoid.formFactor === PlasmaCore.Types.Vertical
     Plasmoid.icon: "configure"
@@ -28,7 +32,7 @@ PlasmoidItem {
         Rectangle {
             anchors.centerIn: parent
             width: Math.min(36,parent.width,parent.height); height: width; radius: width/2
-            color: parent.pressed ? "#114a9a" : root.expanded || parent.containsMouse ? "#1765d0" : "transparent"
+            color: parent.pressed ? Qt.darker(root.themeAccent,1.75) : root.expanded || parent.containsMouse ? Qt.darker(root.themeAccent,1.3) : "transparent"
             Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
         }
         Glyph { anchors.centerIn: parent; width: Math.min(26,parent.width,parent.height); height: width; source: "configure" }
@@ -50,6 +54,7 @@ PlasmoidItem {
     Component {
         id: desktop
         Dashboard {
+            accent: root.themeAccent
             black: appearance.amoled; corners: appearance.radius
             onOpenModule: name => KCMUtils.KCMLauncher.openSystemSettings(name)
         }
@@ -57,6 +62,7 @@ PlasmoidItem {
     Component {
         id: center
         ControlCenter {
+            themeAccent: root.themeAccent
             color: appearance.amoled ? "#000000" : "#c908090c"
             radius: appearance.radius
             onOpenModule: name => KCMUtils.KCMLauncher.openSystemSettings(name)

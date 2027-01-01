@@ -98,6 +98,8 @@ Item {
         // Animate the glass independently of the cached white icon mask.
         Canvas {
             id: glow
+            property color tint: manager.accent
+            onTintChanged: requestPaint()
             anchors.centerIn: parent
             width: 84; height: 84; scale: overlay.width / 64
             opacity: overlay.hover ? 1 : 0
@@ -106,9 +108,9 @@ Item {
                 const ctx = getContext("2d")
                 ctx.clearRect(0,0,84,84)
                 const light = ctx.createRadialGradient(42,42,0,42,42,42)
-                light.addColorStop(0, "rgba(50,139,255,0.12)")
-                light.addColorStop(0.73, "rgba(50,139,255,0.24)")
-                light.addColorStop(1, "rgba(50,139,255,0)")
+                light.addColorStop(0, Qt.rgba(tint.r,tint.g,tint.b,0.12))
+                light.addColorStop(0.73, Qt.rgba(tint.r,tint.g,tint.b,0.24))
+                light.addColorStop(1, Qt.rgba(tint.r,tint.g,tint.b,0))
                 ctx.fillStyle = light
                 ctx.fillRect(0,0,84,84)
             }
@@ -168,7 +170,7 @@ Item {
         }
     }
     Component { id: factory; Highlight {} }
-    Component { id: symbolFactory; PanelSymbol {} }
+    Component { id: symbolFactory; PanelSymbol { accent: manager.accent } }
     function symbol(node, owner) {
         if (owner === "digitalclock" && node.font !== undefined && /^\d{1,2}:\d{2}(:\d{2})?$/.test(String(node.text).trim())) return "clock"
         if (node.source === undefined || node.active === undefined) return ""

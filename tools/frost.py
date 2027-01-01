@@ -12,6 +12,9 @@ import tempfile
 
 
 def selection():
+    prefs = settings.read()
+    if prefs.get('accent') and not prefs.get('wallpaper'):
+        return prefs['accent']
     for section, key in [('General','AccentColor'), ('Colors:Selection','BackgroundNormal')]:
         raw = read(('kdeglobals', section, key)).strip()
         if re.fullmatch(r'#[a-fA-F0-9]{6}', raw):

@@ -3,6 +3,7 @@ import org.kde.kirigami as K
 
 Rectangle {
     id: root
+    property color themeAccent: "#328bff"
     implicitWidth: 400; implicitHeight: 590
     radius: 24; color: "#c908090c"; border.color: "#54ffffff"
     signal openModule(string name)
@@ -30,6 +31,7 @@ Rectangle {
         Text { x: 24; y: 13; text: Qt.formatTime(root.now,"hh:mm"); font.family: "Geist"; font.pixelSize: 30; font.bold: true; color: "white" }
         Text { x: 25; y: 49; text: root.now.toLocaleDateString(Qt.locale(root.pl ? "pl_PL" : "en_US"),"ddd, d MMM"); font.family: "Geist"; font.pixelSize: 15; color: "#e5e5e5" }
         SwitchTile {
+            themeAccent: root.themeAccent
             x: 20; y: 84; width: 173; height: 66
             glyph: "network-wireless-symbolic"; caption: "Wi-Fi"
             active: wifi.item?.on ?? false
@@ -38,6 +40,7 @@ Rectangle {
             onClicked: wifi.item?.available ? wifi.item.toggle() : root.openModule("kcm_networkmanagement")
         }
         SwitchTile {
+            themeAccent: root.themeAccent
             x: 207; y: 84; width: 173; height: 146; tall: true
             glyph: "preferences-system-bluetooth-symbolic"; caption: "Bluetooth"
             active: bt.item?.on ?? false; detail: root.status(bt.item)
@@ -45,24 +48,29 @@ Rectangle {
             onClicked: bt.item?.available ? bt.item.toggle() : root.openModule("kcm_bluetooth")
         }
         SwitchTile {
+            themeAccent: root.themeAccent
             x: 20; y: 164; width: 66; height: 66; glyph: "notifications-disabled"
             text: root.tr2("Nie przeszkadzać","Do not disturb"); active: quiet.item?.on ?? false
             onClicked: quiet.item ? quiet.item.toggle() : root.openModule("kcm_notifications")
         }
         SwitchTile {
+            themeAccent: root.themeAccent
             x: 127; y: 164; width: 66; height: 66; glyph: "view-grid"
             text: root.tr2("Ustawienia sieci","Network settings")
             onClicked: root.openModule("kcm_networkmanagement")
         }
         SwitchTile {
+            themeAccent: root.themeAccent
             x: 20; y: 244; width: 66; height: 66; glyph: "video-display"
             text: root.tr2("Ekrany","Displays"); onClicked: root.openModule("kcm_kscreen")
         }
         SwitchTile {
+            themeAccent: root.themeAccent
             x: 127; y: 244; width: 66; height: 66; glyph: "audio-headphones"
             text: root.tr2("Urządzenia audio","Audio devices"); onClicked: root.openModule("kcm_pulseaudio")
         }
         SwitchTile {
+            themeAccent: root.themeAccent
             x: 207; y: 244; width: 173; height: 66
             active: !!volume.item?.available && !volume.item.muted
             glyph: active ? "audio-volume-high" : "audio-volume-muted"
@@ -71,10 +79,12 @@ Rectangle {
             onClicked: volume.item?.available ? volume.item.toggle() : root.openModule("kcm_pulseaudio")
         }
         Level {
+            themeAccent: root.themeAccent
             x: 20; y: 326; width: 360; height: 40; glyph: "video-display-brightness"
             label: root.tr2("Jasność","Brightness"); service: light.item
         }
         Level {
+            themeAccent: root.themeAccent
             x: 20; y: 378; width: 360; height: 40; glyph: "audio-volume-high"
             label: root.tr2("Głośność","Volume"); service: volume.item
         }
@@ -95,11 +105,13 @@ Rectangle {
                 Text { width: parent.width; textFormat: Text.PlainText; text: root.player?.artist ?? ""; font.pixelSize: 13; color: "#eee"; elide: Text.ElideRight }
             }
             SwitchTile {
+                themeAccent: root.themeAccent
                 x: 224; y: 29; width: 36; height: 36; bare: true; glyph: "media-skip-backward"
                 text: root.tr2("Poprzedni","Previous"); enabled: root.player?.canGoPrevious ?? false
                 onClicked: root.player.Previous()
             }
             SwitchTile {
+                themeAccent: root.themeAccent
                 x: 262; y: 24; width: 46; height: 46; active: true
                 glyph: music.item?.playing ? "media-playback-pause" : "media-playback-start"
                 text: root.tr2("Odtwórz / pauza","Play / pause")
@@ -107,17 +119,20 @@ Rectangle {
                 onClicked: music.item.toggle()
             }
             SwitchTile {
+                themeAccent: root.themeAccent
                 x: 310; y: 29; width: 36; height: 36; bare: true; glyph: "media-skip-forward"
                 text: root.tr2("Następny","Next"); enabled: root.player?.canGoNext ?? false
                 onClicked: root.player.Next()
             }
         }
         SwitchTile {
+            themeAccent: root.themeAccent
             x: 283; y: 535; width: 44; height: 44; bare: true; glyph: "configure"
             text: root.tr2("Ustawienia Bluetooth","Bluetooth settings")
             onClicked: root.openModule("kcm_bluetooth")
         }
         SwitchTile {
+            themeAccent: root.themeAccent
             x: 336; y: 535; width: 44; height: 44; bare: true; glyph: "system-shutdown"
             text: root.tr2("Wyłącz","Shut down"); onClicked: root.power()
         }

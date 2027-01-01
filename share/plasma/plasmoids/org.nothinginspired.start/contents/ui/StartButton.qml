@@ -5,6 +5,9 @@ import org.kde.kirigami as Kirigami
 MouseArea {
     id: button
     // Reserve room for the divider without stretching the launcher artwork.
+    property color manualAccent: "#328bff"
+    readonly property color tint: wallpaperAccent ? Kirigami.Theme.highlightColor : manualAccent
+    readonly property color activeFill: Qt.colorEqual(tint,"#328bff") ? "#1765d0" : Qt.darker(tint,1.3)
     property bool wallpaperAccent: false
     property bool motion: true
     property bool horizontalPanel: false
@@ -12,7 +15,7 @@ MouseArea {
     Layout.minimumWidth: horizontalPanel ? height + sectionGap : 0
     Layout.preferredWidth: horizontalPanel ? height + sectionGap : implicitWidth
     PanelHighlights {
-        accent: button.wallpaperAccent ? Kirigami.Theme.highlightColor : "#328bff"
+        accent: button.tint
         motion: button.motion
         anchors.fill: parent
         anchors.rightMargin: button.sectionGap / 2
@@ -25,7 +28,7 @@ MouseArea {
     readonly property string keyName: iconName.split("/").pop().replace(/\.svg$/, "")
     readonly property bool dots: keyName === "nothing-menu"
     readonly property color ink: "#ffffff"
-    readonly property color discColor: pressed ? "#114a9a" : opened || containsMouse ? "#1765d0" : "#8509090b"
+    readonly property color discColor: pressed ? Qt.darker(activeFill,1.35) : opened || containsMouse ? activeFill : "#8509090b"
     // Plasma reparents the compact item into its own focus scope.
     readonly property Item feedback: {
         for (let node = parent; node; node = node.parent) {

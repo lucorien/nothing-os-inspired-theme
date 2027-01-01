@@ -3,6 +3,8 @@ import QtQuick.Controls.Basic as C
 
 C.AbstractButton {
     id: tile
+    property color themeAccent: "#328bff"
+    readonly property color activeFill: Qt.colorEqual(themeAccent,"#328bff") ? "#1765d0" : Qt.darker(themeAccent,1.3)
     property string glyph
     property string caption: ""
     property string detail: ""
@@ -29,7 +31,7 @@ C.AbstractButton {
             height: width; radius: width/2
             x: tile.single ? (parent.width-width)/2 : 6
             y: tile.tall ? 8 : (parent.height-height)/2
-            color: tile.down ? "#114a9a" : tile.hovered ? "#2279ed" : tile.active ? "#1765d0" :
+            color: tile.down ? Qt.darker(tile.activeFill,1.35) : tile.hovered ? Qt.lighter(tile.activeFill,1.15) : tile.active ? tile.activeFill :
                    tile.bare ? "transparent" : "#24ffffff"
             Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
             Glyph {

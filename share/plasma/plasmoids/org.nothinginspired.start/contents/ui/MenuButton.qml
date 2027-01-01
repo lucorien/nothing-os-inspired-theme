@@ -4,6 +4,8 @@ import QtQuick.Controls.Basic as Controls
 
 Controls.AbstractButton {
     id: button
+    property color themeAccent: "#328bff"
+    readonly property color activeFill: Qt.colorEqual(themeAccent,"#328bff") ? "#1765d0" : Qt.darker(themeAccent,1.3)
     property string symbol: ""
     property bool selected: false
     property bool prominent: false
@@ -15,8 +17,8 @@ Controls.AbstractButton {
     Accessible.name: text
     background: Rectangle {
         radius: height / 2
-        color: button.down ? "#114a9a" : button.hovered || button.visualFocus || button.selected ? "#1765d0" : "transparent"
-        border.color: button.visualFocus ? "#328bff" : "transparent"
+        color: button.down ? Qt.darker(button.activeFill,1.35) : button.hovered || button.visualFocus || button.selected ? button.activeFill : "transparent"
+        border.color: button.visualFocus ? button.themeAccent : "transparent"
         border.width: 2
         Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
     }

@@ -3,6 +3,8 @@ import QtQuick
 // Keep the visual outside Plasma rows and grids. Only the native applet handles clicks.
 Canvas {
     id: face
+    property color accent: "#328bff"
+    onAccentChanged: requestPaint()
     required property Item icon
     required property string kind
     parent: icon?.Window.window?.contentItem ?? null
@@ -22,7 +24,7 @@ Canvas {
         width: Math.min(34,Math.max(face.width,face.height)+6)
         height: width
         radius: width/2
-        color: "#ad328bff"
+        color: Qt.rgba(face.accent.r,face.accent.g,face.accent.b,0.68)
         visible: face.kind !== "clock"
         opacity: face.hot ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
@@ -61,7 +63,7 @@ Canvas {
         const pitch = Math.min(width/cols,height/8,3.5)
         c.translate((width-cols*pitch)/2,(height-7*pitch)/2)
         for (const ch of value) {
-            c.fillStyle = ch === ":" ? "#328bff" : "#f7f8fa"
+            c.fillStyle = ch === ":" ? face.accent : "#f7f8fa"
             const rows = ch === ":" ? [0,0,1,0,1,0,0] : digits[Number(ch)]
             for (let r=0;r<7;r++) for (let x=0;x<5;x++) {
                 if (!(rows[r] & (1<<x))) continue

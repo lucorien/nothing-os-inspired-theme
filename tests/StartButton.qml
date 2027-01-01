@@ -28,6 +28,8 @@ Window {
             if (button.children[0].width !== button.width) return Qt.exit(3)
             button.clicked(null)
             if (!Qt.colorEqual(button.ink,"white") || !Qt.colorEqual(button.discColor,"#1765d0")) return Qt.exit(1)
+            button.manualAccent = "#d71920"
+            if (button.discColor.r <= button.discColor.b) return Qt.exit(4)
             button.iconName = "/icons/nothing-menu.svg"
             if (!button.dots) return Qt.exit(1)
             button.toggle()

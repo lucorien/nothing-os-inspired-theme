@@ -16,7 +16,10 @@ FocusScope {
     property string userName: ""
     property var favorites: []
     property bool wallpaperAccent: false
-    readonly property color highlight: wallpaperAccent ? accent : "#328bff"
+    property color manualAccent: "#328bff"
+    readonly property color highlight: wallpaperAccent ? accent : manualAccent
+    readonly property bool blue: Qt.colorEqual(highlight,"#328bff")
+    readonly property color activeFill: blue ? "#1765d0" : Qt.darker(highlight,1.3)
     property bool motion: true
     property bool autoHeight: true
     property string orderJson: "[]"
@@ -146,7 +149,7 @@ FocusScope {
             selectionColor: "#dedede"; selectedTextColor: "#101010"
             background: Rectangle {
                 radius: height / 2; color: "#42040406"
-                border.color: search.activeFocus ? "#b0328bff" : "#34ffffff"
+                border.color: search.activeFocus ? Qt.rgba(view.highlight.r,view.highlight.g,view.highlight.b,0.69) : "#34ffffff"
                 Image {
                     source: "../images/search.png"; width: 18; height: 18; sourceSize: Qt.size(36,36)
                     anchors { left: parent.left; leftMargin: 15; verticalCenter: parent.verticalCenter }
@@ -277,7 +280,7 @@ FocusScope {
                     radius: width / 2
                     visible: view.adaptiveIcons || activeIcon.status !== Image.Ready
                     color: cell.indicated && activeIcon.status !== Image.Ready
-                        ? (localAsset.visible ? view.highlight : "#1765d0")
+                        ? (localAsset.visible ? view.highlight : view.activeFill)
                         : view.adaptiveIcons ? view.disc : "transparent"
                     Behavior on color { enabled: view.motion; ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
                 }
@@ -293,7 +296,7 @@ FocusScope {
                     anchors.fill: parent
                     opacity: cell.indicated && status === Image.Ready ? 1 : 0
                     Behavior on opacity { enabled: view.motion; NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
-                    source: cell.customIcon ? Qt.resolvedUrl("../active/" + cell.customIcon + ".svg") : ""
+                    source: view.blue && cell.customIcon ? Qt.resolvedUrl("../active/" + cell.customIcon + ".svg") : ""
                     sourceSize.width: 144
                     mipmap: true
                 }
@@ -371,6 +374,7 @@ FocusScope {
             radius: 16
         }
         SessionOption {
+            themeAccent: view.highlight
             id: pin
             symbol: ""
             property bool adding: true
@@ -388,16 +392,19 @@ FocusScope {
         Row {
             anchors.centerIn: parent; spacing: view.width < 490 ? 2 : 12
             MenuButton {
+                themeAccent: view.highlight
                 visible: view.canSleep; symbol: "sleep"; textSize: 13
                 text: view.polish ? "Uśpij" : "Sleep"
                 onClicked: view.power("sleep")
             }
             MenuButton {
+                themeAccent: view.highlight
                 visible: view.canRestart; symbol: "restart"; textSize: 13
                 text: view.polish ? "Uruchom ponownie" : "Restart"
                 onClicked: view.power("restart")
             }
             MenuButton {
+                themeAccent: view.highlight
                 visible: view.canPowerOff; symbol: "power"; textSize: 13
                 text: view.polish ? "Wyłącz" : "Shut down"
                 onClicked: view.power("off")
@@ -417,7 +424,7 @@ FocusScope {
                 Keys.onUpPressed: actions.open()
                 background: Rectangle {
                     radius: 20
-                    color: more.down ? "#114a9a" : actions.visible || more.visualFocus || more.hovered ? "#1765d0" : "#17ffffff"
+                    color: more.down ? Qt.darker(view.activeFill,1.35) : actions.visible || more.visualFocus || more.hovered ? view.activeFill : "#17ffffff"
                     Behavior on color { enabled: view.motion; ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
                     border.color: more.visualFocus ? view.highlight : "#40ffffff"
                 }
@@ -445,18 +452,21 @@ FocusScope {
                         radius: 16
                     }
                     SessionOption {
+                        themeAccent: view.highlight
                         symbol: "lock"
                         text: view.polish ? "Zablokuj" : "Lock"
                         enabled: view.canLock
                         onTriggered: if (enabled) view.power("lock")
                     }
                     SessionOption {
+                        themeAccent: view.highlight
                         symbol: "logout"
                         text: view.polish ? "Wyloguj" : "Log out"
                         enabled: view.canLogout
                         onTriggered: if (enabled) view.power("logout")
                     }
                     SessionOption {
+                        themeAccent: view.highlight
                         symbol: "switch"
                         text: view.polish ? "Przełącz użytkownika" : "Switch user"
                         enabled: view.canSwitchUser

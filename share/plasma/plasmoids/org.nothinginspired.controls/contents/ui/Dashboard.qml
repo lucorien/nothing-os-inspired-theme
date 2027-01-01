@@ -76,13 +76,15 @@ Item {
             }
         }
         Tile {
+            themeAccent: panel.accent
             x: 300; y: 21; width: 110; height: 38
-            surface: "#1765d0"
+            surface: Qt.darker(panel.accent,1.3)
             text: panel.active ? (panel.pl ? "Pauza" : "Pause") :
                 panel.remaining < panel.duration && !panel.done ? (panel.pl ? "Wznów" : "Resume") : "Start"
             onClicked: panel.toggle()
         }
         Tile {
+            themeAccent: panel.accent
             x: 300; y: 65; width: 110; height: 36
             text: panel.pl ? "Wyzeruj" : "Reset"
             onClicked: panel.selectTime(panel.duration/60)
@@ -92,11 +94,12 @@ Item {
             Repeater {
                 model: [5,15,25,45]
                 Tile {
+                    themeAccent: panel.accent
                     required property int modelData
                     width: 91; height: 36
                     enabled: !panel.active
                     text: modelData+" min"
-                    surface: panel.duration === modelData*60 ? "#481e77ef" : "#10ffffff"
+                    surface: panel.duration === modelData*60 ? Qt.rgba(panel.accent.r,panel.accent.g,panel.accent.b,0.28) : "#10ffffff"
                     opacity: enabled || panel.duration === modelData*60 ? 1 : 0.5
                     onClicked: panel.selectTime(modelData)
                 }
@@ -107,6 +110,7 @@ Item {
             Repeater {
                 model: ["kcm_networkmanagement","kcm_bluetooth","kcm_pulseaudio","kcm_kscreen"]
                 Tile {
+                    themeAccent: panel.accent
                     required property int index
                     required property string modelData
                     width: 91; height: 84; topPadding: 35

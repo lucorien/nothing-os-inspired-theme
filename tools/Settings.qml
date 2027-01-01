@@ -10,9 +10,11 @@ ApplicationWindow {
     minimumWidth: 450; minimumHeight: 420
     color: "#08090c"
     palette.windowText: "white"; palette.text: "white"; palette.buttonText: "white"
-    palette.highlight: "#328bff"; palette.button: "#252933"
+    palette.highlight: win.tint; palette.button: "#252933"
+    property string initialAccent: /*ACCENT*/"#328bff"
+    readonly property color tint: hexInput.acceptableInput ? hexInput.text : initialAccent
     property var fields: /*OPTIONS*/[]
-    property var options: { const values = {}; for (const f of fields) values[f[0]] = f[2]; return values }
+    property var options: { const values = {accent:initialAccent}; for (const f of fields) values[f[0]] = f[2]; return values }
     function change(key,value) {
         const updated = Object.assign({},options)
         updated[key] = value
@@ -47,9 +49,48 @@ ApplicationWindow {
                         Rectangle {
                             required property int index
                             width: 23; height: 23; radius: 12
-                            color: index===0 ? "#1765d0" : "#20ffffff"
+                            color: index===0 ? Qt.darker(win.tint,1.3) : "#20ffffff"
                             Label { anchors.centerIn: parent; color: "white"; text: ["✦","⌂","✉","▶","⚙","☾"][index] }
                         }
+                    }
+                }
+            }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 7
+            Label { text: "Accent"; color: "white" }
+            Repeater {
+                model: ["#328bff","#d71920","#ff8533","#ffcf47","#35d682","#27cbd5","#a575ff","#ff69b4"]
+                delegate: AbstractButton {
+                    required property string modelData
+                    implicitWidth: 26; implicitHeight: 26
+                    Accessible.name: modelData
+                    background: Rectangle {
+                        color: parent.modelData; radius: width/2
+                        border.color: "white"
+                        border.width: parent.visualFocus || (!win.options.wallpaper && Qt.colorEqual(win.tint,color)) ? 2 : 0
+                    }
+                    onClicked: {
+                        hexInput.text = modelData
+                        win.change("accent",modelData)
+                        win.change("wallpaper",0)
+                    }
+                }
+            }
+            Item { Layout.fillWidth: true }
+            TextField {
+                id: hexInput
+                Layout.preferredWidth: 100
+                text: win.initialAccent
+                Accessible.name: "Accent HEX"
+                validator: RegularExpressionValidator { regularExpression: /#[a-fA-F0-9]{6}/ }
+                color: acceptableInput ? "white" : "#ff7777"
+                background: Rectangle { radius: 12; color: "#22252c" }
+                onTextEdited: {
+                    if (acceptableInput) {
+                        win.change("accent",text)
+                        win.change("wallpaper",0)
                     }
                 }
             }
@@ -87,7 +128,7 @@ ApplicationWindow {
         RowLayout {
             Item { Layout.fillWidth: true }
             Button { text: "Cancel"; onClicked: Qt.quit() }
-            Button { text: "Apply"; highlighted: true; onClicked: { console.log("NOTHING_PROFILE="+JSON.stringify(win.options)); Qt.quit() } }
+            Button { text: "Apply"; enabled: hexInput.acceptableInput; highlighted: true; onClicked: { console.log("NOTHING_PROFILE="+JSON.stringify(win.options)); Qt.quit() } }
         }
     }
 }

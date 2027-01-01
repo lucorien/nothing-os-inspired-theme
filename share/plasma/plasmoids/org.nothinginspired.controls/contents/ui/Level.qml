@@ -3,6 +3,7 @@ import QtQuick.Controls.Basic as C
 
 C.Slider {
     id: slider
+    property color themeAccent: "#328bff"
     property string glyph
     property string label
     property var service
@@ -23,7 +24,7 @@ C.Slider {
             radius: 8; color: "#444449"
             Rectangle {
                 width: parent.width*slider.position; height: parent.height
-                radius: Math.min(height,width)/2; color: "#328bff"
+                radius: Math.min(height,width)/2; color: slider.themeAccent
             }
         }
         Glyph {

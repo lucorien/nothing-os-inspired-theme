@@ -7,6 +7,7 @@ import org.kde.plasma.core as PlasmaCore
 PlasmoidItem {
     Settings {
         id: appearance
+        property string accentHex: "#328bff"
         property bool wallpaper: false
         location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/nothing-inspired/widgets.ini"
         property bool amoled: false
@@ -27,7 +28,7 @@ PlasmoidItem {
         live: !fullscreen.item?.busy
         radius: appearance.radius
         color: appearance.amoled ? "#000000" : "#b508090c"
-        accent: appearance.wallpaper ? ThemeKit.Theme.highlightColor : "#328bff"
+        accent: appearance.wallpaper ? ThemeKit.Theme.highlightColor : appearance.accentHex
         alerts: appearance.alerts
         motion: appearance.motion
         Layout.minimumWidth: 350

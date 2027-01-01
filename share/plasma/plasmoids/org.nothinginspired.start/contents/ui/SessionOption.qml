@@ -4,8 +4,10 @@ import QtQuick.Controls.Basic as Controls
 
 Controls.MenuItem {
     id: option
+    property color themeAccent: "#328bff"
+    readonly property color activeFill: Qt.colorEqual(themeAccent,"#328bff") ? "#1765d0" : Qt.darker(themeAccent,1.3)
     required property string symbol
-    readonly property color accent: "#328bff"
+    readonly property color accent: option.themeAccent
     implicitHeight: 40
     leftPadding: 12
     rightPadding: 12
@@ -31,7 +33,7 @@ Controls.MenuItem {
     }
     background: Rectangle {
         radius: 11
-        color: option.down ? "#114a9a" : option.highlighted || option.hovered || option.visualFocus ? "#1765d0" : "transparent"
+        color: option.down ? Qt.darker(option.activeFill,1.35) : option.highlighted || option.hovered || option.visualFocus ? option.activeFill : "transparent"
         Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
         border.color: option.visualFocus ? option.accent : "transparent"
     }

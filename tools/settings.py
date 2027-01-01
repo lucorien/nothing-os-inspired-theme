@@ -23,10 +23,19 @@ labels = ['Panel transparency %','Popup transparency %','Dolphin transparency %'
           'Load warnings','Pause monitor in fullscreen','Fit panel to content','Wallpaper accent']
 
 
+def accent_hex(value):
+    if not isinstance(value,str) or not re.fullmatch(r'#[0-9a-fA-F]{6}',value):
+        raise ValueError('Use a six-digit accent such as "#D71920".')
+    return value.lower()
+
+
 def validate(values):
     if not isinstance(values, dict):
         raise ValueError('Invalid appearance profile')
     for key, value in values.items():
+        if key == 'accent':
+            values[key] = accent_hex(value)
+            continue
         if key not in limits or type(value) is not int or not limits[key][1] <= value <= limits[key][2]:
             raise ValueError(f'Invalid {key} value. Check the allowed range.')
     return values
@@ -109,7 +118,7 @@ def dialog(*args):
 
 
 def write_widgets(values):
-    lines = ['[General]']
+    lines = ['[General]','accentHex='+accent_hex(values.get('accent','#328bff'))]
     for key in ('amoled','motion','autoHeight','alerts','gaming','radius','wallpaper'):
         v = values.get(key,limits[key][0])
         lines.append(key+'='+(str(v) if key=='radius' else str(bool(v)).lower()))
@@ -157,7 +166,7 @@ def preview(runner,old):
     source = Path(__file__).with_name('Settings.qml').read_text()
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp)/'Settings.qml'
-        path.write_text(source.replace('/*OPTIONS*/[]',json.dumps(data)))
+        path.write_text(source.replace('/*OPTIONS*/[]',json.dumps(data)).replace('/*ACCENT*/"#328bff"',json.dumps(old.get('accent','#328bff'))))
         result = sp.run([runner,str(path)],capture_output=True,text=True,check=True)
     for line in (result.stdout+'\n'+result.stderr).splitlines():
         if 'NOTHING_PROFILE=' in line:
@@ -188,7 +197,7 @@ def main(args):
         if not shutil.which('kdialog'):
             raise ValueError('KDialog unavailable. Use --settings panel 42, popup 45, dolphin 36 or blur 8.')
         options = [v for k,label in zip(limits,labels) for v in (k,f'{label}   ·   {old.get(k, limits[k][0])}')]
-        key = dialog('--menu','Appearance',*options,'dolphin-frame','Thin Dolphin frame (Breeze)','restore-dolphin-frame','Remove Dolphin frame exception','frameless','Hide window borders (keep title bars)','restore-borders','Restore window borders','colors','KDE accent and colors','reset','Use defaults','undo','Previous appearance','check','System check')
+        key = dialog('--menu','Appearance','accent','Accent color · '+old.get('accent','#328bff'),*options,'dolphin-frame','Thin Dolphin frame (Breeze)','restore-dolphin-frame','Remove Dolphin frame exception','frameless','Hide window borders (keep title bars)','restore-borders','Restore window borders','colors','KDE accent and colors','reset','Use defaults','undo','Previous appearance','check','System check')
         if key == 'colors':
             sp.run(['kcmshell6','kcm_colors'],check=True)
             return
@@ -196,6 +205,8 @@ def main(args):
             dialog('--msgbox',sp.check_output([sys.executable,__file__,'check'],text=True))
             return
         args = [key]
+        if key == 'accent':
+            args.append(dialog('--getcolor'))
         if key in limits:
             default,lo,hi = limits[key]
             args.append(dialog('--inputbox',f'{key} ({lo}–{hi})',str(old.get(key,default))))
@@ -205,7 +216,9 @@ def main(args):
     if args in (['frameless'], ['restore-borders']):
         import borders
         return borders.apply(args == ['restore-borders'])
-    if len(args)==2 and args[0]=='profile':
+    if len(args)==2 and args[0]=='accent':
+        new = {**old,'accent':accent_hex(args[1]),'wallpaper':0}
+    elif len(args)==2 and args[0]=='profile':
         new = validate(json.loads(args[1]))
     elif args == ['reset']:
         new = {}
@@ -225,7 +238,7 @@ def main(args):
         save(old)
         write_widgets(old)
         raise
-    if new.get('fit',1) != old.get('fit',1) or args[0] in ('fit','profile'):
+    if new.get('fit',1) != old.get('fit',1) or args[0]=='fit':
         panel_mode(new.get('fit',1))
     if new.get('wallpaper',0) != old.get('wallpaper',0):
         sp.run(['kwriteconfig6','--file','kdeglobals','--group','General','--key',

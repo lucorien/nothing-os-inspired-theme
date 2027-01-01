@@ -9,6 +9,7 @@ import org.kde.plasma.private.sessions as Sessions
 PlasmoidItem {
     Settings {
         id: appearance
+        property string accentHex: "#328bff"
         property bool wallpaper: false
         location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/nothing-inspired/widgets.ini"
         property bool motion: true
@@ -18,6 +19,7 @@ PlasmoidItem {
     readonly property string idleIcon: Plasmoid.configuration.icon || "nothing-start-classic"
     Plasmoid.icon: root.idleIcon
     compactRepresentation: StartButton {
+        manualAccent: appearance.accentHex
         wallpaperAccent: appearance.wallpaper
         motion: appearance.motion
         horizontalPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
@@ -82,6 +84,7 @@ PlasmoidItem {
     fullRepresentation: StartView {
         orderJson: pins.order
         onReordered: order => { pins.order = order; pins.sync() }
+        manualAccent: appearance.accentHex
         wallpaperAccent: appearance.wallpaper
         motion: appearance.motion
         autoHeight: appearance.autoHeight

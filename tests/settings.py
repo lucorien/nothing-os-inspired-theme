@@ -23,6 +23,10 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.generate(Path(tmp),'#328bff')
     assert 'reduce_window_opacity=44' in next(Path(tmp).glob('*/*.kvconfig')).read_text()
     original = s.read()
+    s.save({'accent':'#D71920'})
+    assert frost.selection() == '#d71920'
+    s.write_widgets(s.read())
+    assert 'accentHex=#d71920' in s.prefs.with_name('widgets.ini').read_text()
     profile = dict(amoled=1,spacing=2,radius=14,alerts=0)
     s.save(profile)
     s.write_widgets(profile)
@@ -34,7 +38,7 @@ with tempfile.TemporaryDirectory() as tmp:
     kv = frost.generate(Path(tmp),'#328bff',dolphin=True)
     assert 'window.color=#000000' in (kv/(kv.name+'.kvconfig')).read_text()
     s.save(original)
-    for bad in [dict(spacing=0),dict(motion=2),dict(panel=-1),dict(popup=76),dict(blur=True),dict(dolphin=66)]:
+    for bad in [dict(accent='#123'),dict(accent='blue'),dict(accent=1),dict(spacing=0),dict(motion=2),dict(panel=-1),dict(popup=76),dict(blur=True),dict(dolphin=66)]:
         try:
             s.save(bad)
         except ValueError:
