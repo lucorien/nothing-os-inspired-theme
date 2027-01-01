@@ -153,6 +153,7 @@ def enable(required=False, rollback=False, splash=False):
         raise SystemExit('Install host Qt 6 Kvantum first.')
     else:
         print('Missing Qt 6 Kvantum. Plasma blur + window opacity only.',file=sys.stderr)
+    changes[('kwinrc', 'Script-nothingglass', 'WindowMode')] = 'kvantum' if available else 'fallback'
     records = {tuple(k):(old, applied) for k,old,applied in json.loads(state.read_text())} if state.exists() else {}
     for k,v in changes.items():
         if k not in records:

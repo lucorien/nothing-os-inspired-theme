@@ -85,7 +85,7 @@ Panel and popup values range from 0 to 75, Dolphin from 0 to 65, and global KWin
 
 The glass profile also covers System Settings unless it already has a custom Kvantum assignment. The sidebar uses 42 monochrome icon names, with Breeze fallback for other modules. For a graphite palette across Qt Quick pages, select Nothing Ice in KDE Colors and set your preferred accent. Restart System Settings after updating.
 
-Install Qt 6 Kvantum on the host for translucent Dolphin backgrounds with opaque text. Use `bash install.sh --frost` to require Kvantum. Without it, `--glass` can apply 78% opacity to entire Dolphin and System Settings windows, including text. Reopen the windows after changing styles.
+Install Qt 6 Kvantum on the host for translucent Dolphin backgrounds with opaque text. Use `bash install.sh --frost` to require Kvantum. With Kvantum, Nothing Glass sets normal System Settings windows to 84% opacity, including text and icons, so the wallpaper remains visible through Qt Quick pages. Dolphin keeps its own Kvantum transparency. Without Kvantum, `--glass` can apply 78% opacity to entire Dolphin and System Settings windows, including text. Reopen the windows after changing styles.
 
 - Use `--previous-glass` to restore a saved older Dolphin assignment if available.
 - Use `--settings frameless` to remove KWin frame margins and the Breeze outline while keeping title bar controls. Reverse it with `--settings restore-borders`.

@@ -116,7 +116,7 @@ enable_blur() {
     local result
     result="$(python3 tools/frost.py "$mode")" || stop 'Could not enable blur. Use --no-glass to restore.'
     case "$result" in
-        frost) set_glass false; echo 'Nothing Lucent enabled for compatible windows and menus. Qt style: Kvantum Dark.' ;;
+        frost) set_glass true; echo 'Nothing Lucent enabled. KWin opacity applies only to System Settings. Qt style: Kvantum Dark.' ;;
         fallback) set_glass true ;;
         *) stop 'Unexpected blur configuration result.' ;;
     esac

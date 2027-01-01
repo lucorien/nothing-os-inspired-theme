@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == {'NothingInspired':'0.7.15', 'org.nothinginspired.start':'0.7.19', 'org.nothinginspired.monitor':'0.7.5'}.get(path.parent.name,'0.7.0')
+        assert pkg['KPlugin']['Version'] == {'nothingglass':'0.7.20', 'NothingInspired':'0.7.15', 'org.nothinginspired.start':'0.7.19', 'org.nothinginspired.monitor':'0.7.5'}.get(path.parent.name,'0.7.0')
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -252,6 +252,7 @@ def check_install():
         stub('plasma-changeicons','#!/bin/sh\nprintf "%s" "$1" > "$HOME/theme"\n')
         stub('kreadconfig6','''#!/bin/sh
 case "$*" in
+   *WindowMode*) if test -f "$HOME/windowmode"; then cat "$HOME/windowmode"; else echo previous; fi;;
    *BlurStrength*) if test -f "$HOME/strength"; then cat "$HOME/strength"; else echo 15; fi;;
    *ksplashrc*) if test -f "$HOME/$6"; then cat "$HOME/$6"; else echo Breeze; fi;;
    *blurEnabled*) if test -f "$HOME/blur"; then cat "$HOME/blur"; else echo false; fi;;
@@ -260,6 +261,7 @@ case "$*" in
 esac
 ''')
         stub('kwriteconfig6','''#!/bin/sh
+if test "$6" = WindowMode; then printf "%s" "$7" > "$HOME/windowmode"; exit 0; fi
 if test "$6" = BlurStrength; then printf "%s" "$7" > "$HOME/strength"; exit 0; fi
 if test "$2" = ksplashrc; then printf "%s" "$7" > "$HOME/$6"; exit 0; fi
 if test "$6" = blurEnabled; then printf "%s" "$7" > "$HOME/blur"; exit 0; fi
@@ -314,6 +316,7 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,screenGeometry:()=>({width:
         button = base/'button'
         for _ in range(2):
             run('--glass')
+            assert (base/'windowmode').read_text() == 'fallback'
             assert (base/'Theme').read_text() == (base/'Engine').read_text() == 'None'
             assert (base/"strength").read_text() == "8"
             assert (base/'blur').read_text() == 'true'
@@ -324,6 +327,7 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,screenGeometry:()=>({width:
             assert (base/'calls').read_text().splitlines() == ['NothingInspired']
             (base/'calls').unlink()
         run('--no-glass')
+        assert (base/'windowmode').read_text() == 'previous'
         assert (base/'Theme').read_text() == 'Breeze'
         assert (base/"strength").read_text() == "15"
         assert (base/'blur').read_text() == 'false'

@@ -63,3 +63,16 @@ with tempfile.TemporaryDirectory() as tmp:
     assert frost.selection() == '#328bff'
     path.write_text('[Applications]\nNothingLucent054-909090=dolphin,plasmashell\n')
     assert frost.profile()[str(path),'Applications',new] == 'dolphin,plasmashell,systemsettings'
+
+    # Simulate the Qt 6 style plugin without writing to a live KDE configuration.
+    from unittest.mock import patch
+    frost.state = root/'frost.json'
+    config = {}
+    frost.read = lambda k: config.get(tuple(k), frost.missing)
+    frost.write = lambda k,v: config.update({tuple(k):v})
+    with patch.object(Path, 'glob', return_value=[Path('kvantum.so')]):
+        frost.enable()
+    key = ('kwinrc', 'Script-nothingglass', 'WindowMode')
+    assert config[key] == 'kvantum'
+    frost.restore()
+    assert config[key] == frost.missing
