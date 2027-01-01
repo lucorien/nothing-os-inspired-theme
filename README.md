@@ -2,13 +2,9 @@
 
 **Work in progress** · KDE Plasma 6 · Wayland · Bazzite
 
-A floating panel, Nothing Start launcher, monochrome icons and translucent Dolphin windows. Desktop widgets include a dot-matrix clock and a CPU, GPU, RAM and VRAM monitor.
+![Nothing Start and the floating panel with Nothing Monitor and Dot Clock in the upper right](docs/bazzite-desktop.webp)
 
-![Nothing Start, panel and desktop widgets](docs/desktop-glass.webp)
-
-![Dolphin with a translucent background](docs/dolphin-glass.webp)
-
-*AI-generated previews. Your apps, wallpaper and layout may differ.*
+*Bazzite · KDE Plasma 6.8.4 · Wayland. The translucent launcher and floating panel use monochrome icons and blue accents. Nothing Monitor tracks CPU, GPU, RAM and VRAM above the dot-matrix clock.*
 
 [Icon gallery](docs/mono.svg) · [Wallpapers](share/wallpapers) · [Testing](docs/TESTING.md)
 
@@ -35,7 +31,7 @@ Choose one setup.
 
 Sign out and back in. Right-click the launcher and choose **Show Alternatives → Nothing Start**. Keep **Icons-only Task Manager** on the same panel.
 
-Use **Add Widgets** to place **Nothing Monitor** and **Nothing Dot Clock**. For the preview colors, select **Nothing Ice**, accent `#328BFF` and the **Signal** wallpaper.
+Use **Add Widgets** to place **Nothing Monitor** and **Nothing Dot Clock**. For blue highlights, select **Nothing Ice** and set the accent to `#328BFF`. The wallpaper shown is custom.
 
 ## Update
 
