@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.kcmutils as KCMUtils
@@ -18,6 +17,13 @@ PlasmoidItem {
         Accessible.role: Accessible.Button
         Accessible.onPressAction: root.expanded = !root.expanded
         onClicked: root.expanded = !root.expanded
+        hoverEnabled: true
+        Rectangle {
+            anchors.centerIn: parent
+            width: Math.min(36,parent.width,parent.height); height: width; radius: width/2
+            color: parent.pressed ? "#114a9a" : root.expanded || parent.containsMouse ? "#1765d0" : "transparent"
+            Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
+        }
         Glyph { anchors.centerIn: parent; width: Math.min(26,parent.width,parent.height); height: width; source: "configure" }
     }
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
@@ -37,7 +43,6 @@ PlasmoidItem {
     Component {
         id: desktop
         Dashboard {
-            accent: Kirigami.Theme.highlightColor
             onOpenModule: name => KCMUtils.KCMLauncher.openSystemSettings(name)
         }
     }

@@ -10,7 +10,7 @@
         "Description": "Panel quick controls and desktop focus timer.",
         "Description[pl]": "Centrum sterowania na panelu i minutnik na pulpicie.",
         "License": "MIT",
-        "Version": "0.7.0",
+        "Version": "0.7.23",
         "Category": "Date and Time",
         "Icon": "configure-symbolic"
     },

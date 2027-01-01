@@ -33,7 +33,7 @@ The effect requires Nothing Start and Plasma’s Icons-only Task Manager on the 
 - **Nothing Monitor** shows CPU, GPU, RAM and VRAM with animated blue dots. Available readings depend on the sensors Plasma exposes.
 - **Nothing Dot Clock** switches between the clock and calendar.
 
-Both desktop cards use a 410 × 212 default size, a dark glass background and a blue accent. Nothing Controls remains available on the panel.
+Both desktop cards use a 410 × 212 default size, a dark glass background and a blue accent. Nothing Controls uses the same rounded glass styling on the panel. Blue circles mark active toggles. Hover and press effects fade over 170 ms.
 
 > [!WARNING]
 > After installing, `bash install.sh --widgets` **removes all other desktop widgets**, including third-party widgets and duplicates, on the primary screen of the current activity. It saves a copy of the Plasma layout under `$XDG_STATE_HOME/nothing-inspired` (normally `~/.local/state/nothing-inspired`) and prints the path. Separate widget data may not be included. Panels, other screens and other activities stay untouched.

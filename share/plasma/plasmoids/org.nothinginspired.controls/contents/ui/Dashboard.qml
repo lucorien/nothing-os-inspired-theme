@@ -4,7 +4,7 @@ Item {
     id: panel
     implicitWidth: 432
     implicitHeight: 276
-    property color accent: "#fc5252"
+    property color accent: "#328bff"
     property bool pl: Qt.locale().name.startsWith("pl")
     property date now: new Date()
     property int duration: 1500
@@ -35,15 +35,15 @@ Item {
             deadline = Date.now() + remaining*1000
         }
     }
-    Timer { interval: 1000; repeat: true; running: panel.visible || panel.active; onTriggered: panel.tick(Date.now()) }
+    Timer { interval: panel.active ? 1000 : 60000 - panel.now.getSeconds()*1000 - panel.now.getMilliseconds(); repeat: true; running: panel.visible || panel.active; onTriggered: panel.tick(Date.now()) }
     onVisibleChanged: if (visible) tick(Date.now())
     Rectangle {
         width: 432; height: 276
         anchors.centerIn: parent
         scale: Math.min(panel.width/432,panel.height/276)
-        radius: 34
-        color: Qt.rgba(0.045+panel.accent.r*0.07,0.045+panel.accent.g*0.07,0.045+panel.accent.b*0.07,0.56)
-        border.color: "#40ffffff"
+        radius: 24
+        color: "#b508090c"
+        border.color: "#54ffffff"
         Text {
             x: 23; y: 17; color: panel.ink
             font.family: "Geist"; font.pixelSize: 14; font.letterSpacing: 1.3
@@ -75,7 +75,7 @@ Item {
         }
         Tile {
             x: 300; y: 21; width: 110; height: 38
-            surface: "#fafafa"; ink: "#111113"
+            surface: "#1765d0"
             text: panel.active ? (panel.pl ? "Pauza" : "Pause") :
                 panel.remaining < panel.duration && !panel.done ? (panel.pl ? "Wznów" : "Resume") : "Start"
             onClicked: panel.toggle()
@@ -94,7 +94,7 @@ Item {
                     width: 91; height: 36
                     enabled: !panel.active
                     text: modelData+" min"
-                    surface: panel.duration === modelData*60 ? "#47ffffff" : "#10ffffff"
+                    surface: panel.duration === modelData*60 ? "#481e77ef" : "#10ffffff"
                     opacity: enabled || panel.duration === modelData*60 ? 1 : 0.5
                     onClicked: panel.selectTime(modelData)
                 }

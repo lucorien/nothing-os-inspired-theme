@@ -25,6 +25,13 @@ const add = desktop.addWidget
 desktop.addWidget = () => null
 assert.throws(run)
 assert.deepEqual(widgets,[old])
+old.locked = true
+desktop.addWidget = () => assert.fail('unexpected widget creation')
+assert.throws(run, /locked widget/)
+old.locked = false
+desktop.addWidget = (type,...args) => type.endsWith('.clock') ? null : add(type,...args)
+assert.throws(run, /clock/)
+assert.deepEqual(widgets,[old])
 desktop.addWidget = add
 run()
 assert.deepEqual(widgets.map(w=>w.type),['org.nothinginspired.monitor','org.nothinginspired.clock'])

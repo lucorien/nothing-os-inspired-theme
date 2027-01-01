@@ -67,7 +67,6 @@ def resolve(value, data):
 
 def render(value, data):
     source = resolve(value, data)
-    tool = shutil.which('magick') or shutil.which('convert')
     if not source or not source.is_file():
         print('Keeping original game icon:', value,
               '(artwork not found)', file=sys.stderr)
@@ -83,6 +82,7 @@ def render(value, data):
         png = native('render', raw=raw)
         if png and png.startswith(b'\x89PNG\r\n\x1a\n'):
             return png
+        tool = shutil.which('magick') or shutil.which('convert')
         if not tool:
             raise ValueError('build the Rust helper or install ImageMagick')
         result = subprocess.run([tool,'-limit','memory','96MiB','-limit','disk','0',

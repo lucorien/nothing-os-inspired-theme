@@ -11,7 +11,8 @@ Controls.AbstractButton {
     Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
     background: Rectangle {
         radius: Math.min(20, height / 2)
-        color: tile.hovered ? Qt.lighter(tile.surface,1.15) : tile.surface
+        color: tile.down ? "#114a9a" : tile.hovered ? "#1765d0" : tile.surface
+        Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
         border.color: tile.visualFocus ? "white" : tile.hovered ? "#78ffffff" : "#20ffffff"
         Behavior on border.color { ColorAnimation { duration: 120 } }
     }

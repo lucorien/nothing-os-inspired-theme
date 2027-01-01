@@ -4,18 +4,18 @@ import org.kde.kirigami as K
 Rectangle {
     id: root
     implicitWidth: 400; implicitHeight: 590
-    radius: 31; color: "#f508080a"; border.color: "#34ffffff"
+    radius: 24; color: "#c908090c"; border.color: "#54ffffff"
     signal openModule(string name)
     signal power()
     property bool pl: Qt.locale().name.startsWith("pl")
-    property bool services: true
+    property bool services: visible
     property date now: new Date()
     function tr2(polish, english) { return pl ? polish : english }
     function status(device) {
         if (!device?.available) return tr2("Ustawienia","Settings")
         return device.on ? tr2("Włączone","On") : tr2("Wyłączone","Off")
     }
-    Timer { interval: 10000; running: root.visible; repeat: true; triggeredOnStart: true; onTriggered: root.now = new Date() }
+    Timer { interval: 60000 - root.now.getSeconds()*1000 - root.now.getMilliseconds(); running: root.visible; repeat: true; triggeredOnStart: true; onTriggered: root.now = new Date() }
     Loader { id: wifi; active: root.services; source: "Wireless.qml" }
     Loader { id: bt; active: root.services; source: "Bluetooth.qml" }
     Loader { id: volume; active: root.services; source: "Sound.qml" }

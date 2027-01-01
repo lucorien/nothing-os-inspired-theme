@@ -44,12 +44,14 @@ Item {
         readonly property bool wanted: mode !== "idle" && width > 0
         property int generation: 0
         property url imageUrl
+        property var snapshot
         property bool ready: false
         function capture() {
             if (!wanted || !icon || !icon.visible || imageUrl.toString()) return
             const revision = ++generation
             icon.grabToImage(result => {
                 if (revision !== generation || !result) return
+                snapshot = result // Keep the grab alive while Canvas loads its URL.
                 imageUrl = result.url
                 art.loadImage(imageUrl)
                 art.requestPaint()
@@ -60,6 +62,7 @@ Item {
             ready = false
             if (imageUrl.toString()) art.unloadImage(imageUrl)
             imageUrl = ""
+            snapshot = null
             if (wanted) retry.restart()
         }
         Timer { id: retry; interval: 65; onTriggered: overlay.capture() }
@@ -125,7 +128,7 @@ Item {
                     data[i+3] = Math.round(255*mask*Math.max(0,Math.min(1,32-Math.sqrt(x*x+y*y))))
                 }
                 ctx.clearRect(0,0,64,64)
-                if (peak < 0.1) { overlay.ready = false; art.unloadImage(url); overlay.imageUrl = ""; return }
+                if (peak < 0.1) { overlay.ready = false; art.unloadImage(url); overlay.imageUrl = ""; overlay.snapshot = null; return }
                 ctx.putImageData(pixels,0,0,0,0,64,64)
                 overlay.ready = true
             }
@@ -181,12 +184,15 @@ Item {
         const panel = manager.Window.window?.contentItem
         if (!panel) return
         const keep = [], edges = []
+        const byIcon = new Map(), byStripe = new Map()
+        for (const o of overlays) if (o && o.icon) byIcon.set(o.icon,o)
+        for (const b of markers) if (b && b.stripe) byStripe.set(b.stripe,b)
         let controls = null, tray = null, clock = null
         function visit(node, owner) {
             if (node.objectName === "nothing-panel-symbol") return
             if (node.height > 0 && node.height <= 4 && node.width >= 12 &&
                     node.width <= 56 && node.color?.b !== undefined) {
-                const binding = manager.markers.find(b => b && b.stripe === node) ||
+                const binding = byStripe.get(node) ||
                     edgeFactory.createObject(manager,{stripe:node,panel:panel})
                 if (binding) edges.push(binding)
             }
@@ -200,7 +206,8 @@ Item {
             if (owner && node.visible && node.width > 0 && node.height > 0) {
                 const kind = symbol(node,owner)
                 if (kind) {
-                    const old = manager.overlays.find(o => o && o.icon === node && o.kind === kind)
+                    const candidate = byIcon.get(node)
+                    const old = candidate?.kind === kind && candidate
                     const item = old || symbolFactory.createObject(manager,{icon:node,kind:kind})
                     if (item) keep.push(item)
                     return
@@ -211,7 +218,8 @@ Item {
                 for (const box of node.children) {
                     for (const glyph of box.children) {
                         if (glyph.source === undefined || glyph.active === undefined || glyph.width <= 0) continue
-                        const existing = manager.overlays.find(o => o && o.icon === glyph && o.task === node)
+                        const candidate = byIcon.get(glyph)
+                        const existing = candidate?.task === node && candidate
                         const item = existing || factory.createObject(manager, {task:node, icon:glyph})
                         if (item) keep.push(item)
                         return
@@ -224,10 +232,14 @@ Item {
         visit(panel)
         statusGroup = controls || tray
         clockGroup = clock
-        for (const old of overlays) if (old && !keep.includes(old)) old.destroy()
-        overlays = keep
-        for (const edge of markers) if (edge && !edges.includes(edge)) edge.destroy()
-        markers = edges
+        function changed(previous, next) {
+            if (previous.length === next.length && next.every((item,i) => item === previous[i])) return false
+            const retained = new Set(next)
+            for (const item of previous) if (item && !retained.has(item)) item.destroy()
+            return true
+        }
+        if (changed(overlays, keep)) overlays = keep
+        if (changed(markers, edges)) markers = edges
     }
     Timer { running: manager.visible; interval: 1200; repeat: true; triggeredOnStart: true; onTriggered: manager.scan() }
 }
