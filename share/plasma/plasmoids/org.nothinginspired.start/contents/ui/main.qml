@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtCore
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.plasma.private.kicker as Kicker
 import org.kde.plasma.private.sessions as Sessions
@@ -10,6 +11,7 @@ PlasmoidItem {
     readonly property string idleIcon: Plasmoid.configuration.icon || "nothing-start-classic"
     Plasmoid.icon: root.idleIcon
     compactRepresentation: StartButton {
+        horizontalPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
         iconName: root.idleIcon
         opened: root.expanded
         onToggle: root.expanded = !root.expanded

@@ -15,8 +15,8 @@
 <g id="normal-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <rect x="6" y="82" width="2" height="5" id="normal-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="normal-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="normal-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="normal-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="normal-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="normal-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="normal-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(80 0)"><g id="north-normal-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-normal-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -29,8 +29,8 @@
 <g id="north-normal-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <rect x="6" y="82" width="2" height="5" id="north-normal-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="north-normal-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="north-normal-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="north-normal-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="north-normal-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="north-normal-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="north-normal-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(160 0)"><g id="west-normal-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-normal-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -71,8 +71,8 @@
 <g id="focus-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <rect x="6" y="82" width="2" height="5" id="focus-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="focus-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="focus-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="focus-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="focus-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="focus-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="focus-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(80 112)"><g id="north-focus-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-focus-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -85,8 +85,8 @@
 <g id="north-focus-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <rect x="6" y="82" width="2" height="5" id="north-focus-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="north-focus-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="north-focus-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="north-focus-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="north-focus-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="north-focus-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="north-focus-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(160 112)"><g id="west-focus-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-focus-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -127,8 +127,8 @@
 <g id="minimized-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <rect x="6" y="82" width="2" height="5" id="minimized-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="minimized-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="minimized-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="minimized-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="minimized-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="minimized-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="minimized-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(80 224)"><g id="north-minimized-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-minimized-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -141,8 +141,8 @@
 <g id="north-minimized-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <rect x="6" y="82" width="2" height="5" id="north-minimized-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="north-minimized-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="north-minimized-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="north-minimized-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="north-minimized-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="north-minimized-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="north-minimized-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(160 224)"><g id="west-minimized-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-minimized-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -183,8 +183,8 @@
 <g id="hover-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <rect x="6" y="82" width="2" height="5" id="hover-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="hover-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="hover-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="hover-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="hover-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="hover-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="hover-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(80 336)"><g id="north-hover-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-hover-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -197,8 +197,8 @@
 <g id="north-hover-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <rect x="6" y="82" width="2" height="5" id="north-hover-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="north-hover-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="north-hover-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="north-hover-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="north-hover-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="north-hover-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="north-hover-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(160 336)"><g id="west-hover-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-hover-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -239,8 +239,8 @@
 <g id="attention-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <rect x="6" y="82" width="2" height="5" id="attention-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="attention-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="attention-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="attention-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="attention-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="attention-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="attention-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(80 448)"><g id="north-attention-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="north-attention-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -253,8 +253,8 @@
 <g id="north-attention-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <rect x="6" y="82" width="2" height="5" id="north-attention-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="north-attention-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="north-attention-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="north-attention-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="north-attention-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="north-attention-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="north-attention-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(160 448)"><g id="west-attention-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
 <g id="west-attention-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0"/></g>
@@ -295,8 +295,8 @@
 <g id="progress-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.28"/></g>
 <rect x="6" y="82" width="2" height="5" id="progress-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="progress-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="progress-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="progress-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="progress-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="progress-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="progress-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(80 560)"><g id="north-progress-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.28"/></g>
 <g id="north-progress-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.28"/></g>
@@ -309,8 +309,8 @@
 <g id="north-progress-bottomright"><path d="M44 39A7 7 0 0 1 37 46L37 39Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.28"/></g>
 <rect x="6" y="82" width="2" height="5" id="north-progress-hint-top-margin" fill="#e32c32"/>
 <rect x="21" y="82" width="2" height="5" id="north-progress-hint-bottom-margin" fill="#e32c32"/>
-<rect x="36" y="82" width="7" height="2" id="north-progress-hint-left-margin" fill="#e32c32"/>
-<rect x="51" y="82" width="7" height="2" id="north-progress-hint-right-margin" fill="#e32c32"/>
+<rect x="36" y="82" width="4" height="2" id="north-progress-hint-left-margin" fill="#e32c32"/>
+<rect x="51" y="82" width="4" height="2" id="north-progress-hint-right-margin" fill="#e32c32"/>
 <rect x="6" y="102" width="2" height="2" id="north-progress-hint-stretch-borders" fill="#e32c32"/></g>
 <g transform="translate(160 560)"><g id="west-progress-center"><rect x="13" y="15" width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.28"/></g>
 <g id="west-progress-top"><rect x="13" y="8" width="24" height="7" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.28"/></g>

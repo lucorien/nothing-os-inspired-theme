@@ -23,13 +23,19 @@ def settings(path):
 
 
 def validate_assets():
+    tasks = ET.parse(STYLE/'widgets/tasks.svg')
+    for prefix in ('', 'north-'):
+        for side in ('left', 'right'):
+            margin = tasks.find(f".//*[@id='{prefix}normal-hint-{side}-margin']")
+            assert margin.get('width') == '4'
+
     assert not any(p.is_symlink() for p in SHARE.rglob('*'))
     assert not (LOOK/'contents/layouts').exists()
     assert not (LOOK/'contents/lockscreen').exists()
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == {'nothingglass':'0.7.20', 'NothingInspired':'0.7.21', 'org.nothinginspired.start':'0.7.23', 'org.nothinginspired.controls':'0.7.23', 'org.nothinginspired.monitor':'0.7.22', 'org.nothinginspired.clock':'0.7.22'}.get(path.parent.name,'0.7.0')
+        assert pkg['KPlugin']['Version'] == {'nothingglass':'0.7.20', 'NothingInspired':'0.7.24', 'org.nothinginspired.start':'0.7.24', 'org.nothinginspired.controls':'0.7.23', 'org.nothinginspired.monitor':'0.7.22', 'org.nothinginspired.clock':'0.7.22'}.get(path.parent.name,'0.7.0')
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()

@@ -94,7 +94,7 @@ const tasks = states.flatMap((state,row) => sides.map((side,col) => {
     const prefix = side+state+"-"
     const fill = style("Highlight",state==="progress" ? 0.28 : 0)
     const horizontal = col<2
-    const body = frame(prefix,6,7,horizontal?7:5,horizontal?5:7,fill,0)
+    const body = frame(prefix,6,7,horizontal?4:5,horizontal?5:7,fill,0)
     return '<g transform="translate('+col*80+' '+row*112+')">'+body+'</g>'
 })).join("\n")
 save("widgets/tasks",tasks)

@@ -1,9 +1,18 @@
 import QtQuick
+import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 
 MouseArea {
     id: button
-    PanelHighlights { anchors.fill: parent }
+    // Reserve room for the divider without stretching the launcher artwork.
+    property bool horizontalPanel: false
+    readonly property int sectionGap: horizontalPanel ? 20 : 0
+    Layout.minimumWidth: horizontalPanel ? height + sectionGap : 0
+    Layout.preferredWidth: horizontalPanel ? height + sectionGap : implicitWidth
+    PanelHighlights {
+        anchors.fill: parent
+        anchors.rightMargin: button.sectionGap / 2
+    }
     implicitWidth: 32
     implicitHeight: 32
     property string iconName: "nothing-start-classic"
@@ -68,7 +77,9 @@ MouseArea {
         }
     }
     Kirigami.Icon {
-        anchors.fill: parent
+        anchors.centerIn: parent
+        width: Math.min(parent.width, parent.height)
+        height: width
         visible: !disc.visible
         source: visible ? button.iconName : ""
     }
