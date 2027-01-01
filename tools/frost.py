@@ -34,15 +34,15 @@ def ink(accent):
     return '#000000' if sum(v*w for v,w in zip(linear, (.2126,.7152,.0722))) > .179 else '#ffffff'
 
 
-def generate(root, accent):
-    name = 'NothingLucent073-' + accent[1:]
+def generate(root, accent, *, dolphin=False):
+    name = ('NothingDolphin0721-' if dolphin else 'NothingLucent073-') + accent[1:]
     reduction = settings.read().get('dolphin',36)
     if reduction != 36:
         name += '-' + str(reduction)
     dest = root / name
     cfg = configparser.ConfigParser(interpolation=None, delimiters=('=',))
     cfg.optionxform = str
-    svg = paint(cfg, accent, ink(accent))
+    svg = paint(cfg, accent, ink(accent), dolphin=dolphin)
     cfg['%General']['reduce_window_opacity'] = str(reduction)
     root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=root) as tmp:
@@ -92,13 +92,16 @@ def restore():
 
 
 def profile(rollback=False):
+    shared = None
     if rollback:
         target = previous.read_text().strip() if previous.is_file() else ''
-        if not re.fullmatch(r'NothingLucent(?:05[123]-)?[0-9a-fA-F]{6}', target) or not all(
+        if not re.fullmatch(r'NothingLucent(?:0(?:5[123]|73)-)?[0-9a-fA-F]{6}(?:-[0-9]{1,2})?', target) or not all(
                 (root/target/(target+ext)).is_file() for ext in ('.svg', '.kvconfig')):
             raise SystemExit('No saved earlier Dolphin profile.')
     else:
-        target = generate(root, selection()).name
+        accent = selection()
+        shared = generate(root, accent).name
+        target = generate(root, accent, dolphin=True).name
     path = root/'kvantum.kvconfig'
     parser = configparser.ConfigParser(interpolation=None, delimiters=('=',))
     parser.optionxform = str
@@ -112,21 +115,24 @@ def profile(rollback=False):
     settings_custom = any('systemsettings' in [v.strip() for v in group.split(',')]
                           and not name.startswith('NothingLucent')
                           for name, group in apps.items())
-    managed = {'dolphin'} if shell_custom else {'dolphin', 'plasmashell'}
+    managed = {'dolphin'}
+    if not shell_custom and not rollback:
+        managed.add('plasmashell')
     if not settings_custom and not rollback:
         managed.add('systemsettings')
-    for name in set(apps) | {target}:
+    for name in set(apps) | {target} | ({shared} if shared else set()):
         values = [v.strip() for v in apps.get(name,'').split(',') if v.strip()]
-        if name != target and managed.isdisjoint(values):
+        if name not in (target, shared) and managed.isdisjoint(values):
             continue
-        if not rollback and 'dolphin' in values and re.fullmatch(r'NothingLucent(?:05[123]-)?[0-9a-fA-F]{6}', name):
+        if not rollback and 'dolphin' in values and re.fullmatch(r'NothingLucent(?:0(?:5[123]|73)-)?[0-9a-fA-F]{6}(?:-[0-9]{1,2})?', name):
             with tempfile.NamedTemporaryFile('w', dir=root, delete=False) as tmp:
                 tmp.write(name)
             os.replace(tmp.name, previous)
         values = [v for v in values if v not in managed]
         if name == target:
             values.append('dolphin')
-            if not rollback and not shell_custom:
+        if name == shared:
+            if not shell_custom:
                 values.append('plasmashell')
             if 'systemsettings' in managed:
                 values.append('systemsettings')

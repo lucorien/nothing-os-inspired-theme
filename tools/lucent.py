@@ -2,7 +2,7 @@
 from xml.etree import ElementTree as ET
 
 
-def paint(cfg, accent, ink):
+def paint(cfg, accent, ink, *, dolphin=False):
     cfg['%General'] = dict(composite='true', translucent_windows='true', blurring='true',
                            popup_blurring='true', reduce_window_opacity='36',
                            joined_inactive_tabs='false', group_toolbar_buttons='false',
@@ -36,6 +36,23 @@ def paint(cfg, accent, ink):
         'MenuItem': (7, (clear, accent, accent, accent, clear)),
         'Dock': (0, ['#0c0e12']*5),
     }
+    if dolphin:
+        # Keep the original profile byte-identical for Plasma and System Settings.
+        cfg['%General'].update(animate_states='true', attach_active_tab='false',
+                               scroll_width='9', splitter_width='5')
+        cfg['GeneralColors'].update({'highlight.text.color': '#ffffff',
+            'highlighted.text.color': '#ffffff', 'inactive.highlight.text.color': '#ffffff',
+            'inactive.highlighted.text.color': '#ffffff', 'highlight.color': hover,
+            'inactive.highlight.color': hover})
+        ink = '#ffffff'
+        surfaces.update({
+            'Tab': (9, (clear, accent, accent, accent, clear)),
+            'ItemView': (8, (clear, accent, accent, accent, clear)),
+            'PanelButtonTool': (10, (clear, accent, accent, accent, clear)),
+            'PanelButtonCommand': (9, ('#252933', accent, accent, accent, '#141519')),
+            'LineEdit': (11, ('#080a10', '#101c2c', '#101c2c', '#101c2c', '#080a10')),
+            'MenuItem': (8, (clear, accent, accent, accent, clear)),
+        })
     for row, (section, (r, colors)) in enumerate(surfaces.items()):
         prefix = 'lucent' + section.lower()
         props = {'frame': 'true' if r else 'false', 'frame.element': prefix,
@@ -55,6 +72,14 @@ def paint(cfg, accent, ink):
             group = ET.SubElement(svg, 'g', transform=f'translate({col*48} {row*48})',
                                   fill=color if color != clear else '#000000',
                                   opacity='0' if color == clear else {'Menu':'0.76', 'Toolbar':'0.23', 'Dock':'0.44', 'LineEdit':'0.48'}.get(section,'1'))
+            if dolphin and color != clear:
+                if section in ('Tab', 'ItemView', 'PanelButtonTool', 'PanelButtonCommand', 'MenuItem'):
+                    alpha = {'focused': '0.28', 'pressed': '0.58', 'toggled': '0.47'}
+                    if section == 'Tab':
+                        alpha.update(focused='0.16', toggled='0.22')
+                    group.set('opacity', alpha.get(state, '0.65'))
+                elif section in ('Toolbar', 'Dock', 'LineEdit'):
+                    group.set('opacity', {'Toolbar':'0.38', 'Dock':'0.54', 'LineEdit':'0.67'}[section])
             base = prefix + '-' + state
             def rect(suffix, x, y, w, h):
                 ET.SubElement(group, 'rect', id=base+suffix, x=str(x), y=str(y),
@@ -77,4 +102,16 @@ def paint(cfg, accent, ink):
             child.set('fill', group.get('fill'))
             child.set('fill-opacity', group.get('opacity'))
         del group.attrib['opacity']
+    if dolphin:
+        # Kvantum stretches this slice horizontally, keeping the underline 2 px high.
+        for group in svg:
+            for piece in list(group):
+                if piece.get('id') != 'lucenttab-toggled-bottom':
+                    continue
+                group.remove(piece)
+                stripe = ET.SubElement(group, 'g', id=piece.attrib.pop('id'))
+                stripe.append(piece)
+                ET.SubElement(stripe, 'rect', x=piece.get('x'), width=piece.get('width'),
+                              y=str(int(piece.get('y')) + int(piece.get('height')) - 2),
+                              height='2', fill=accent)
     return ET.tostring(svg, encoding='unicode')

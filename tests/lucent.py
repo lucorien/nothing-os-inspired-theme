@@ -11,6 +11,7 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.root = root
     frost.previous = root/'previous.txt'
     frost.read = lambda key: '50,139,255'
+    dolphin = 'NothingDolphin0721-328bff'
     old = 'NothingLucent053-d71920'
     new = 'NothingLucent073-328bff'
     (root/old).mkdir()
@@ -20,8 +21,17 @@ with tempfile.TemporaryDirectory() as tmp:
     path.write_text(f'[Applications]\n{old}=dolphin,kate\n')
     changes = frost.profile()
     assert changes[str(path),'Applications',old] == 'kate'
-    assert changes[str(path),'Applications',new] == 'dolphin,plasmashell,systemsettings'
+    assert changes[str(path),'Applications',new] == 'plasmashell,systemsettings'
+    assert changes[str(path),'Applications',dolphin] == 'dolphin'
     assert frost.profile() == changes
+    glass = root/dolphin
+    parts = {el.get('id'): el for el in ET.parse(glass/(dolphin+'.svg')).iter() if el.get('id')}
+    assert parts['lucenttab-toggled-bottom'][1].get('height') == '2'
+    assert parts['lucenttab-toggled-bottom'][1].get('fill') == '#328bff'
+    assert parts['lucenttab-toggled'].get('fill-opacity') == '0.22'
+    assert parts['lucentitemview-pressed'].get('fill-opacity') == '0.58'
+    assert parts['lucentpanelbuttontool-focused'].get('fill-opacity') == '0.28'
+    assert 'animate_states=true' in (glass/(dolphin+'.kvconfig')).read_text()
     profile = root/new
     svg = ET.parse(profile/(new+'.svg'))
     items = {el.get('id'):el for el in svg.iter() if el.get('id')}
@@ -39,7 +49,7 @@ with tempfile.TemporaryDirectory() as tmp:
     path.write_text(f'[Applications]\n{old}=kate\n{new}=dolphin,plasmashell\n')
     back = frost.profile(True)
     assert back[str(path),'Applications',old] == 'kate,dolphin'
-    assert back[str(path),'Applications',new] == frost.missing
+    assert back[str(path),'Applications',new] == 'plasmashell'
     assert (root/old/(old+'.svg')).read_text() == 'original'
     assert frost.ink('#eeeeee') == '#000000' and frost.ink('#111111') == '#ffffff'
     frost.read = lambda key: 'invalid'
@@ -56,13 +66,24 @@ with tempfile.TemporaryDirectory() as tmp:
     path.write_text('[Applications]\nOther=plasmashell,kate,systemsettings\n')
     frost.read = lambda key: '50,139,255'
     custom = frost.profile()
-    assert custom[str(path),'Applications',new] == 'dolphin'
+    assert custom[str(path),'Applications',dolphin] == 'dolphin'
     assert (str(path),'Applications','Other') not in custom
 
     frost.read = lambda key: '140,140,140' if key[2]=='AccentColor' else '50,139,255'
     assert frost.selection() == '#328bff'
     path.write_text('[Applications]\nNothingLucent054-909090=dolphin,plasmashell\n')
-    assert frost.profile()[str(path),'Applications',new] == 'dolphin,plasmashell,systemsettings'
+    assert frost.profile()[str(path),'Applications',new] == 'plasmashell,systemsettings'
+
+    # Upgrade a combined Lucent profile, then roll back only Dolphin.
+    path.write_text(f'[Applications]\n{new}=dolphin,plasmashell,systemsettings\n')
+    split = frost.profile()
+    assert split[str(path),'Applications',new] == 'plasmashell,systemsettings'
+    assert split[str(path),'Applications',dolphin] == 'dolphin'
+    assert frost.previous.read_text() == new
+    path.write_text(f'[Applications]\n{new}=plasmashell,systemsettings\n{dolphin}=dolphin\n')
+    prior = frost.profile(True)
+    assert prior[str(path),'Applications',new] == 'plasmashell,systemsettings,dolphin'
+    assert prior[str(path),'Applications',dolphin] == frost.missing
 
     # Simulate the Qt 6 style plugin without writing to a live KDE configuration.
     from unittest.mock import patch
