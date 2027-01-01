@@ -6,7 +6,9 @@ import time
 from integrate import DATA, atomic, script
 
 here = Path(__file__).resolve().parent
-js = (here/'preview.js').read_text()
+import settings
+js = ('var fixedPanel = ' + ('false' if settings.read().get('fit',1) else 'true') +
+      ';\n' + (here/'preview.js').read_text())
 for delay in (0, 0.6, 1.2):
     time.sleep(delay)
     result = script(js)

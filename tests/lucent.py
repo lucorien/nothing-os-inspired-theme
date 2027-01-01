@@ -11,9 +11,9 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.root = root
     frost.previous = root/'previous.txt'
     frost.read = lambda key: '50,139,255'
-    dolphin = 'NothingDolphin0721-328bff'
+    dolphin = 'NothingDolphin080-328bff'
     old = 'NothingLucent053-d71920'
-    new = 'NothingLucent073-328bff'
+    new = 'NothingLucent080-328bff'
     (root/old).mkdir()
     for ext in ('.kvconfig','.svg'):
         (root/old/(old+ext)).write_text('original')

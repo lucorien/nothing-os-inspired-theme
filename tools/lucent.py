@@ -2,7 +2,7 @@
 from xml.etree import ElementTree as ET
 
 
-def paint(cfg, accent, ink, *, dolphin=False):
+def paint(cfg, accent, ink, *, dolphin=False, black=False):
     cfg['%General'] = dict(composite='true', translucent_windows='true', blurring='true',
                            popup_blurring='true', reduce_window_opacity='36',
                            joined_inactive_tabs='false', group_toolbar_buttons='false',
@@ -32,12 +32,12 @@ def paint(cfg, accent, ink, *, dolphin=False):
         'ItemView': (5, (clear, hover, accent, accent, clear)),
         'ScrollbarGroove': (0, [clear]*5),
         'ScrollbarSlider': (4, ('#777982', accent, accent, accent, '#42434a')),
-        'Menu': (12, ['#08090d']*5),
+        'Menu': (14, ['#08090d']*5),
         'MenuItem': (7, (clear, accent, accent, accent, clear)),
         'Dock': (0, ['#0c0e12']*5),
     }
     if dolphin:
-        # Keep the original profile byte-identical for Plasma and System Settings.
+        # Dolphin uses a separate palette for its file view and toolbar.
         cfg['%General'].update(animate_states='true', attach_active_tab='false',
                                scroll_width='9', splitter_width='5')
         cfg['GeneralColors'].update({'highlight.text.color': '#ffffff',
@@ -53,7 +53,12 @@ def paint(cfg, accent, ink, *, dolphin=False):
             'LineEdit': (11, ('#080a10', '#101c2c', '#101c2c', '#101c2c', '#080a10')),
             'MenuItem': (8, (clear, accent, accent, accent, clear)),
         })
+    if black:
+        for key in ('window.color', 'base.color', 'alt.base.color'):
+            cfg['GeneralColors'][key] = '#000000'
     for row, (section, (r, colors)) in enumerate(surfaces.items()):
+        if black and section in ('Menu','Toolbar','Dock','LineEdit'):
+            colors = ['#000000'] * 5
         prefix = 'lucent' + section.lower()
         props = {'frame': 'true' if r else 'false', 'frame.element': prefix,
                  'interior': 'true', 'interior.element': prefix,
@@ -80,6 +85,8 @@ def paint(cfg, accent, ink, *, dolphin=False):
                     group.set('opacity', alpha.get(state, '0.65'))
                 elif section in ('Toolbar', 'Dock', 'LineEdit'):
                     group.set('opacity', {'Toolbar':'0.38', 'Dock':'0.54', 'LineEdit':'0.67'}[section])
+            if black and section in ('Menu','Toolbar','Dock','LineEdit'):
+                group.set('opacity','1')
             base = prefix + '-' + state
             def rect(suffix, x, y, w, h):
                 ET.SubElement(group, 'rect', id=base+suffix, x=str(x), y=str(y),

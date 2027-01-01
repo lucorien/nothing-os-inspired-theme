@@ -1,3 +1,4 @@
+import QtCore
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
@@ -6,6 +7,12 @@ import org.kde.kcmutils as KCMUtils
 import org.kde.plasma.private.sessions as Sessions
 
 PlasmoidItem {
+    Settings {
+        id: appearance
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/nothing-inspired/widgets.ini"
+        property bool amoled: false
+        property int radius: 24
+    }
     id: root
     readonly property bool inPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal ||
                                     Plasmoid.formFactor === PlasmaCore.Types.Vertical
@@ -43,12 +50,15 @@ PlasmoidItem {
     Component {
         id: desktop
         Dashboard {
+            black: appearance.amoled; corners: appearance.radius
             onOpenModule: name => KCMUtils.KCMLauncher.openSystemSettings(name)
         }
     }
     Component {
         id: center
         ControlCenter {
+            color: appearance.amoled ? "#000000" : "#c908090c"
+            radius: appearance.radius
             onOpenModule: name => KCMUtils.KCMLauncher.openSystemSettings(name)
             onPower: {
                 root.expanded = false

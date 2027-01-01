@@ -27,6 +27,7 @@ Window {
     Menu.AppFeed { id: appFeed; model: apps }
     Menu.StartView {
         id: start
+        onReordered: value => orderJson = value
         anchors.fill: parent
         userName: "User"
         favorites: favoritesFeed.entries
@@ -106,6 +107,14 @@ Window {
                     win.check(actions.itemAt(1).text === "Log out","English session")
                     win.findButton(start,"All applications").clicked()
                     win.check(start.visibleApps.length === 3, "English")
+                    start.favorites = [{key:"a",label:"A",row:0},{key:"b",label:"B",row:1}]
+                    start.choose(false)
+                    start.moveFavorite(0,1)
+                    win.check(start.rowsShown === 1 && start.visibleApps[0].key === "b","reorder")
+                    start.launch(0)
+                    win.check(win.launched === 1 && win.fromStarred,"reordered launch")
+                    start.choose(true)
+                    win.check(start.rowsShown === 3,"expanded search")
                     console.log("Nothing Start tests passed")
                     Qt.quit()
                 }

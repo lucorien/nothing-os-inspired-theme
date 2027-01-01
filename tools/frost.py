@@ -35,14 +35,18 @@ def ink(accent):
 
 
 def generate(root, accent, *, dolphin=False):
-    name = ('NothingDolphin0721-' if dolphin else 'NothingLucent073-') + accent[1:]
-    reduction = settings.read().get('dolphin',36)
+    opts = settings.read()
+    black = bool(opts.get('amoled'))
+    name = ('NothingDolphin080-' if dolphin else 'NothingLucent080-') + accent[1:]
+    reduction = 0 if black else opts.get('dolphin',36)
+    if black:
+        name += '-black'
     if reduction != 36:
         name += '-' + str(reduction)
     dest = root / name
     cfg = configparser.ConfigParser(interpolation=None, delimiters=('=',))
     cfg.optionxform = str
-    svg = paint(cfg, accent, ink(accent), dolphin=dolphin)
+    svg = paint(cfg, accent, ink(accent), dolphin=dolphin, black=black)
     cfg['%General']['reduce_window_opacity'] = str(reduction)
     root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=root) as tmp:
@@ -95,7 +99,7 @@ def profile(rollback=False):
     shared = None
     if rollback:
         target = previous.read_text().strip() if previous.is_file() else ''
-        if not re.fullmatch(r'NothingLucent(?:0(?:5[123]|73)-)?[0-9a-fA-F]{6}(?:-[0-9]{1,2})?', target) or not all(
+        if not re.fullmatch(r'NothingLucent(?:0(?:5[123]|73|80)-)?[0-9a-fA-F]{6}(?:-[0-9]{1,2})?', target) or not all(
                 (root/target/(target+ext)).is_file() for ext in ('.svg', '.kvconfig')):
             raise SystemExit('No saved earlier Dolphin profile.')
     else:
@@ -110,7 +114,7 @@ def profile(rollback=False):
     apps = parser['Applications'] if 'Applications' in parser else {}
     # Respect an existing explicit plasmashell style. Only manage our own assignment.
     shell_custom = any('plasmashell' in [v.strip() for v in group.split(',')]
-                       and not name.startswith(('NothingLucent054-', 'NothingLucent073-'))
+                       and not name.startswith(('NothingLucent054-', 'NothingLucent073-', 'NothingLucent080-'))
                        for name, group in apps.items())
     settings_custom = any('systemsettings' in [v.strip() for v in group.split(',')]
                           and not name.startswith('NothingLucent')
@@ -124,7 +128,7 @@ def profile(rollback=False):
         values = [v.strip() for v in apps.get(name,'').split(',') if v.strip()]
         if name not in (target, shared) and managed.isdisjoint(values):
             continue
-        if not rollback and 'dolphin' in values and re.fullmatch(r'NothingLucent(?:0(?:5[123]|73)-)?[0-9a-fA-F]{6}(?:-[0-9]{1,2})?', name):
+        if not rollback and 'dolphin' in values and re.fullmatch(r'NothingLucent(?:0(?:5[123]|73|80)-)?[0-9a-fA-F]{6}(?:-[0-9]{1,2})?', name):
             with tempfile.NamedTemporaryFile('w', dir=root, delete=False) as tmp:
                 tmp.write(name)
             os.replace(tmp.name, previous)

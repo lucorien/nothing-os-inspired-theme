@@ -40,11 +40,14 @@
     panel.height = 60;
     // Match the reference on laptops without stretching across an ultrawide.
     var width = Math.round(Math.min(screen.width - 32, 1320, Math.max(860, screen.width * 0.57)));
-    panel.lengthMode = "custom";
+    const fit = typeof fixedPanel === "undefined" || !fixedPanel;
     panel.minimumLength = 1;
-    panel.maximumLength = width;
-    panel.minimumLength = width;
-    panel.length = width;
+    panel.maximumLength = fit ? screen.width - 32 : width;
+    if (!fit) {
+        panel.minimumLength = width;
+        panel.length = width;
+    }
+    panel.lengthMode = fit ? "fit" : "custom";
     if (launcher.type !== start) print("Right-click your launcher > Show Alternatives > Nothing Start.");
     for (var k = 0; k < order.length; k++) {
         if (order[k].index !== k) { print("Lucent order pending."); return; }

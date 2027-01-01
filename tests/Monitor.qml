@@ -8,12 +8,13 @@ Window {
         interval: 450; running: true; repeat: true
         property int step: 0
         onTriggered: {
+            if (monitor.tone(0.8) !== "#ffab40" || monitor.tone(0.95) !== "#ff5252") return Qt.exit(4)
             if (monitor.rows.length !== 4) return Qt.exit(3)
             const expected = [[0,0,0,0],[1,2,3,1],[1,1,2,1],[14,7,14,14],[0,0,0,0]]
             for (let i=0; i<4; ++i) {
                 for (let j=0; j<14; ++j) {
                     const dot = lookup(monitor,"dot-"+i+"-"+j)
-                    if (!dot || Qt.colorEqual(dot.color,"#328bff") !== (j < expected[step][i])) {
+                    if (!dot || Qt.colorEqual(dot.color,step === 3 && i !== 1 ? "#ff5252" : "#328bff") !== (j < expected[step][i])) {
                         console.error("Incorrect dot",step,i,j)
                         Qt.exit(1)
                         return

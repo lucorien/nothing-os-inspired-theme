@@ -1,9 +1,18 @@
+import org.kde.kirigami as ThemeKit
+import QtCore
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 
 PlasmoidItem {
+    Settings {
+        id: appearance
+        property bool wallpaper: false
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/nothing-inspired/widgets.ini"
+        property bool amoled: false
+        property int radius: 24
+    }
     id: root
     width: 410
     height: 212
@@ -13,6 +22,7 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
 
     fullRepresentation: ClockFace {
-        accent: "#328bff"
+        black: appearance.amoled; corners: appearance.radius
+        accent: appearance.wallpaper ? ThemeKit.Theme.highlightColor : "#328bff"
     }
 }

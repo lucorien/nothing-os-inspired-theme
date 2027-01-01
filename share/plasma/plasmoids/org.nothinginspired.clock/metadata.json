@@ -10,7 +10,7 @@
         "Description": "A 24-hour dot clock. Click to see this month.",
         "Description[pl]": "Zegar punktowy w trybie 24-godzinnym. Kliknij, aby zobaczyć bieżący miesiąc.",
         "License": "MIT",
-        "Version": "0.7.22",
+        "Version": "0.8.0",
         "Category": "Date and Time",
         "Icon": "preferences-system-time"
     },

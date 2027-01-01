@@ -76,7 +76,8 @@ for (const [file,radius,mx,my,alpha] of [
     ["widgets/panel-background",28,14,6,0.58],
     ["dialogs/background",22,13,13,0.55],
     ["widgets/background",22,14,14,0.56],
-    ["widgets/tooltip",12,11,8,0.66]
+    ["widgets/tooltip",18,13,10,0.74],
+    ["widgets/notification",22,13,13,0.55]
 ]) {
     surface(file,radius,mx,my,alpha)
     surface("opaque/"+file,radius,mx,my,1)

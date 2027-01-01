@@ -61,6 +61,7 @@ Canvas {
         const pitch = Math.min(width/cols,height/8,3.5)
         c.translate((width-cols*pitch)/2,(height-7*pitch)/2)
         for (const ch of value) {
+            c.fillStyle = ch === ":" ? "#328bff" : "#f7f8fa"
             const rows = ch === ":" ? [0,0,1,0,1,0,0] : digits[Number(ch)]
             for (let r=0;r<7;r++) for (let x=0;x<5;x++) {
                 if (!(rows[r] & (1<<x))) continue

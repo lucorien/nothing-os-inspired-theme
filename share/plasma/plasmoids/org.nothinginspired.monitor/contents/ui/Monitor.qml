@@ -6,6 +6,12 @@ Rectangle {
     border.width: 1
     antialiasing: true
     property bool live: true
+    property string accent: "#328bff"
+    property bool alerts: true
+    property bool motion: true
+    function tone(level) {
+        return alerts && level >= 0.95 ? "#ff5252" : alerts && level >= 0.8 ? "#ffab40" : accent
+    }
     // Use the same formatted readings that are actually displayed by Plasma.
     function amount(text, fallback) {
         const part = String(text).replace(/[\s\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "")
@@ -39,7 +45,10 @@ Rectangle {
                     root.amount(secondary.text, right.item?.rawValue))
                 readonly property int countDots: Math.max(4,Math.floor((width-257)/8))
                 property real lit: level > 0 ? Math.max(1, Math.round(countDots * level)) : 0
+                property color tint: root.tone(level)
+                Behavior on tint { enabled: root.motion; ColorAnimation { duration: 170 } }
                 Behavior on lit {
+                    enabled: root.motion
                     NumberAnimation { duration: 260; easing.type: Easing.InOutSine }
                 }
                 width: parent.width; height: (root.height-24)/root.rows.length
@@ -59,8 +68,8 @@ Rectangle {
                             readonly property real fillLevel: Math.max(0, Math.min(1, row.lit - index))
                             scale: 0.8 + 0.6 * fillLevel
                             objectName: "dot-" + row.index + "-" + index
-                            color: Qt.rgba(1 - fillLevel * 205/255, 1 - fillLevel * 116/255,
-                                           1, (53 + 202 * fillLevel)/255)
+                            color: Qt.rgba(1 + fillLevel*(row.tint.r-1), 1 + fillLevel*(row.tint.g-1),
+                                           1 + fillLevel*(row.tint.b-1), (53 + 202 * fillLevel)/255)
                         }
                     }
                 }

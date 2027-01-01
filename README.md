@@ -33,14 +33,24 @@ Sign out and back in. Right-click the launcher and choose **Show Alternatives â†
 
 Use **Add Widgets** to place **Nothing Monitor** and **Nothing Dot Clock**. For blue highlights, select **Nothing Ice** and set the accent to `#328BFF`. The screenshot uses a custom wallpaper.
 
+## Nothing Settings
+
+Run `bash install.sh --settings` for a live panel and menu preview with the Qt 6 QML runner. KDialog provides a fallback. Adjust transparency, blur, corners, task spacing, motion, AMOLED mode and KDE wallpaper accents.
+
+Drag favorites to reorder them. The monitor turns orange at 80% load and red at 95%. Sensor sampling pauses while a fullscreen window has focus.
+
+- `bash install.sh --settings arrange` places the two existing cards 12 px apart on the primary desktop. Plasma may snap them to its grid.
+- `bash install.sh --settings fit 0` selects fixed panel width. Use `1` for automatic width.
+- `bash install.sh --settings refresh` restarts Plasma Shell to reload widgets. Save any panel edits first.
+
 ## Update
 
-Run from the project directory.
+Run from the project directory. This reapplies the panel width setting and restarts Plasma Shell. If the user service is unavailable, sign out and back in.
 
 ```bash
 git pull --ff-only &&
 bash install.sh --fix &&
-bash install.sh --glass
+bash install.sh --update
 ```
 
 ## Uninstall

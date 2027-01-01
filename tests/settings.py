@@ -22,7 +22,19 @@ with tempfile.TemporaryDirectory() as tmp:
     assert 'fill-opacity="0.58"' in (base/'widgets/panel-background.svg').read_text()
     frost.generate(Path(tmp),'#328bff')
     assert 'reduce_window_opacity=44' in next(Path(tmp).glob('*/*.kvconfig')).read_text()
-    for bad in [dict(panel=-1),dict(popup=76),dict(blur=True),dict(dolphin=66)]:
+    original = s.read()
+    profile = dict(amoled=1,spacing=2,radius=14,alerts=0)
+    s.save(profile)
+    s.write_widgets(profile)
+    assert 'alerts=false' in s.prefs.with_name('widgets.ini').read_text()
+    dark = s.styles/s.style(profile)
+    panel = (dark/'widgets/panel-background.svg').read_text()
+    assert 'fill="#000000" fill-opacity="1.00"' in panel and 'transform="scale(0.5 0.5)"' in panel
+    assert 'width="2" height="2" id="normal-hint-left-margin"' in (dark/'widgets/tasks.svg').read_text()
+    kv = frost.generate(Path(tmp),'#328bff',dolphin=True)
+    assert 'window.color=#000000' in (kv/(kv.name+'.kvconfig')).read_text()
+    s.save(original)
+    for bad in [dict(spacing=0),dict(motion=2),dict(panel=-1),dict(popup=76),dict(blur=True),dict(dolphin=66)]:
         try:
             s.save(bad)
         except ValueError:

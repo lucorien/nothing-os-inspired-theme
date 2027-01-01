@@ -2,6 +2,8 @@ import QtQuick
 
 Item {
     id: panel
+    property bool black: false
+    property int corners: 24
     implicitWidth: 432
     implicitHeight: 276
     property color accent: "#328bff"
@@ -41,8 +43,8 @@ Item {
         width: 432; height: 276
         anchors.centerIn: parent
         scale: Math.min(panel.width/432,panel.height/276)
-        radius: 24
-        color: "#b508090c"
+        radius: panel.corners
+        color: panel.black ? "#000000" : "#b508090c"
         border.color: "#54ffffff"
         Text {
             x: 23; y: 17; color: panel.ink

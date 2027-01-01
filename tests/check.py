@@ -35,7 +35,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == {'nothingglass':'0.7.20', 'NothingInspired':'0.7.24', 'org.nothinginspired.start':'0.7.24', 'org.nothinginspired.controls':'0.7.23', 'org.nothinginspired.monitor':'0.7.22', 'org.nothinginspired.clock':'0.7.22'}.get(path.parent.name,'0.7.0')
+        assert pkg['KPlugin']['Version'] == {'nothingglass':'0.7.20', 'NothingInspired':'0.8.0', 'org.nothinginspired.start':'0.8.0', 'org.nothinginspired.controls':'0.8.0', 'org.nothinginspired.monitor':'0.8.0', 'org.nothinginspired.clock':'0.8.0'}.get(path.parent.name,'0.7.0')
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -111,7 +111,7 @@ def validate_assets():
             rect = frame.find(f".//*[@id='{role}']")[0]
             assert rect.get('fill-opacity') == ('1' if subdir in ('solid','opaque') else "0.58")
     for subdir in ('', 'translucent', 'solid', 'opaque'):
-        for element,alpha in [('dialogs/background',0.55),('widgets/background',0.56),('widgets/tooltip',0.66)]:
+        for element,alpha in [('dialogs/background',0.55),('widgets/background',0.56),('widgets/tooltip',0.74),('widgets/notification',0.55)]:
             surface = ET.parse(STYLE/subdir/(element+'.svg'))
             center = surface.find(".//*[@id='center']")[0]
             assert float(center.get('fill-opacity')) == (1 if subdir in ('solid','opaque') else alpha)

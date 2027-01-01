@@ -5,11 +5,15 @@ import org.kde.kirigami as Kirigami
 MouseArea {
     id: button
     // Reserve room for the divider without stretching the launcher artwork.
+    property bool wallpaperAccent: false
+    property bool motion: true
     property bool horizontalPanel: false
     readonly property int sectionGap: horizontalPanel ? 20 : 0
     Layout.minimumWidth: horizontalPanel ? height + sectionGap : 0
     Layout.preferredWidth: horizontalPanel ? height + sectionGap : implicitWidth
     PanelHighlights {
+        accent: button.wallpaperAccent ? Kirigami.Theme.highlightColor : "#328bff"
+        motion: button.motion
         anchors.fill: parent
         anchors.rightMargin: button.sectionGap / 2
     }

@@ -7,10 +7,19 @@ import org.kde.plasma.private.kicker as Kicker
 import org.kde.plasma.private.sessions as Sessions
 
 PlasmoidItem {
+    Settings {
+        id: appearance
+        property bool wallpaper: false
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/nothing-inspired/widgets.ini"
+        property bool motion: true
+        property bool autoHeight: true
+    }
     id: root
     readonly property string idleIcon: Plasmoid.configuration.icon || "nothing-start-classic"
     Plasmoid.icon: root.idleIcon
     compactRepresentation: StartButton {
+        wallpaperAccent: appearance.wallpaper
+        motion: appearance.motion
         horizontalPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
         iconName: root.idleIcon
         opened: root.expanded
@@ -21,6 +30,12 @@ PlasmoidItem {
     switchHeight: 450
     readonly property string userName: decodeURIComponent(StandardPaths.writableLocation(StandardPaths.HomeLocation)
         .toString().replace(/\/+$/, "").split("/").pop()) || "User"
+    Settings {
+        id: pins
+        category: "Start-" + Plasmoid.id
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/nothing-inspired/favorites.ini"
+        property string order: "[]"
+    }
     property var allApps: null
     function reloadApps() {
         allApps = catalog.count > 0 ? catalog.modelForRow(0) : null
@@ -65,6 +80,11 @@ PlasmoidItem {
     AppFeed { id: favoritesFeed; model: catalog.favoritesModel }
     AppFeed { id: appsFeed; model: root.allApps }
     fullRepresentation: StartView {
+        orderJson: pins.order
+        onReordered: order => { pins.order = order; pins.sync() }
+        wallpaperAccent: appearance.wallpaper
+        motion: appearance.motion
+        autoHeight: appearance.autoHeight
         adaptiveIcons: Plasmoid.configuration.adaptiveIcons
         userName: root.userName
         favorites: favoritesFeed.entries

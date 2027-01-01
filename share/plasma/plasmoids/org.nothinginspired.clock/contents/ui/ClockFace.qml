@@ -2,6 +2,8 @@ import QtQuick
 
 Item {
     id: face
+    property bool black: false
+    property int corners: 24
     implicitWidth: 410
     implicitHeight: 212
     property color accent: "#328bff"
@@ -68,8 +70,8 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: 24
-        color: "#b508090c"
+        radius: face.corners
+        color: face.black ? "#000000" : "#b508090c"
         border.color: face.activeFocus ? face.ink : "#54ffffff"
         border.width: 1
         antialiasing: true

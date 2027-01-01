@@ -15,6 +15,28 @@ FocusScope {
                                            0.035 + accent.b * 0.10, 0.20)
     property string userName: ""
     property var favorites: []
+    property bool wallpaperAccent: false
+    readonly property color highlight: wallpaperAccent ? accent : "#328bff"
+    property bool motion: true
+    property bool autoHeight: true
+    property string orderJson: "[]"
+    signal reordered(string order)
+    readonly property var sortedFavorites: {
+        let keys
+        try { keys = JSON.parse(orderJson) } catch (_) { return favorites }
+        if (!Array.isArray(keys) || !keys.length) return favorites
+        const rank = new Map(keys.map((k,i) => [k,i]))
+        return favorites.slice().sort((a,b) => (rank.get(a.key) ?? keys.length) - (rank.get(b.key) ?? keys.length))
+    }
+    function moveFavorite(from,to) {
+        if (!inFavorites || from === to || from < 0 || to < 0 ||
+            from >= favorites.length || to >= favorites.length) return
+        const keys = sortedFavorites.map(app => app.key)
+        if (keys.some(k => !k) || new Set(keys).size !== keys.length) return
+        keys.splice(to,0,keys.splice(from,1)[0])
+        reordered(JSON.stringify(keys))
+    }
+    readonly property int rowsShown: autoHeight && inFavorites ? Math.max(1,Math.min(3,Math.ceil(favorites.length/4))) : 3
     property var applications: []
     property bool canLock: true
     property bool canLogout: true
@@ -28,7 +50,7 @@ FocusScope {
     readonly property string term: Icons.normalized(query.trim())
     readonly property bool inFavorites: !all && !term.length
     readonly property var visibleApps: {
-        if (inFavorites) return favorites
+        if (inFavorites) return sortedFavorites
         if (!term.length) return applications
         return applications.filter(item => Icons.normalized(item.label).includes(term))
     }
@@ -37,15 +59,15 @@ FocusScope {
     signal power(string action)
     signal dismiss()
     implicitWidth: 540
-    implicitHeight: 454
+    implicitHeight: 184 + 90 * rowsShown
     Layout.minimumWidth: 448
-    Layout.minimumHeight: 380
+    Layout.minimumHeight: Math.min(380,implicitHeight)
     Layout.preferredWidth: implicitWidth
     Layout.preferredHeight: implicitHeight
     readonly property alias sessionMenu: actions
     NumberAnimation { id: reveal; target: view; property: "opacity"; from: 0.55; to: 1; duration: 150; easing.type: Easing.OutCubic }
     function begin() {
-        reveal.restart()
+        if (motion) reveal.restart()
         if (actions.visible) actions.close()
         all = false
         search.clear()
@@ -54,6 +76,7 @@ FocusScope {
         Qt.callLater(function() { if (view.visible) search.forceActiveFocus() })
     }
     function choose(showAll) {
+        if (motion && all !== showAll) switchFade.restart()
         all = showAll
         search.clear()
         search.forceActiveFocus()
@@ -189,16 +212,18 @@ FocusScope {
             anchors.bottom: parent.bottom
             width: parent.width / 2; height: 2
             x: view.inFavorites ? 0 : width
-            color: "#328bff"
+            Behavior on x { enabled: view.motion; NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+            color: view.highlight
         }
     }
+    NumberAnimation { id: switchFade; target: grid; property: "opacity"; from: 0.4; to: 1; duration: 150; easing.type: Easing.OutCubic }
     GridView {
         id: grid
         objectName: "appGrid"
         anchors { top: tabs.bottom; topMargin: 10; bottom: footer.top; bottomMargin: 8; left: parent.left; right: parent.right; leftMargin: 10; rightMargin: 10 }
         readonly property int columns: 4
         cellWidth: width / columns
-        cellHeight: Math.max(90, Math.floor(height / 3))
+        cellHeight: Math.max(90, Math.floor(height / view.rowsShown))
         clip: true
         keyNavigationWraps: false
         boundsBehavior: Flickable.StopAtBounds
@@ -240,6 +265,8 @@ FocusScope {
             Accessible.onPressAction: view.launch(index)
             Item {
                 id: logo
+                scale: view.motion && cell.indicated ? 1.08 : 1
+                Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: 5
                 width: 40; height: width
@@ -250,9 +277,9 @@ FocusScope {
                     radius: width / 2
                     visible: view.adaptiveIcons || activeIcon.status !== Image.Ready
                     color: cell.indicated && activeIcon.status !== Image.Ready
-                        ? (localAsset.visible ? "#328bff" : "#1765d0")
+                        ? (localAsset.visible ? view.highlight : "#1765d0")
                         : view.adaptiveIcons ? view.disc : "transparent"
-                    Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
+                    Behavior on color { enabled: view.motion; ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
                 }
                 Image {
                     id: localAsset
@@ -265,7 +292,7 @@ FocusScope {
                     id: activeIcon
                     anchors.fill: parent
                     opacity: cell.indicated && status === Image.Ready ? 1 : 0
-                    Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
+                    Behavior on opacity { enabled: view.motion; NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
                     source: cell.customIcon ? Qt.resolvedUrl("../active/" + cell.customIcon + ".svg") : ""
                     sourceSize.width: 144
                     mipmap: true
@@ -287,9 +314,39 @@ FocusScope {
             }
             MouseArea {
                 id: pointer
+                property bool moving: false
+                property point origin
+                preventStealing: view.inFavorites && !grid.flicking
+                onPressed: mouse => {
+                    moving = false
+                    origin = Qt.point(mouse.x,mouse.y)
+                }
+                onPositionChanged: mouse => {
+                    if (!view.inFavorites || !(pressedButtons & Qt.LeftButton)) return
+                    const dx = mouse.x-origin.x, dy = mouse.y-origin.y
+                    if (dx*dx + dy*dy > 64) moving = true
+                    if (moving) {
+                        cell.z = 10
+                        logo.anchors.horizontalCenterOffset = dx
+                        logo.y = 5 + dy
+                    }
+                }
+                function restore() {
+                    cell.z = 1
+                    logo.anchors.horizontalCenterOffset = 0
+                    logo.y = 5
+                }
+                onCanceled: { moving = false; restore() }
+                onReleased: mouse => {
+                    if (!moving) return
+                    restore()
+                    const pt = mapToItem(grid.contentItem,mouse.x,mouse.y)
+                    view.moveFavorite(cell.index,grid.indexAt(pt.x,pt.y))
+                }
                 anchors.fill: parent; hoverEnabled: true
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onClicked: mouse => {
+                    if (moving) return
                     if (mouse.button === Qt.RightButton) view.pinAction(cell.index)
                     else view.launch(cell.index)
                 }
@@ -361,8 +418,8 @@ FocusScope {
                 background: Rectangle {
                     radius: 20
                     color: more.down ? "#114a9a" : actions.visible || more.visualFocus || more.hovered ? "#1765d0" : "#17ffffff"
-                    Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
-                    border.color: more.visualFocus ? "#328bff" : "#40ffffff"
+                    Behavior on color { enabled: view.motion; ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
+                    border.color: more.visualFocus ? view.highlight : "#40ffffff"
                 }
                 contentItem: Item {
                     Image {

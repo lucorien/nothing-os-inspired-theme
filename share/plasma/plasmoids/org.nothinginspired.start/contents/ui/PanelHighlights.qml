@@ -6,6 +6,27 @@ import QtQuick.Window
 Item {
     id: manager
     property var overlays: []
+    property color accent: "#328bff"
+    property bool motion: true
+    property Item taskGroup
+    function schedule() { if (visible) deferred.restart() }
+    Timer { id: deferred; interval: 70; onTriggered: manager.scan() }
+    Connections {
+        target: manager.Window.window?.contentItem ?? null
+        function onWidthChanged() { manager.schedule() }
+        function onHeightChanged() { manager.schedule() }
+        function onChildrenChanged() { manager.schedule() }
+    }
+    Connections {
+        target: manager.taskGroup
+        function onChildrenChanged() { manager.schedule() }
+        function onWidthChanged() { manager.schedule() }
+    }
+    Connections {
+        target: manager.statusGroup
+        function onChildrenChanged() { manager.schedule() }
+        function onWidthChanged() { manager.schedule() }
+    }
     property Item statusGroup
     property Item clockGroup
     component Divider: Rectangle {
@@ -21,13 +42,15 @@ Item {
         y: Math.round(edge.y - height/2)
         visible: !!source?.visible && !!parent && parent.width > parent.height && x > 0
         enabled: false
-        width: 1; height: 24; color: "#55ffffff"; z: 90
+        width: 1; height: 24; color: "#38ffffff"; z: 90
     }
     Divider { source: manager; trailing: true }
     Divider { source: manager.statusGroup }
     Divider { source: manager.clockGroup; height: 20 }
     component Highlight: Item {
         id: overlay
+        scale: manager.motion && hover ? 1.08 : 1
+        Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
         required property Item task
         required property Item icon
         parent: icon ? icon.parent : null
@@ -78,7 +101,7 @@ Item {
             anchors.centerIn: parent
             width: 84; height: 84; scale: overlay.width / 64
             opacity: overlay.hover ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
+            Behavior on opacity { enabled: manager.motion; NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
             onPaint: {
                 const ctx = getContext("2d")
                 ctx.clearRect(0,0,84,84)
@@ -95,16 +118,16 @@ Item {
             radius: width / 2
             border.width: 0
             antialiasing: true
-            color: overlay.hover ? "#ad328bff" : overlay.current ? "transparent" : "#20e5efff"
+            color: overlay.hover ? Qt.rgba(manager.accent.r,manager.accent.g,manager.accent.b,173/255) : overlay.current ? "transparent" : "#20e5efff"
             opacity: overlay.wanted ? 1 : 0
-            Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
-            Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
+            Behavior on color { enabled: manager.motion; ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
+            Behavior on opacity { enabled: manager.motion; NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
         }
         Component.onCompleted: Qt.callLater(capture)
         Canvas {
             id: art
             opacity: overlay.wanted && overlay.ready ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
+            Behavior on opacity { enabled: manager.motion; NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
             anchors.centerIn: parent
             width: 64; height: 64; scale: overlay.width / 64
             contextType: "2d"
@@ -138,10 +161,10 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             y: parent.height - height + 1
             width: 6; height: 6; radius: 3
-            color: "#328bff"
+            color: manager.accent
             opacity: overlay.current ? 1 : 0
             scale: 0.6 + opacity * 0.4
-            Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
+            Behavior on opacity { enabled: manager.motion; NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
         }
     }
     Component { id: factory; Highlight {} }
@@ -187,7 +210,7 @@ Item {
         const byIcon = new Map(), byStripe = new Map()
         for (const o of overlays) if (o && o.icon) byIcon.set(o.icon,o)
         for (const b of markers) if (b && b.stripe) byStripe.set(b.stripe,b)
-        let controls = null, tray = null, clock = null
+        let controls = null, tray = null, clock = null, tasks = null
         function visit(node, owner) {
             if (node.objectName === "nothing-panel-symbol") return
             if (node.height > 0 && node.height <= 4 && node.width >= 12 &&
@@ -215,6 +238,7 @@ Item {
             }
             if (!node.visible || node === manager || node.objectName === "nothing-task-disc") return
             if (node.tasksRoot?.iconsOnly && !node.inPopup && node.model && node.containsMouse !== undefined) {
+                tasks = node.parent
                 for (const box of node.children) {
                     for (const glyph of box.children) {
                         if (glyph.source === undefined || glyph.active === undefined || glyph.width <= 0) continue
@@ -230,6 +254,7 @@ Item {
             for (const child of node.children) visit(child,owner)
         }
         visit(panel)
+        taskGroup = tasks
         statusGroup = controls || tray
         clockGroup = clock
         function changed(previous, next) {
@@ -241,5 +266,5 @@ Item {
         if (changed(overlays, keep)) overlays = keep
         if (changed(markers, edges)) markers = edges
     }
-    Timer { running: manager.visible; interval: 1200; repeat: true; triggeredOnStart: true; onTriggered: manager.scan() }
+    Timer { running: manager.visible; interval: 5000; repeat: true; triggeredOnStart: true; onTriggered: manager.scan() }
 }
