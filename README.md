@@ -6,6 +6,10 @@
 
 *Bazzite · KDE Plasma 6.8.4 · Wayland. The translucent launcher and floating panel use monochrome icons and blue accents. Nothing Monitor tracks CPU, GPU, RAM and VRAM above the dot-matrix clock.*
 
+![Nothing Start and desktop widgets against a bright sunset over the ocean](docs/bazzite-sunset.webp)
+
+*The sunset colors show through the translucent Start menu and floating panel.*
+
 [Icon gallery](docs/mono.svg) · [Wallpapers](share/wallpapers) · [Testing](docs/TESTING.md)
 
 ## Install
@@ -31,7 +35,7 @@ Choose one setup.
 
 Sign out and back in. Right-click the launcher and choose **Show Alternatives → Nothing Start**. Keep **Icons-only Task Manager** on the same panel.
 
-Use **Add Widgets** to place **Nothing Monitor** and **Nothing Dot Clock**. For blue highlights, select **Nothing Ice** and set the accent to `#328BFF`. The wallpaper shown is custom.
+Use **Add Widgets** to place **Nothing Monitor** and **Nothing Dot Clock**. For blue highlights, select **Nothing Ice** and set the accent to `#328BFF`. Both screenshots use custom wallpapers.
 
 ## Update
 
