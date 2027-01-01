@@ -28,7 +28,7 @@ def validate_assets():
     for path in SHARE.rglob('metadata.json'):
         pkg = json.loads(path.read_text())
         assert pkg['KPlugin']['Id'] == path.parent.name
-        assert pkg['KPlugin']['Version'] == {'nothingglass':'0.7.20', 'NothingInspired':'0.7.21', 'org.nothinginspired.start':'0.7.21', 'org.nothinginspired.monitor':'0.7.21'}.get(path.parent.name,'0.7.0')
+        assert pkg['KPlugin']['Version'] == {'nothingglass':'0.7.20', 'NothingInspired':'0.7.21', 'org.nothinginspired.start':'0.7.21', 'org.nothinginspired.monitor':'0.7.22', 'org.nothinginspired.clock':'0.7.22'}.get(path.parent.name,'0.7.0')
         if 'plasmoids' in path.parts:
             assert pkg['KPackageStructure'] == 'Plasma/Applet'
             assert (path.parent/'contents/ui/main.qml').is_file()
@@ -120,6 +120,7 @@ def validate_assets():
     ET.parse(start/'contents/config/main.xml')
     assert all((start/f'contents/images/{key}.png').is_file() for key in
                ['bazzite-portal','8bitdo','search','power','restart','sleep','more','lock','logout','switch'])
+    subprocess.run(['node', ROOT/'tests/widgets.mjs'],check=True)
     script = SHARE/'kwin/scripts/nothingglass'
     assert json.loads((script/'metadata.json').read_text())['KPackageStructure']=='KWin/Script'
     subprocess.run(['node', ROOT/'tests/glass.mjs'],check=True)

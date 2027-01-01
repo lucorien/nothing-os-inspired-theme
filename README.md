@@ -30,9 +30,15 @@ The effect requires Nothing Start and Plasma’s Icons-only Task Manager on the 
 
 **Desktop widgets** are available from Plasma’s Add Widgets menu.
 
-- **Nothing Controls** provides panel shortcuts for connectivity, sound, notifications, brightness, media and power. On the desktop it offers a focus timer with 5, 15, 25 and 45 minute presets and shortcuts to System Settings. Restarting Plasma resets the timer.
 - **Nothing Monitor** shows CPU, GPU, RAM and VRAM with animated blue dots. Available readings depend on the sensors Plasma exposes.
 - **Nothing Dot Clock** switches between the clock and calendar.
+
+Both desktop cards use a 410 × 212 default size, a dark glass background and a blue accent. Nothing Controls remains available on the panel.
+
+> [!WARNING]
+> After installing, `bash install.sh --widgets` **removes all other desktop widgets**, including third-party widgets and duplicates, on the primary screen of the current activity. It saves a copy of the Plasma layout under `$XDG_STATE_HOME/nothing-inspired` (normally `~/.local/state/nothing-inspired`) and prints the path. Separate widget data may not be included. Panels, other screens and other activities stay untouched.
+
+The command keeps existing Monitor and Dot Clock positions and sizes. Missing cards are requested in the upper right, with the clock below the monitor. Plasma may snap them to its grid. To keep other widgets, skip this command and use **Add Widgets**.
 
 ## Install
 
@@ -98,7 +104,7 @@ If you prefer a different setup, choose **one alternative** instead of the comma
 
 1. Sign out and back in to reload panel graphics and icons.
 2. If Kickoff still opens, right-click the launcher and choose **Show Alternatives → Nothing Start**. Keep the **Icons-only Task Manager** on the same panel.
-3. For the desktop preview, use **Add Widgets** to place Nothing Monitor and Nothing Controls. Choose Signal in the wallpaper picker.
+3. For the desktop preview, use **Add Widgets** to place Nothing Monitor and Nothing Dot Clock. Choose Signal in the wallpaper picker.
 4. For a graphite palette and blue highlights, choose **Nothing Ice** in KDE Colors, set the accent to `#328BFF` and rerun `bash install.sh --glass`. Reopen Dolphin and System Settings.
 
 ## Update

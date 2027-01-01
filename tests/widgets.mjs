@@ -1,0 +1,35 @@
+import fs from 'node:fs'
+import vm from 'node:vm'
+import assert from 'node:assert/strict'
+const code = fs.readFileSync(new URL('../tools/widgets.js', import.meta.url),'utf8')
+const widgets = []
+const desktop = {
+    widgets: () => widgets.slice(),
+    addWidget(type,x,y,w,h) {
+        const item = {type,x,y,w,h,remove(){widgets.splice(widgets.indexOf(this),1)}}
+        widgets.push(item)
+        return item
+    }
+}
+function run() {
+    vm.runInNewContext(code, {
+        desktopForScreen: i => {assert.equal(i,0); return desktop},
+        screenGeometry: () => ({width:1920,height:1080}), print() {}
+    })
+}
+const old = desktop.addWidget('org.nothinginspired.controls')
+desktop.locked = true
+assert.throws(run)
+desktop.locked = false
+const add = desktop.addWidget
+desktop.addWidget = () => null
+assert.throws(run)
+assert.deepEqual(widgets,[old])
+desktop.addWidget = add
+run()
+assert.deepEqual(widgets.map(w=>w.type),['org.nothinginspired.monitor','org.nothinginspired.clock'])
+assert.deepEqual(widgets.map(w=>[w.x,w.y,w.w,w.h]),[[1486,24,410,212],[1486,252,410,212]])
+const saved = widgets.slice()
+desktop.addWidget(saved[0].type)
+run()
+assert.deepEqual(widgets,saved)

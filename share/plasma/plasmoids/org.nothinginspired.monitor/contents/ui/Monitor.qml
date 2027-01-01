@@ -2,7 +2,9 @@ import QtQuick
 Rectangle {
     id: root
     implicitWidth: 410; implicitHeight: 212
-    color: "#cc08090c"; border.color: "#34ffffff"; radius: 26
+    color: "#b508090c"; border.color: "#54ffffff"; radius: 24
+    border.width: 1
+    antialiasing: true
     property bool live: true
     // Use the same formatted readings that are actually displayed by Plasma.
     function amount(text, fallback) {
@@ -45,7 +47,7 @@ Rectangle {
                 Loader { id: right; active: root.live; source: "Probe.qml"; onLoaded: item.key = row.modelData[2] }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: row.modelData[0]; font.family: "Geist"; font.bold: true; color: "white"
+                    text: row.modelData[0]; font.family: "Geist"; font.weight: Font.DemiBold; color: "white"
                 }
                 Row {
                     x: 56; anchors.verticalCenter: parent.verticalCenter; spacing: 3
@@ -73,7 +75,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     id: secondary
                     x: parent.width-96; width: 96; horizontalAlignment: Text.AlignRight
-                    color: "#c5c6ca"; text: (right.item?.label ?? "—")
+                    color: "#c5c9d0"; text: (right.item?.label ?? "—")
                     font.family: "Geist"; font.pixelSize: 13; elide: Text.ElideRight
                 }
             }

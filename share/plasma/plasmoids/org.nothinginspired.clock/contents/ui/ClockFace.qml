@@ -2,9 +2,9 @@ import QtQuick
 
 Item {
     id: face
-    implicitWidth: 384
-    implicitHeight: 208
-    property color accent: "#ff6467"
+    implicitWidth: 410
+    implicitHeight: 212
+    property color accent: "#328bff"
     property var language: Qt.locale()
     readonly property bool polish: language.name.split("_")[0] === "pl"
     property date now: new Date()
@@ -67,17 +67,19 @@ Item {
     onVisibleChanged: if (visible) now = new Date()
 
     Rectangle {
+        anchors.fill: parent
+        radius: 24
+        color: "#b508090c"
+        border.color: face.activeFocus ? face.ink : "#54ffffff"
+        border.width: 1
+        antialiasing: true
+    }
+    Item {
         id: card
         readonly property real u: Math.min(face.width / 384, face.height / 208)
         width: u * 384
         height: u * 208
         anchors.centerIn: parent
-        radius: 36 * u
-        color: Qt.rgba(0.055 + face.accent.r * 0.08, 0.055 + face.accent.g * 0.08, 0.055 + face.accent.b * 0.08, 0.54)
-        border.width: 1
-        border.color: face.activeFocus ? face.ink : "#20ffffff"
-        antialiasing: true
-
         Item {
             anchors.fill: parent
             visible: !face.calendar
