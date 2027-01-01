@@ -6,6 +6,26 @@ import QtQuick.Window
 Item {
     id: manager
     property var overlays: []
+    property Item statusGroup
+    property Item clockGroup
+    component Divider: Rectangle {
+        required property Item source
+        property bool trailing: false
+        parent: manager.Window.window?.contentItem ?? null
+        readonly property point edge: {
+            if (!source || !parent) return Qt.point(0,0)
+            for (let n=source; n && n !== parent; n=n.parent) { n.x; n.y }
+            return source.mapToItem(parent, trailing ? source.width : 0, source.height/2)
+        }
+        x: Math.round(edge.x) - (trailing ? 0 : 1)
+        y: Math.round(edge.y - height/2)
+        visible: !!source?.visible && !!parent && parent.width > parent.height && x > 0
+        enabled: false
+        width: 1; height: 24; color: "#55ffffff"; z: 90
+    }
+    Divider { source: manager; trailing: true }
+    Divider { source: manager.statusGroup }
+    Divider { source: manager.clockGroup; height: 20 }
     component Highlight: Item {
         id: overlay
         required property Item task
@@ -72,7 +92,7 @@ Item {
             radius: width / 2
             border.width: 0
             antialiasing: true
-            color: overlay.hover ? "#ad328bff" : overlay.current ? "#991765d0" : "#38e5efff"
+            color: overlay.hover ? "#ad328bff" : overlay.current ? "transparent" : "#20e5efff"
             opacity: overlay.wanted ? 1 : 0
             Behavior on color { ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
             Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
@@ -109,6 +129,16 @@ Item {
                 ctx.putImageData(pixels,0,0,0,0,64,64)
                 overlay.ready = true
             }
+        }
+        Rectangle {
+            objectName: "active-dot"
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: parent.height - height + 1
+            width: 6; height: 6; radius: 3
+            color: "#328bff"
+            opacity: overlay.current ? 1 : 0
+            scale: 0.6 + opacity * 0.4
+            Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
         }
     }
     Component { id: factory; Highlight {} }
@@ -151,6 +181,7 @@ Item {
         const panel = manager.Window.window?.contentItem
         if (!panel) return
         const keep = [], edges = []
+        let controls = null, tray = null, clock = null
         function visit(node, owner) {
             if (node.objectName === "nothing-panel-symbol") return
             if (node.height > 0 && node.height <= 4 && node.width >= 12 &&
@@ -161,6 +192,11 @@ Item {
             }
             const plugin = node.plasmoid?.pluginName || node.applet?.pluginName || node.applet?.plasmoid?.pluginName || node.pluginName
             if (plugin && owner !== "systemtray") owner = String(plugin).split(".").pop()
+            if (plugin && node.visible && node.width > 0 && node.height > 0) {
+                if (owner === "controls" && !controls) controls = node
+                if (owner === "systemtray" && !tray) tray = node
+                if (owner === "digitalclock" && !clock) clock = node
+            }
             if (owner && node.visible && node.width > 0 && node.height > 0) {
                 const kind = symbol(node,owner)
                 if (kind) {
@@ -186,6 +222,8 @@ Item {
             for (const child of node.children) visit(child,owner)
         }
         visit(panel)
+        statusGroup = controls || tray
+        clockGroup = clock
         for (const old of overlays) if (old && !keep.includes(old)) old.destroy()
         overlays = keep
         for (const edge of markers) if (edge && !edges.includes(edge)) edge.destroy()

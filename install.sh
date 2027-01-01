@@ -18,6 +18,7 @@ bash install.sh --start-classic Upgrade files and change only the Start button t
 bash install.sh --start-dots    Upgrade files and change only the Start button to nine dots
 bash install.sh --restore-icons Undo managed icon overrides and the launcher change
 bash install.sh --repair        Back up conflicting components and reinstall package files only
+bash install.sh --panel         Center and resize the bottom panel, keeping pinned apps
 bash install.sh --preview       Apply Midnight, glass, icons and bottom panel layout
 bash install.sh --login         Prepare Signal login background and open native login settings
 bash install.sh --dry-run       Check for conflicts and list destinations
@@ -42,7 +43,7 @@ if [[ "$mode" == --settings || "$mode" == --check ]]; then
 fi
 (( $# <= 1 )) || { usage >&2; exit 2; }
 case "$mode" in
-    --build-rust|--install|--layout|--preview|--login|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost|--previous-glass) ;;
+    --build-rust|--install|--panel|--layout|--preview|--login|--repair|--dry-run|--apply|--apply-16x9|--uninstall|--fix|--restore-icons|--start-classic|--start-dots|--glass|--no-glass|--frost|--previous-glass) ;;
     -h|--help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
 esac
@@ -57,6 +58,7 @@ if [[ "$mode" == --build-rust ]]; then
     exit 0
 fi
 src="$PWD/share"
+if [[ "$mode" == --panel ]]; then exec python3 -B tools/preview.py "$mode"; fi
 if [[ "$mode" == --layout || "$mode" == --preview ]]; then
     [[ "$mode" == --layout ]] || command -v plasma-apply-wallpaperimage >/dev/null || stop "Missing plasma-apply-wallpaperimage"
     bash install.sh --fix
@@ -160,7 +162,7 @@ old_release() {
     [[ -d "$1" ]] || return 1
     [[ -z "$(find "$1" ! -type f ! -type d -print -quit)" ]] || return 1
     actual="$(cd -- "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum)" || return 1
-    for version in 0.7.19 0.7.18 0.7.17 0.7.16 0.7.14 0.7.13 0.7.12 0.7.11 0.7.10 0.7.9 0.7.8 0.7.7 0.7.6 0.7.4 0.7.3 0.7.2 0.7.1 0.7.0 0.6.1 0.6.0 0.5.4 0.5.3 0.5.2 0.5.1 0.5.0 0.4.0 0.3.1g 0.3.1f 0.3.1e 0.3.1d 0.3.1b 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
+    for version in 0.7.19 0.7.18 0.7.17 0.7.16 0.7.15 0.7.14 0.7.13 0.7.12 0.7.11 0.7.10 0.7.9 0.7.8 0.7.7 0.7.6 0.7.5 0.7.4 0.7.3 0.7.2 0.7.1 0.7.0 0.6.1 0.6.0 0.5.4 0.5.3 0.5.2 0.5.1 0.5.0 0.4.0 0.3.1g 0.3.1f 0.3.1e 0.3.1d 0.3.1b 0.3.1a 0.3.1 0.3.0 0.2.3 0.2.2 0.2.1 0.2.0; do
         manifest="$PWD/tools/${1##*/}.$version.sha256"
         [[ -f "$manifest" ]] || continue
         # A standalone network fix may already have removed this one alias.

@@ -17,13 +17,13 @@ Nothing Glass combines a floating panel, a compact launcher and monochrome icons
 
 **Nothing Start** opens with search ready to type. Switch between Favorites and All Programs, right-click an app to manage favorites, or use the session controls to sleep, restart or shut down. The default grid fits twelve apps in four columns with 40 px icons.
 
-**Nothing Glass** keeps the app symbol white and changes the circular background over 170 ms. There are no indicator dots or permanent outlines.
+**Nothing Glass** keeps the app symbol white and changes the circular background over 170 ms. A blue dot marks the active window.
 
 | Panel state | Background |
 | --- | --- |
 | Pinned and closed | Dark |
 | Running or minimized | Frosted white |
-| Active window | Translucent blue |
+| Active window | Blue dot below the icon |
 | Pointer over an icon | Soft blue glow |
 
 The effect requires Nothing Start and Plasma’s Icons-only Task Manager on the same panel. It relies on Plasma’s internal QML layout. The blue highlight is independent of the KDE accent.
@@ -31,7 +31,7 @@ The effect requires Nothing Start and Plasma’s Icons-only Task Manager on the 
 **Desktop widgets** are available from Plasma’s Add Widgets menu.
 
 - **Nothing Controls** provides panel shortcuts for connectivity, sound, notifications, brightness, media and power. On the desktop it offers a focus timer with 5, 15, 25 and 45 minute presets and shortcuts to System Settings. Restarting Plasma resets the timer.
-- **Nothing Monitor** shows CPU, GPU, RAM, VRAM and network activity with blue dots. Available readings depend on the sensors Plasma exposes.
+- **Nothing Monitor** shows CPU, GPU, RAM and VRAM with animated blue dots. Available readings depend on the sensors Plasma exposes.
 - **Nothing Dot Clock** switches between the clock and calendar.
 
 ## Install
@@ -125,6 +125,8 @@ bash install.sh --glass
 Both paths preserve your panel order and wallpaper. To update the glass profile and installed files without regenerating icon overrides, use `git pull --ff-only && bash install.sh --glass`. Sign out and back in after updating.
 
 ## Customize
+
+Run `bash install.sh --panel` to reapply the floating bottom layout without changing the wallpaper or pinned apps. The panel is 60 logical pixels high and targets 57% of screen width, capped at 1320 pixels. This rearranges the bottom widgets. The older concept above shows a network row that has since been removed.
 
 Run `bash install.sh --settings` to open Nothing Settings with KDialog. You can also adjust each value from the terminal.
 

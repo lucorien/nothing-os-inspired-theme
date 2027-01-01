@@ -15,20 +15,26 @@ function make(types) {
     types.forEach(t=>panel.addWidget(t))
     return panel
 }
-function run(panels) {
+function run(panels,width=3440) {
     const log=[]
-    vm.runInNewContext(code,{panels:()=>panels,screenGeometry:()=>({width:3440}),print:s=>log.push(s)})
+    vm.runInNewContext(code,{panels:()=>panels,screenGeometry:()=>({width}),print:s=>log.push(s)})
     return log.join(' ')
 }
 for(const types of [[],expected,expected.slice().reverse(),expected.slice(1,3)]) {
     const p=make(types)
     assert.match(run([p]),/configured/)
-    assert.equal(p.length,2718)
+    assert.equal(p.length,1320)
+    assert.equal(p.height,60)
     assert.equal(p.opacity,'translucent')
     assert.deepEqual(p.order(),expected)
     const saved=p.widgets()
     run([p])
     assert.deepEqual(p.widgets(),saved)
+}
+for (const [screen,length] of [[1672,953],[1280,860],[800,768]]) {
+    const panel=make([])
+    run([panel],screen)
+    assert.equal(panel.length,length)
 }
 const extra=make([k+'digitalclock',k+'kickoff','extra1',k+'taskmanager','extra2'])
 run([extra])

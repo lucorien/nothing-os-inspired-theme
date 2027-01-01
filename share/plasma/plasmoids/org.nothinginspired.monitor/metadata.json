@@ -2,10 +2,10 @@
   "KPlugin": {
     "Id": "org.nothinginspired.monitor",
     "Name": "Nothing Monitor",
-    "Description": "CPU, GPU, memory and network activity from KDE System Monitor",
+    "Description": "CPU, GPU, RAM and VRAM usage from KDE System Monitor",
     "Category": "System Information",
     "Icon": "utilities-system-monitor",
-    "Version": "0.7.5",
+    "Version": "0.7.21",
     "License": "MIT"
   },
   "KPackageStructure": "Plasma/Applet",

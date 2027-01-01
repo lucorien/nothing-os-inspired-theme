@@ -5,9 +5,9 @@ import org.kde.plasma.core as PlasmaCore
 PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation
-    width: 410; height: 258
+    width: 410; height: 212
     fullRepresentation: Monitor {
         Layout.minimumWidth: 350
-        Layout.minimumHeight: 244
+        Layout.minimumHeight: 196
     }
 }

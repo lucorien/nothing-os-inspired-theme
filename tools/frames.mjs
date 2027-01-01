@@ -47,7 +47,7 @@ function frame(prefix, start, radius, mx, my, bg, border, edgeOnly="") {
         }
     }
     for (const [i,name] of ["top","bottom","left","right"].entries()) {
-        items.push(box(start+i*15,82,i<2?2:mx,i<2?my:2,
+        items.push(box(start+i*15,radius > 24 ? 90 : 82,i<2?2:mx,i<2?my:2,
             `id="${prefix}hint-${name}-margin" fill="#e32c32"`))
     }
     items.push(box(start,102,2,2,`id="${prefix}hint-stretch-borders" fill="#e32c32"`))
@@ -63,17 +63,17 @@ function surface(file, radius, mx, my, alpha) {
     const glass = alpha < 1
     const tint = file.endsWith("panel-background") ? "#08090c" : "#09090b"
     const fill = glass ? `fill="${tint}" fill-opacity="${alpha}"` : style("Background",alpha)
-    const rim = glass ? {top:0.30, side:0.18, bottom:0.11} : 0.16
+    const rim = glass && file.endsWith("panel-background") ? {top:0.46,side:0.38,bottom:0.32} : glass ? {top:0.30, side:0.18, bottom:0.11} : 0.16
     let source = frame("",6,radius,mx,my,fill,rim) + "\n" +
         frame("mask-",94,radius,mx,my,style("mask",1),0)
     if (file.endsWith("panel-background")) {
-        source += "\n" + frame("floating-",182,radius,8,8,fill,rim) +
-            "\n" + frame("floating-mask-",270,radius,8,8,style("mask",1),0)
+        source += "\n" + frame("floating-",182,radius,14,8,fill,rim) +
+            "\n" + frame("floating-mask-",270,radius,14,8,style("mask",1),0)
     }
     save(file,source)
 }
 for (const [file,radius,mx,my,alpha] of [
-    ["widgets/panel-background",22,10,5,0.58],
+    ["widgets/panel-background",28,14,6,0.58],
     ["dialogs/background",22,13,13,0.55],
     ["widgets/background",22,14,14,0.56],
     ["widgets/tooltip",12,11,8,0.66]

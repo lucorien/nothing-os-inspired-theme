@@ -36,8 +36,10 @@ Window {
                 return Qt.quit()
             }
             const hover = step === 1 || step === 4
-            const active = step === 0 || step === 6
-            const expected = hover ? "#ad328bff" : active ? "#991765d0" : "#38e5efff"
+            const active = step === 0 || step === 1 || step === 6
+            const dot = item.children[3]
+            if (dot.opacity !== (active ? 1 : 0) || !Qt.colorEqual(dot.color,"#328bff")) return Qt.exit(2)
+            const expected = hover ? "#ad328bff" : active ? "transparent" : "#20e5efff"
             if (!Qt.colorEqual(glass.color,expected) || glass.opacity !== 1 || glyph.opacity !== 1 ||
                 glow.opacity !== (hover ? 1 : 0)) return Qt.exit(1)
             const d = glyph.getContext("2d").getImageData(0,0,64,64).data

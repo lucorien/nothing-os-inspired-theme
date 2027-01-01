@@ -37,8 +37,9 @@
     panel.opacity = "translucent";
     panel.alignment = "center";
     panel.offset = 0;
-    panel.height = 52;
-    var width = Math.round(screen.width * 0.79);
+    panel.height = 60;
+    // Match the reference on laptops without stretching across an ultrawide.
+    var width = Math.round(Math.min(screen.width - 32, 1320, Math.max(860, screen.width * 0.57)));
     panel.lengthMode = "custom";
     panel.minimumLength = 1;
     panel.maximumLength = width;
