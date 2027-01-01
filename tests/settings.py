@@ -53,3 +53,28 @@ with tempfile.TemporaryDirectory() as tmp:
     s.main(['restore-borders'])
     assert config[borders.fields[1][0]] == 'Tiny'
     print('Border settings and restore passed')
+
+    import re
+    pattern = borders.DOLPHIN['ExceptionPattern']
+    for name in ['Dolphin', 'dolphin org.kde.dolphin', 'org.kde.dolphin.desktop']:
+        assert re.search(pattern,name)
+    for name in ['dolphin-emu', 'org.kde.konsole', 'notdolphin']:
+        assert not re.search(pattern,name)
+    path = frost.config/'breezerc'
+    path.write_text('[Windeco Exception 0]\n')
+    config.clear()
+    user = ('breezerc', 'Windeco Exception 0', 'Mask')
+    config[user] = '16'
+    s.main(['dolphin-frame'])
+    path.write_text(path.read_text()+'[Windeco Exception 1]\n')
+    enabled = ('breezerc','Windeco Exception 1','Enabled')
+    snapshot = config.copy()
+    s.main(['dolphin-frame'])
+    assert config == snapshot and config[enabled] == 'true'
+    path.write_text(path.read_text()+'[Windeco Exception 2]\n')
+    s.main(['restore-dolphin-frame'])
+    assert config[enabled] == 'false' and config[user] == '16'
+    path.write_text('[Windeco Exception 0]\n[Windeco Exception 1]\n')
+    s.main(['restore-dolphin-frame'])
+    assert config == {user:'16'}
+    print('Dolphin frame checks passed')

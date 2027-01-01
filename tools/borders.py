@@ -50,3 +50,53 @@ def apply(restore):
     if restore:
         backup.unlink()
     refresh()
+
+
+# Breeze stores exceptions in consecutive groups. Mask bit 4 selects BorderSize,
+# whose enum value 2 is BorderTiny. The regex comment identifies our own entry.
+DOLPHIN = {
+    'ExceptionPattern': '(?i)(?#NothingDolphinFrame)(?:^| )(?:org[.]kde[.])?dolphin(?:[.]desktop)?$',
+    'ExceptionType': '0',
+    'Mask': '16',
+    'BorderSize': '2',
+    'HideTitleBar': 'false',
+}
+
+
+def dolphin_frame(restore):
+    import re
+    from frost import config, missing
+
+    path = config / 'breezerc'
+    contents = path.read_text() if path.exists() else ''
+    numbers = sorted(int(n) for n in re.findall(r'(?m)^\[Windeco Exception (\d+)\]', contents))
+    if numbers != list(range(len(numbers))):
+        raise ValueError('Check the numbering of existing Breeze window exceptions first.')
+
+    def key(field):
+        return ('breezerc', f'Windeco Exception {index}', field)
+
+    for index in numbers:
+        if read(key('ExceptionPattern')) == DOLPHIN['ExceptionPattern']:
+            if any(read(key(k)) != v for k,v in DOLPHIN.items()):
+                raise ValueError('Keeping a manually edited Dolphin window exception.')
+            break
+    else:
+        if restore:
+            return
+        index = len(numbers)
+        # Write the matching pattern last so a partial rule cannot match a window.
+        for field in reversed(DOLPHIN):
+            write(key(field), DOLPHIN[field])
+
+    if restore and index == len(numbers) - 1:
+        for field in ['Enabled', *DOLPHIN]:
+            write(key(field), missing)
+    else:
+        # Removing a middle group would hide every subsequent user exception.
+        write(key('Enabled'), 'false' if restore else 'true')
+    if not restore:
+        if read(('breezerc','Common','OutlineEnabled')) == 'false':
+            print('Breeze outlines are disabled globally. The Dolphin frame will keep that preference.')
+        print('Dolphin frame configured for Breeze. Check a floating, non-maximized window.')
+    refresh()

@@ -7,9 +7,11 @@ Nothing Glass combines a floating panel, a compact launcher and monochrome icons
 
 [Install](#install) · [Update](#update) · [Customize](#customize) · [Wallpapers](#wallpapers) · [Recovery](#recovery)
 
-![Desktop concept showing the glass panel, launcher and Dolphin](docs/lucent-desktop.webp)
+![Nothing Start, a floating taskbar and desktop widgets against a dark Signal-style wallpaper](docs/desktop-glass.webp)
 
-*Design preview. Your wallpaper, scaling, Plasma version and Qt style affect the result.*
+![Dolphin concept with a translucent window, rounded frame and blue tab underline](docs/dolphin-glass.webp)
+
+*AI-generated design previews. The installer keeps your own apps and wallpaper by default. Widget placement, artwork, window borders and toolbar layout may differ from these illustrations.*
 
 ## How the desktop works
 
@@ -34,38 +36,93 @@ The effect requires Nothing Start and Plasma’s Icons-only Task Manager on the 
 
 ## Install
 
-Open a terminal in your Plasma session. Run the installer as your regular user without `sudo`. You need Git, Bash and Python 3. Check the dependency report before applying changes.
+Already have a checkout? Skip to [Update](#update). For a first install, open Konsole in your KDE Plasma 6 session and run the commands as your normal user. Do not use `sudo`.
+
+### 1. Download and check your system
+
+You need Git, Bash, Python 3 and the Plasma 6 desktop tools. On Bazzite, run the installer in a host terminal so it can reach your desktop session.
 
 ```bash
-git clone https://github.com/lucorien/nothing-os-inspired-theme.git nothing-theme-latest
-cd nothing-theme-latest
-bash install.sh --check
+git clone https://github.com/lucorien/nothing-os-inspired-theme.git "$HOME/nothing-theme-latest" &&
+cd "$HOME/nothing-theme-latest" &&
+bash install.sh --check &&
 bash install.sh --dry-run
 ```
 
-Choose **one** installation mode. The dry run lists destinations and checks for file conflicts.
+Read the report before continuing. The dependency check lists missing tools. The dry run checks destinations for conflicts. If a local file blocks installation, see [Recovery](#recovery).
 
-| Command | What changes |
+- **Qt 6 Kvantum** on the host enables the dedicated Dolphin glass profile. If the report says `Qt 6 Kvantum False`, the fallback changes whole-window opacity, including text.
+- **KDialog** is optional for the settings menu. The terminal controls work without it.
+- **Rust** is optional for game icons. Skip step 2 if you prefer ImageMagick or want to keep the original game artwork when neither renderer is available.
+
+### 2. Build the Rust icon helper (optional)
+
+The helper finds Steam icons and converts local PNG, JPEG and ICO artwork to grayscale. It runs during icon setup and exits. The panel and widgets do not depend on Rust.
+
+If Cargo is missing, install the current stable toolchain using [Rustup](https://rustup.rs/). Choose the minimal profile if you only need the compiler and Cargo. In Bash, load the newly installed tools into your current terminal.
+
+```bash
+source "$HOME/.cargo/env"
+```
+
+From the project directory, verify the toolchain and compile the helper. A system linker is required. The first build downloads the dependencies pinned in `native/Cargo.lock`.
+
+```bash
+rustc --version &&
+cargo --version &&
+bash install.sh --build-rust &&
+python3 -B tests/native.py
+```
+
+Look for `Native icon integration passed`. If you see `Cargo is required`, reopen Konsole after installing Rustup or skip this step. A failed build does not prevent the regular installation below.
+
+### 3. Apply the theme
+
+For a centered floating panel, Nothing Mono icons and glass effects, run the following command from the project directory. It keeps your wallpaper and rearranges the existing bottom panel. The automatic layout expects one unlocked bottom panel.
+
+```bash
+bash install.sh
+```
+
+If you prefer a different setup, choose **one alternative** instead of the command above.
+
+| Command | Result |
 | --- | --- |
-| `bash install.sh` | Apply icons and glass, arrange the bottom panel and keep your wallpaper. |
-| `bash install.sh --preview` | Apply the same layout with the Midnight wallpaper. |
-| `bash install.sh --install` | Copy the files for manual setup in System Settings. |
-| `bash install.sh --apply` | Select the global theme and Orbit at 3440 × 1440. |
-| `bash install.sh --apply-16x9` | Select the global theme and Orbit at 2560 × 1440. |
+| `bash install.sh --install` | Install files only. Select the theme and widgets manually to keep a custom layout. |
+| `bash install.sh --fix && bash install.sh --glass` | Apply icons and glass while keeping your panel order and wallpaper. |
+| `bash install.sh --preview` | Apply the automatic layout and switch to Midnight. |
+| `bash install.sh --apply` | Apply the global theme and Orbit at 3440 × 1440. |
+| `bash install.sh --apply-16x9` | Apply the global theme and Orbit at 2560 × 1440. |
 
-The automatic layout expects one unlocked bottom panel. It reuses pinned apps and arranges the launcher, tasks, spacer, Controls, system tray and clock on a centered floating panel. If you have a custom layout, use `--install` and add widgets manually.
+### 4. Finish in Plasma
 
-Sign out and back in. If the launcher still opens Kickoff, right-click it and choose **Show Alternatives → Nothing Start**.
+1. Sign out and back in to reload panel graphics and icons.
+2. If Kickoff still opens, right-click the launcher and choose **Show Alternatives → Nothing Start**. Keep the **Icons-only Task Manager** on the same panel.
+3. For the desktop preview, use **Add Widgets** to place Nothing Monitor and Nothing Controls. Choose Signal in the wallpaper picker.
+4. For a graphite palette and blue highlights, choose **Nothing Ice** in KDE Colors, set the accent to `#328BFF` and rerun `bash install.sh --glass`. Reopen Dolphin and System Settings.
 
 ## Update
 
-From your existing clone, refresh the installed files and glass settings while keeping your panel layout and wallpaper.
+Open a terminal in your existing clone. If you used the first-install commands above, run `cd "$HOME/nothing-theme-latest"`. If you cloned into Downloads, use that directory instead.
+
+**With Rust**, rebuild the helper before refreshing game icons.
 
 ```bash
-git pull --ff-only && bash install.sh --glass
+git pull --ff-only &&
+bash install.sh --build-rust &&
+bash install.sh --fix &&
+bash install.sh --glass
 ```
 
-To refresh local app and game icons too, run `bash install.sh --fix && bash install.sh --glass` after pulling. Sign out and back in to reload the widgets. If the installer reports a conflict, follow [Recovery](#recovery).
+**Without Rust**, skip the build. ImageMagick can process game icons when the helper is unavailable.
+
+```bash
+git pull --ff-only &&
+bash install.sh --fix &&
+bash install.sh --glass
+```
+
+Both paths preserve your panel order and wallpaper. To update the glass profile and installed files without regenerating icon overrides, use `git pull --ff-only && bash install.sh --glass`. Sign out and back in after updating.
 
 ## Customize
 
@@ -80,6 +137,18 @@ bash install.sh --glass
 ```
 
 Panel and popup values range from 0 to 75, Dolphin from 0 to 65, and global KWin blur from 1 to 15. Use `--settings undo` to undo an appearance change or `--settings reset` to restore defaults.
+
+### Dolphin window frame
+
+For a thin outer frame like the Dolphin preview, use the Breeze window decoration and run the following command. This step is optional and separate from the Kvantum style.
+
+```bash
+bash install.sh --settings dolphin-frame
+```
+
+Reopen Dolphin in a floating window. Breeze hides its outline on maximized windows and controls the corner radius and outline color. The command adds a Dolphin-only border size exception, leaves title bar buttons intact and respects global outline preferences. An earlier matching exception can take precedence. If you previously used `--settings frameless`, `bash install.sh --settings restore-borders` restores the saved **desktop-wide** border preferences.
+
+To undo the Dolphin exception, run `bash install.sh --settings restore-dolphin-frame`.
 
 ### Dolphin and System Settings
 
@@ -103,15 +172,7 @@ Choose Nothing Red or Nothing Ice in KDE Colors, or select a custom or wallpaper
 
 ### Game artwork
 
-`--fix` converts locally installed game artwork to grayscale. The optional Rust helper scans Steam icon names and renders PNG, JPEG and ICO files. It runs only during icon setup. ImageMagick remains the fallback if the helper is missing, outdated or cannot decode an image.
-
-With a current stable Rust toolchain, Cargo and a linker, run these commands from the repository root. The first build downloads the locked dependencies from crates.io. Rebuild after updates to the Rust source or its dependencies.
-
-```bash
-bash install.sh --build-rust && bash install.sh --fix
-```
-
-The binary stays in `native/target/release` inside the checkout. Regular installs work without Rust. To return to ImageMagick, remove `native/target/release/nothing-icons` and rerun `--fix`.
+The installer uses `native/target/release/nothing-icons` when the local build is current. If the helper is missing, outdated or cannot decode an image, it tries ImageMagick. If neither renderer succeeds, the original icon stays in place. To switch back to ImageMagick, remove the local helper binary and rerun `bash install.sh --fix`.
 
 User-level shortcut overrides can hide later changes from application packages. Run `--restore-icons` to remove managed overrides and undo the launcher change.
 
@@ -142,7 +203,7 @@ Recovery files live under `$XDG_STATE_HOME/nothing-inspired`, normally `~/.local
 ### Uninstall
 
 1. Switch to Kickoff, remove the Nothing widgets and choose another global theme, desktop wallpaper and lock screen background.
-2. If you enabled frameless windows, run `bash install.sh --settings restore-borders`.
+2. If you enabled the Dolphin frame, run `bash install.sh --settings restore-dolphin-frame`. If you enabled frameless windows, run `bash install.sh --settings restore-borders`.
 3. From the matching checkout, run the commands below. The uninstaller moves matching files to recovery. Restore custom panel positions and any manually changed preferences separately.
 
 ```bash
