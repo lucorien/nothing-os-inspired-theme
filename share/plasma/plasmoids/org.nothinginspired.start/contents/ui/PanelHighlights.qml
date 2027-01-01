@@ -120,7 +120,7 @@ Item {
             radius: width / 2
             border.width: 0
             antialiasing: true
-            color: overlay.hover ? Qt.rgba(manager.accent.r,manager.accent.g,manager.accent.b,173/255) : overlay.current ? "transparent" : "#20e5efff"
+            color: overlay.hover ? Qt.rgba(manager.accent.r,manager.accent.g,manager.accent.b,173/255) : overlay.current ? "#44e5efff" : "#20e5efff"
             opacity: overlay.wanted ? 1 : 0
             Behavior on color { enabled: manager.motion; ColorAnimation { duration: 170; easing.type: Easing.OutCubic } }
             Behavior on opacity { enabled: manager.motion; NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
@@ -157,16 +157,6 @@ Item {
                 ctx.putImageData(pixels,0,0,0,0,64,64)
                 overlay.ready = true
             }
-        }
-        Rectangle {
-            objectName: "active-dot"
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: parent.height - height + 1
-            width: 6; height: 6; radius: 3
-            color: manager.accent
-            opacity: overlay.current ? 1 : 0
-            scale: 0.6 + opacity * 0.4
-            Behavior on opacity { enabled: manager.motion; NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
         }
     }
     Component { id: factory; Highlight {} }

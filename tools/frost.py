@@ -37,11 +37,21 @@ def ink(accent):
     return '#000000' if sum(v*w for v,w in zip(linear, (.2126,.7152,.0722))) > .179 else '#ffffff'
 
 
+def dolphin_fade(opts):
+    if opts.get('amoled'):
+        return 0
+    return min(opts.get('dolphin',36),opts.get('fade',14))
+
+
 def generate(root, accent, *, dolphin=False):
     opts = settings.read()
     black = bool(opts.get('amoled'))
     name = ('NothingDolphin080-' if dolphin else 'NothingLucent080-') + accent[1:]
     reduction = 0 if black else opts.get('dolphin',36)
+    if dolphin:
+        # The compositor multiplies client alpha by window alpha.
+        fade = dolphin_fade(opts)
+        reduction = round(100 * (reduction - fade) / (100 - fade))
     if black:
         name += '-black'
     if reduction != 36:
@@ -167,6 +177,9 @@ def enable(required=False, rollback=False, splash=False):
     else:
         print('Missing Qt 6 Kvantum. Plasma blur + window opacity only.',file=sys.stderr)
     changes[('kwinrc', 'Script-nothingglass', 'WindowMode')] = 'kvantum' if available else 'fallback'
+    if available:
+        changes[('kwinrc', 'Script-nothingglass', 'DolphinFade')] = str(
+            dolphin_fade(settings.read()) if not rollback else 0)
     records = {tuple(k):(old, applied) for k,old,applied in json.loads(state.read_text())} if state.exists() else {}
     for k,v in changes.items():
         if k not in records:

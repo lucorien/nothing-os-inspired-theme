@@ -35,6 +35,8 @@ Use **Add Widgets** to place **Nothing Monitor** and **Nothing Dot Clock**. For 
 
 ## Nothing Settings
 
+With Kvantum, `bash install.sh --settings fade 14` makes the Dolphin title bar translucent. KWin also fades text and icons. Use `fade 0` for an opaque title bar. Sign out and back in after changing the KWin script.
+
 Choose a swatch or enter a `#RRGGBB` color. A manual accent disables wallpaper matching. For Nothing red, run `bash install.sh --settings accent '#D71920'` then `bash install.sh --settings refresh`. Reopen Dolphin to load its Kvantum profile.
 
 Run `bash install.sh --settings` for a live panel and menu preview with the Qt 6 QML runner. KDialog provides a fallback. Adjust transparency, blur, corners, task spacing, motion, AMOLED mode and KDE wallpaper accents.

@@ -7,9 +7,13 @@
         const ids = [w.desktopFileName, w.resourceClass, w.resourceName];
         const match = ids.map(id => eligible.exec(String(id || ""))).find(Boolean);
         if (!match || !(w.opacity >= 0.999)) return;
-        // Kvantum paints Dolphin directly. Qt Quick settings pages can stay opaque.
+        // KWin composites the decoration and client together. Kvantum compensates the background.
         const kvantum = readConfig("WindowMode", "fallback") === "kvantum";
-        if (kvantum && match[2].toLowerCase() === "dolphin") return;
+        if (kvantum && match[2].toLowerCase() === "dolphin") {
+            const fade = Number(readConfig("DolphinFade", 0));
+            if (fade > 0 && fade <= 25) w.opacity = (100 - fade) / 100;
+            return;
+        }
         w.opacity = kvantum ? 0.84 : 0.78;
     }
     workspace.windowAdded.connect(applyGlass);

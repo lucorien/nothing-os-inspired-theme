@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.root = root
     frost.previous = root/'previous.txt'
     frost.read = lambda key: '50,139,255'
-    dolphin = 'NothingDolphin080-328bff'
+    dolphin = 'NothingDolphin080-328bff-26'
     old = 'NothingLucent053-d71920'
     new = 'NothingLucent080-328bff'
     (root/old).mkdir()
@@ -95,5 +95,10 @@ with tempfile.TemporaryDirectory() as tmp:
         frost.enable()
     key = ('kwinrc', 'Script-nothingglass', 'WindowMode')
     assert config[key] == 'kvantum'
+    fade = ('kwinrc','Script-nothingglass','DolphinFade')
+    assert config[fade] == '14'
+    assert 'reduce_window_opacity=26' in (glass/(dolphin+'.kvconfig')).read_text()
+    assert frost.dolphin_fade({'amoled':1}) == 0
+    assert frost.dolphin_fade({'dolphin':5}) == 5
     frost.restore()
-    assert config[key] == frost.missing
+    assert config[key] == config[fade] == frost.missing

@@ -5,7 +5,9 @@ const script=fs.readFileSync(new URL('../share/kwin/scripts/nothingglass/content
 const win=(id,attrs={})=>({resourceClass:id,normalWindow:true,opacity:1,...attrs});
 const existing = [win('org.kde.dolphin'),win('steam'),win('plasmashell')];
 let added, mode = 'fallback';
+let fade = 0;
 function readConfig(key) {
+    if (key === 'DolphinFade') return fade;
     assert.equal(key, 'WindowMode');
     return mode;
 }
@@ -28,5 +30,13 @@ for (const w of [win('org.kde.dolphin'),win('steam'),win('systemsettings',{opaci
                  win('systemsettings',{dialog:true}),win('systemsettings',{popupWindow:true})]) {
     const original=w.opacity;
     added(w); assert.equal(w.opacity,original);
+}
+for (const value of ['14', 25, 0, 'bad', 99]) {
+    fade = value;
+    const d = win('org.kde.dolphin');
+    added(d); added(d);
+    assert.equal(d.opacity, value === '14' ? .86 : value === 25 ? .75 : 1);
+    const dialog = win('dolphin',{dialog:true});
+    added(dialog); assert.equal(dialog.opacity,1);
 }
 console.log('KWin selection and opacity checks passed.');

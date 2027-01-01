@@ -17,10 +17,10 @@ limits = {'panel': (42, 0, 75), 'popup': (45, 0, 75), 'dolphin': (36, 0, 65), 'b
 
 
 limits.update(radius=(24,8,28), spacing=(4,1,10), amoled=(0,0,1), motion=(1,0,1),
-              autoHeight=(1,0,1), alerts=(1,0,1), gaming=(1,0,1), fit=(1,0,1), wallpaper=(0,0,1))
+              autoHeight=(1,0,1), alerts=(1,0,1), gaming=(1,0,1), fit=(1,0,1), wallpaper=(0,0,1), fade=(14,0,25))
 labels = ['Panel transparency %','Popup transparency %','Dolphin transparency %','Blur strength',
           'Corner radius','Task margin','AMOLED','Motion','Adaptive menu height',
-          'Load warnings','Pause monitor in fullscreen','Fit panel to content','Wallpaper accent']
+          'Load warnings','Pause monitor in fullscreen','Fit panel to content','Wallpaper accent','Dolphin window fade %']
 
 
 def accent_hex(value):
