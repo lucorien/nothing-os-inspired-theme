@@ -3,7 +3,7 @@ Name=Nothing Mono
 Comment=Round monochrome application icons and folders for dark desktops
 Comment[pl]=Monochromatyczne ikony aplikacji dla ciemnego pulpitu
 Inherits=NothingGameArt,breeze-dark,breeze,hicolor
-Directories=scalable/apps,scalable/places
+Directories=scalable/categories,scalable/apps,scalable/places
 Example=org.kde.dolphin
 FollowsColorScheme=true
 
@@ -20,3 +20,10 @@ Type=Scalable
 MinSize=8
 MaxSize=512
 Context=Places
+
+[scalable/categories]
+Size=22
+Type=Scalable
+MinSize=8
+MaxSize=512
+Context=Categories

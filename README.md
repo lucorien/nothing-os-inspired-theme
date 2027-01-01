@@ -81,7 +81,9 @@ bash install.sh --glass
 
 Panel and popup values range from 0 to 75, Dolphin from 0 to 65, and global KWin blur from 1 to 15. Use `--settings undo` to undo an appearance change or `--settings reset` to restore defaults.
 
-### Dolphin and windows
+### Dolphin and System Settings
+
+The glass profile also covers System Settings unless it already has a custom Kvantum assignment. The sidebar uses 42 monochrome icon names, with Breeze fallback for other modules. For a graphite palette across Qt Quick pages, select Nothing Ice in KDE Colors and set your preferred accent. Restart System Settings after updating.
 
 Install Qt 6 Kvantum on the host for translucent Dolphin backgrounds with opaque text. Use `bash install.sh --frost` to require Kvantum. Without it, `--glass` can apply 78% opacity to entire Dolphin and System Settings windows, including text. Reopen the windows after changing styles.
 
@@ -93,7 +95,7 @@ Install Qt 6 Kvantum on the host for translucent Dolphin backgrounds with opaque
 
 Choose Nothing Red or Nothing Ice in KDE Colors, or select a custom or wallpaper-based accent. Reapply `--glass` to refresh generated styles. In **Nothing Start → Appearance**, enable **Match icon backgrounds to the KDE accent** to tint launcher backgrounds. Switch the launcher symbol with `--start-classic` or `--start-dots`.
 
-**Nothing Mono** includes 135 symbols covering 356 icon names, including [36 Flathub apps](share/icons/NothingMono/flathub.json). Click the gallery for a larger view.
+**Nothing Mono** includes 135 application symbols covering 354 names, including [36 Flathub apps](share/icons/NothingMono/flathub.json). Click the gallery for a larger view.
 
 [![Nothing Mono icon gallery](docs/mono.svg)](docs/mono.svg)
 

@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as tmp:
     path.write_text(f'[Applications]\n{old}=dolphin,kate\n')
     changes = frost.profile()
     assert changes[str(path),'Applications',old] == 'kate'
-    assert changes[str(path),'Applications',new] == 'dolphin,plasmashell'
+    assert changes[str(path),'Applications',new] == 'dolphin,plasmashell,systemsettings'
     assert frost.profile() == changes
     profile = root/new
     svg = ET.parse(profile/(new+'.svg'))
@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert frost.selection() == '#4455ff'
     assert items['lucenttab-normal'].get('fill-opacity') == '0'
 
-    path.write_text('[Applications]\nOther=plasmashell,kate\n')
+    path.write_text('[Applications]\nOther=plasmashell,kate,systemsettings\n')
     frost.read = lambda key: '50,139,255'
     custom = frost.profile()
     assert custom[str(path),'Applications',new] == 'dolphin'
@@ -62,4 +62,4 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.read = lambda key: '140,140,140' if key[2]=='AccentColor' else '50,139,255'
     assert frost.selection() == '#328bff'
     path.write_text('[Applications]\nNothingLucent054-909090=dolphin,plasmashell\n')
-    assert frost.profile()[str(path),'Applications',new] == 'dolphin,plasmashell'
+    assert frost.profile()[str(path),'Applications',new] == 'dolphin,plasmashell,systemsettings'

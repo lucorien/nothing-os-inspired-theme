@@ -63,12 +63,17 @@ def validate_assets():
     assert {name for name in names if name == 'network' or name.startswith('network-')} == {
         'network-server', 'network-workgroup'}
     assert 'breeze-dark' in icon_config['Icon Theme']['Inherits'].split(',')
-    favorites = ("firefox steam net.lutris.Lutris preferences-system io.github.kolunmi.Bazaar "
+    favorites = ("firefox steam net.lutris.Lutris systemsettings io.github.kolunmi.Bazaar "
                  "bazzite-portal org.kde.konsole org.kde.dolphin io.github.flattool.Ignition "
                  "8bitdo io.github.frostlinuxdev.Nadare")
     panel = ("nothing-menu nothing-start-classic start-here-kde-symbolic jellyfin discord messenger krita code "
              "youtube-music antigravity transmission org.kde.spectacle nothing-gamepad nothing-bomb")
     assert set((favorites+" "+panel).split()) <= names
+    # Broad aliases cause KIconLoader to show sliders for unrelated KCMs.
+    assert not {'preferences-system', 'preferences-desktop'} & names
+    categories = icon_dir/'scalable/categories'
+    modules = 'mouse keyboard sound display accessibility wallpaper font animations activities locale feedback'.split()
+    assert len({(categories/f'preferences-desktop-{m}.svg').read_bytes() for m in modules}) == len(modules)
     app_icons = icon_dir/'scalable/apps'
     assert len({p.read_bytes() for p in app_icons.glob('*.svg')}) == 135
     hub = json.loads((icon_dir/'flathub.json').read_text())

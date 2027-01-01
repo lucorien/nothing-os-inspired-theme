@@ -109,7 +109,12 @@ def profile(rollback=False):
     shell_custom = any('plasmashell' in [v.strip() for v in group.split(',')]
                        and not name.startswith(('NothingLucent054-', 'NothingLucent073-'))
                        for name, group in apps.items())
+    settings_custom = any('systemsettings' in [v.strip() for v in group.split(',')]
+                          and not name.startswith('NothingLucent')
+                          for name, group in apps.items())
     managed = {'dolphin'} if shell_custom else {'dolphin', 'plasmashell'}
+    if not settings_custom and not rollback:
+        managed.add('systemsettings')
     for name in set(apps) | {target}:
         values = [v.strip() for v in apps.get(name,'').split(',') if v.strip()]
         if name != target and managed.isdisjoint(values):
@@ -123,6 +128,8 @@ def profile(rollback=False):
             values.append('dolphin')
             if not rollback and not shell_custom:
                 values.append('plasmashell')
+            if 'systemsettings' in managed:
+                values.append('systemsettings')
         changes[(str(path),'Applications',name)] = ','.join(values) or missing
     changes[style] = 'kvantum-dark'
     return changes

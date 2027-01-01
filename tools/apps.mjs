@@ -58,7 +58,7 @@ make('transmission transmission-qt transmission-gtk com.transmissionbt.Transmiss
   line('M15 37V46H49V37M32 15V37M23 28L32 37L41 28',4.5))
 make('io.github.frostlinuxdev.Nadare nadare Nadare nadare-launcher io.github.frostlinuxdev.nadare nadare-app',
   Array.from({length:6},(_,i)=>'<g transform="rotate('+(i*60)+' 32 32)">'+line('M32 32V13M26 17L32 23L38 17',3.5)+'</g>').join(''))
-make('systemsettings systemsettings5 systemsettings6 org.kde.systemsettings preferences-system preferences-desktop org.kde.SystemSettings systemsettings6-symbolic',line('M15 22H49M15 42H49',3.8)+ring(39,22,7.3,4)+ring(25,42,7.3,4))
+make('systemsettings systemsettings5 systemsettings6 org.kde.systemsettings org.kde.SystemSettings systemsettings6-symbolic',line('M15 22H49M15 42H49',3.8)+ring(39,22,7.3,4)+ring(25,42,7.3,4))
 make('org.kde.konsole konsole utilities-terminal org.gnome.Console org.gnome.Ptyxis com.raggesilver.BlackBox Alacritty kitty com.mitchellh.ghostty org.kde.konsole-symbolic ptyxis org.gnome.Terminal',line('M18 20L30 32L18 44M33 44H47',4.6))
 make('bazzite-portal io.github.ublue_os.yafti_gtk BazzitePortal yafti bazzite-portal-gtk io.github.ublue_os.bazzite-portal io.github.ublue_os.BazzitePortal bazziteportal bazzite-portal-logo yafti-gtk bazzite-yafti org.bazzite.portal io.github.ublue_os.yafti',
   line('M13 37C13 30 31 28 41 30Q54 32 50 39C45 47 10 46 13 37Z',3.6)+line('M32 15V35M24 27L32 35L40 27',4)+line('M18 45Q32 52 46 45',3))
