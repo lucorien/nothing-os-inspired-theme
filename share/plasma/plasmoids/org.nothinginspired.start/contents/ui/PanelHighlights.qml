@@ -27,6 +27,11 @@ Item {
         function onChildrenChanged() { manager.schedule() }
         function onWidthChanged() { manager.schedule() }
     }
+    Connections {
+        target: manager.clockGroup
+        function onChildrenChanged() { manager.schedule() }
+        function onVisibleChanged() { manager.schedule() }
+    }
     property Item statusGroup
     property Item clockGroup
     component Divider: Rectangle {
@@ -58,7 +63,7 @@ Item {
         }
         transform: PressFeedback { targetItem: overlay; pushed: tap.pressed; motion: manager.motion; depth: 0.1 }
         scale: manager.motion && hover ? 1.08 : 1
-        Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+        Behavior on scale { enabled: manager.motion; NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
         required property Item task
         required property Item icon
         parent: icon ? icon.parent : null
@@ -266,5 +271,5 @@ Item {
         if (changed(overlays, keep)) overlays = keep
         if (changed(markers, edges)) markers = edges
     }
-    Timer { running: manager.visible; interval: 5000; repeat: true; triggeredOnStart: true; onTriggered: manager.scan() }
+    Timer { running: manager.visible; interval: 30000; repeat: true; triggeredOnStart: true; onTriggered: manager.scan() }
 }

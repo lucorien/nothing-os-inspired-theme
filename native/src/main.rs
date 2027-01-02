@@ -120,6 +120,28 @@ fn render(raw: &[u8]) -> Result<Vec<u8>> {
 fn main() -> Result<()> {
     let mut args = env::args_os().skip(1);
     match args.next().as_deref().and_then(|s| s.to_str()) {
+        Some("batch") => {
+            // Each request and reply is length-prefixed. Zero means no image.
+            let mut input = io::stdin().lock();
+            let mut output = io::stdout().lock();
+            loop {
+                let mut header = [0; 4];
+                input.read_exact(&mut header)?;
+                let len = u32::from_be_bytes(header);
+                if len == 0 {
+                    break;
+                }
+                if u64::from(len) > MAX_BYTES {
+                    return Err("oversized batch input".into());
+                }
+                let mut raw = vec![0; len as usize];
+                input.read_exact(&mut raw)?;
+                let png = render(&raw).unwrap_or_default();
+                output.write_all(&u32::try_from(png.len())?.to_be_bytes())?;
+                output.write_all(&png)?;
+            }
+            output.flush()?;
+        }
         Some("render") => {
             let mut raw = Vec::new();
             io::stdin().take(MAX_BYTES + 1).read_to_end(&mut raw)?;
@@ -132,7 +154,7 @@ fn main() -> Result<()> {
                 println!("{name}")
             }
         }
-        _ => return Err("expected render or steam DATA HOME".into()),
+        _ => return Err("expected batch, render or steam DATA HOME".into()),
     }
     Ok(())
 }

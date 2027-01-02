@@ -1,4 +1,6 @@
 """Resolve installed game artwork only. Never fetch images or launch a game."""
+import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -10,15 +12,20 @@ NATIVE = Path(__file__).resolve().parents[1] / 'native'
 BINARY = NATIVE / 'target/release/nothing-icons'
 
 
-def native(*args, raw=None):
-    """Use only the locally built helper, with no build or downloads during install."""
-    if not BINARY.is_file():
-        return None
+def native_ready():
     try:
         built = BINARY.stat().st_mtime_ns
-        if any((NATIVE / f).stat().st_mtime_ns > built
-               for f in ('Cargo.toml', 'Cargo.lock', 'src/main.rs')):
-            return None
+        return BINARY.is_file() and all((NATIVE / f).stat().st_mtime_ns <= built
+            for f in ('Cargo.toml', 'Cargo.lock', 'src/main.rs'))
+    except OSError:
+        return False
+
+
+def native(*args, raw=None):
+    """Use only the locally built helper, with no build or downloads during install."""
+    if not native_ready():
+        return None
+    try:
         return subprocess.run([BINARY, *args], input=raw, capture_output=True,
                               check=True, timeout=12).stdout
     except (OSError, subprocess.SubprocessError):
@@ -65,7 +72,7 @@ def resolve(value, data):
     return None
 
 
-def render(value, data):
+def artwork(value, data):
     source = resolve(value, data)
     if not source or not source.is_file():
         print('Keeping original game icon:', value,
@@ -79,6 +86,19 @@ def render(value, data):
                     (b'\x00\x00\x01\x00','ico')] if raw.startswith(sig)),None)
         if not fmt:
             raise ValueError('unsupported icon format')
+        return raw, fmt
+    except (OSError,ValueError) as err:
+        print('Keeping original game icon:',value,str(err)[:160],file=sys.stderr)
+        return None
+
+
+def render(value, data):
+    image = artwork(value, data)
+    return convert(value, *image) if image else None
+
+
+def convert(value, raw, fmt):
+    try:
         png = native('render', raw=raw)
         if png and png.startswith(b'\x89PNG\r\n\x1a\n'):
             return png
@@ -112,17 +132,82 @@ def steam_names(data):
     return names
 
 
-def steam_icons(data,atomic):
-    root = data/'icons/NothingGameArt'
-    names = steam_names(data)
-    count = 0
-    for name in sorted(names):
-        if not re.fullmatch(r'steam_icon_[1-9][0-9]*',name):
-            continue
-        png = render(name,data)
+def batch_icons(items):
+    if not native_ready():
+        for name, raw, fmt, key in items:
+            png = convert(name, raw, fmt)
+            if png:
+                yield name, key, png
+        return
+    payload = bytearray()
+    for _, raw, _, _ in items:
+        payload.extend(len(raw).to_bytes(4, 'big'))
+        payload.extend(raw)
+    payload.extend(bytes(4))
+    reply = native('batch', raw=bytes(payload)) or b''
+    for name, raw, fmt, key in items:
+        size = int.from_bytes(reply[:4], 'big')
+        png, reply = reply[4:4+size], reply[4+size:]
+        if len(png) != size or not png.startswith(b'\x89PNG\r\n\x1a\n'):
+            png = convert(name, raw, fmt)
         if png:
-            atomic(root/'256x256/apps'/(name+'.png'),png)
-            count += 1
-    if count:
-        atomic(root/'index.theme',INDEX)
-    print('Steam grayscale icons:',count)
+            yield name, key, png
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def steam_icons(data, atomic):
+    root = data/'icons/NothingGameArt'
+    dest = root/'256x256/apps'
+    manifest = root/'.steam-cache-v1.json'
+    try:
+        cache = json.loads(manifest.read_text())
+        if not isinstance(cache, dict):
+            cache = {}
+    except (OSError, ValueError):
+        cache = {}
+    current = {}
+    pending = []
+    total = 0
+
+    def flush():
+        for name, key, png in batch_icons(pending):
+            atomic(dest/(name+'.png'), png)
+            current[name] = [key, digest(png)]
+        pending.clear()
+
+    backend = 'rust:' if native_ready() else 'magick:'
+    for name in sorted(steam_names(data)):
+        if not re.fullmatch(r'steam_icon_[1-9][0-9]*', name):
+            continue
+        image = artwork(name, data)
+        if not image:
+            continue
+        raw, fmt = image
+        key = backend + digest(raw)
+        output = dest/(name+'.png')
+        record = cache.get(name)
+        if isinstance(record, list) and len(record) == 2 and record[0] == key:
+            try:
+                if (not output.is_symlink() and output.is_file() and
+                        output.stat().st_size <= 1024*1024 and digest(output.read_bytes()) == record[1]):
+                    current[name] = record
+                    continue
+            except OSError:
+                pass
+        if pending and (len(pending) >= 16 or total + len(raw) > 16*1024*1024):
+            flush()
+            total = 0
+        pending.append((name, raw, fmt, key))
+        total += len(raw)
+    if pending:
+        flush()
+    if current:
+        index = root/'index.theme'
+        if index.is_symlink() or not index.is_file() or index.read_bytes() != INDEX:
+            atomic(index, INDEX)
+        if current != cache:
+            atomic(manifest, json.dumps(current, sort_keys=True).encode())
+    print('Steam grayscale icons:', len(current))

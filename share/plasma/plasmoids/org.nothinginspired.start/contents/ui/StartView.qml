@@ -52,10 +52,12 @@ FocusScope {
     property alias query: search.text
     readonly property string term: Icons.normalized(query.trim())
     readonly property bool inFavorites: !all && !term.length
+    readonly property var searchLabels: applications.map(item => Icons.normalized(item.label))
     readonly property var visibleApps: {
         if (inFavorites) return sortedFavorites
         if (!term.length) return applications
-        return applications.filter(item => Icons.normalized(item.label).includes(term))
+        const labels = searchLabels
+        return applications.filter((item, index) => labels[index]?.includes(term))
     }
     signal runApp(int row, bool fromFavorites)
     signal changeFavorite(string key, bool add)

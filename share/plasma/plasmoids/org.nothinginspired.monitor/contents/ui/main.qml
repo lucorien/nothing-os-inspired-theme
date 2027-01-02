@@ -25,7 +25,7 @@ PlasmoidItem {
         source: "Fullscreen.qml"
     }
     fullRepresentation: Monitor {
-        live: !fullscreen.item?.busy
+        live: visible && !fullscreen.item?.busy
         radius: appearance.radius
         color: appearance.amoled ? "#000000" : "#b508090c"
         accent: appearance.wallpaper ? ThemeKit.Theme.highlightColor : appearance.accentHex

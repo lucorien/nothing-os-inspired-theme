@@ -59,9 +59,10 @@ Item {
         interval: 1000
         repeat: true
         running: face.visible
+        triggeredOnStart: true
         onTriggered: {
             const local = new Date()
-            interval = Math.min(10000, 60035 - local.getSeconds() * 1000 - local.getMilliseconds())
+            interval = 60035 - local.getSeconds() * 1000 - local.getMilliseconds()
             if (Math.floor(local.getTime() / 60000) !== Math.floor(face.now.getTime() / 60000)
                 || face.clockString(local) !== face.clockText) face.now = local
         }

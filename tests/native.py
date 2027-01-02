@@ -31,4 +31,11 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp):
         output = game_art.render(str(sample), data)
         assert output[:8] == b"\x89PNG\r\n\x1a\n"
         assert output[16:24] == (256).to_bytes(4, "big") * 2
+        raw = sample.read_bytes()
+        frame = len(raw).to_bytes(4, "big") + raw
+        bad = (3).to_bytes(4, "big") + b"bad"
+        reply = game_art.native("batch", raw=frame + bad + frame + bytes(4))
+        expected_frame = len(output).to_bytes(4, "big") + output
+        assert reply == expected_frame + bytes(4) + expected_frame
+        assert game_art.native("batch", raw=frame[:-1]) is None
 print("Native icon integration passed")
