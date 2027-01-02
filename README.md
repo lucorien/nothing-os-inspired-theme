@@ -35,7 +35,9 @@ Use **Add Widgets** to place **Nothing Monitor** and **Nothing Dot Clock**. For 
 
 ## Nothing Settings
 
-With Kvantum, `bash install.sh --settings fade 14` makes the Dolphin title bar translucent. KWin also fades text and icons. Use `fade 0` for an opaque title bar. Sign out and back in after changing the KWin script.
+Run `bash install.sh --settings dolphin-glass` to set Dolphin transparency to 24%, window fade to 10% and global KWin blur strength to 11. Breeze controls the outer window corners.
+
+With Kvantum, `bash install.sh --settings fade 10` makes the Dolphin title bar translucent. KWin also fades text and icons. Use `fade 0` for an opaque title bar. Sign out and back in after changing the KWin script.
 
 Choose a swatch or enter a `#RRGGBB` color. A manual accent disables wallpaper matching. For Nothing red, run `bash install.sh --settings accent '#D71920'` then `bash install.sh --settings refresh`. Reopen Dolphin to load its Kvantum profile.
 
@@ -43,7 +45,7 @@ Run `bash install.sh --settings` for a live panel and menu preview with the Qt 6
 
 Drag favorites to reorder them. The monitor turns orange at 80% load and red at 95%. Sensor sampling pauses while a fullscreen window has focus.
 
-- `bash install.sh --settings arrange` places the two existing cards 12 px apart on the primary desktop. Plasma may snap them to its grid.
+- `bash install.sh --settings arrange` places the two existing cards 32 px apart on the primary desktop. Plasma may snap them to its grid.
 - `bash install.sh --settings fit 0` selects fixed panel width. Use `1` for automatic width.
 - `bash install.sh --settings refresh` restarts Plasma Shell to reload widgets. Save any panel edits first.
 

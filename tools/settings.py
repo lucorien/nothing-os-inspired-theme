@@ -13,11 +13,11 @@ home = Path.home()
 config = Path(os.getenv('XDG_CONFIG_HOME') or home/'.config')
 prefs = config/'nothing-inspired'/'appearance.json'
 styles = Path(os.getenv('XDG_DATA_HOME') or home/'.local/share')/'plasma/desktoptheme'
-limits = {'panel': (42, 0, 75), 'popup': (45, 0, 75), 'dolphin': (36, 0, 65), 'blur': (8, 1, 15)}
+limits = {'panel': (42, 0, 75), 'popup': (45, 0, 75), 'dolphin': (24, 0, 65), 'blur': (11, 1, 15)}
 
 
 limits.update(radius=(24,8,28), spacing=(4,1,10), amoled=(0,0,1), motion=(1,0,1),
-              autoHeight=(1,0,1), alerts=(1,0,1), gaming=(1,0,1), fit=(1,0,1), wallpaper=(0,0,1), fade=(14,0,25))
+              autoHeight=(1,0,1), alerts=(1,0,1), gaming=(1,0,1), fit=(1,0,1), wallpaper=(0,0,1), fade=(10,0,25))
 labels = ['Panel transparency %','Popup transparency %','Dolphin transparency %','Blur strength',
           'Corner radius','Task margin','AMOLED','Motion','Adaptive menu height',
           'Load warnings','Pause monitor in fullscreen','Fit panel to content','Wallpaper accent','Dolphin window fade %']
@@ -195,7 +195,7 @@ def main(args):
             return preview(runner,old)
     if not args:
         if not shutil.which('kdialog'):
-            raise ValueError('KDialog unavailable. Use --settings panel 42, popup 45, dolphin 36 or blur 8.')
+            raise ValueError('KDialog unavailable. Use --settings panel 42, popup 45, dolphin 24 or blur 11.')
         options = [v for k,label in zip(limits,labels) for v in (k,f'{label}   ·   {old.get(k, limits[k][0])}')]
         key = dialog('--menu','Appearance','accent','Accent color · '+old.get('accent','#328bff'),*options,'dolphin-frame','Thin Dolphin frame (Breeze)','restore-dolphin-frame','Remove Dolphin frame exception','frameless','Hide window borders (keep title bars)','restore-borders','Restore window borders','colors','KDE accent and colors','reset','Use defaults','undo','Previous appearance','check','System check')
         if key == 'colors':
@@ -216,7 +216,9 @@ def main(args):
     if args in (['frameless'], ['restore-borders']):
         import borders
         return borders.apply(args == ['restore-borders'])
-    if len(args)==2 and args[0]=='accent':
+    if args == ['dolphin-glass']:
+        new = {**old, 'dolphin':24, 'fade':10, 'blur':11}
+    elif len(args)==2 and args[0]=='accent':
         new = {**old,'accent':accent_hex(args[1]),'wallpaper':0}
     elif len(args)==2 and args[0]=='profile':
         new = validate(json.loads(args[1]))

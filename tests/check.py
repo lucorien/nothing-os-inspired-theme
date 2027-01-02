@@ -66,6 +66,9 @@ def validate_assets():
         assert folder in icon_config and (icon_dir/folder).is_dir()
     names = {p.stem for p in icon_dir.rglob('*.svg')}
     assert {'firefox','steam','org.kde.dolphin','folder-download','nothing-menu'} <= names
+    mime = icon_dir/'scalable/mimetypes'
+    assert {'unknown','application-octet-stream','text-plain','application-zip'} <= {p.stem for p in mime.glob('*.svg')}
+    assert icon_config['scalable/mimetypes']['Context'] == 'MimeTypes'
     # KIconLoader can shorten network-* names before consulting inherited themes.
     assert {name for name in names if name == 'network' or name.startswith('network-')} == {
         'network-server', 'network-workgroup', 'network-connect'}
@@ -331,7 +334,7 @@ vm.runInNewContext(process.argv.at(-1),{panels:()=>p,screenGeometry:()=>({width:
             run('--glass')
             assert (base/'windowmode').read_text() == 'fallback'
             assert (base/'Theme').read_text() == (base/'Engine').read_text() == 'None'
-            assert (base/"strength").read_text() == "8"
+            assert (base/"strength").read_text() == "11"
             assert (base/'blur').read_text() == 'true'
             assert (base/'glass').read_text() == 'true'
             assert (base/'theme').read_text() == 'breeze-dark'

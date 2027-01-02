@@ -39,14 +39,16 @@ def paint(cfg, accent, ink, *, dolphin=False, black=False):
     if dolphin:
         # Dolphin uses a separate palette for its file view and toolbar.
         cfg['%General'].update(animate_states='true', attach_active_tab='false',
-                               scroll_width='9', splitter_width='5')
+                               scroll_width='7', scrollbar_width='7', splitter_width='4')
         cfg['GeneralColors'].update({'highlight.text.color': '#ffffff',
             'highlighted.text.color': '#ffffff', 'inactive.highlight.text.color': '#ffffff',
             'inactive.highlighted.text.color': '#ffffff', 'highlight.color': hover,
             'inactive.highlight.color': hover})
         ink = '#ffffff'
         surfaces.update({
-            'Tab': (9, (clear, accent, accent, accent, clear)),
+            'Window': (14, ['#000000' if black else '#08090c']*5),
+            'ScrollbarSlider': (3, ('#b9bdc7', accent, accent, accent, '#777982')),
+            'Tab': (11, (clear, accent, accent, accent, clear)),
             'ItemView': (8, (clear, accent, accent, accent, clear)),
             'PanelButtonTool': (10, (clear, accent, accent, accent, clear)),
             'PanelButtonCommand': (9, ('#252933', accent, accent, accent, '#141519')),
@@ -84,7 +86,9 @@ def paint(cfg, accent, ink, *, dolphin=False, black=False):
                         alpha.update(focused='0.16', toggled='0.22')
                     group.set('opacity', alpha.get(state, '0.65'))
                 elif section in ('Toolbar', 'Dock', 'LineEdit'):
-                    group.set('opacity', {'Toolbar':'0.38', 'Dock':'0.54', 'LineEdit':'0.67'}[section])
+                    group.set('opacity', {'Toolbar':'0.60', 'Dock':'0.68', 'LineEdit':'0.72'}[section])
+                elif section == 'ScrollbarSlider':
+                    group.set('opacity', {'normal':'0.42','disabled':'0.20'}.get(state,'0.86'))
             if black and section in ('Menu','Toolbar','Dock','LineEdit'):
                 group.set('opacity','1')
             base = prefix + '-' + state
@@ -113,6 +117,27 @@ def paint(cfg, accent, ink, *, dolphin=False, black=False):
         # Kvantum stretches this slice horizontally, keeping the underline 2 px high.
         for group in svg:
             for piece in list(group):
+                # Draw a one-pixel client rim without touching KWin's title buttons.
+                key = piece.get('id')
+                if key.startswith('lucentwindow-') and key.count('-') == 2:
+                    side = key.split('-')[-1]
+                    border = ET.SubElement(group,'g',id=piece.attrib.pop('id'))
+                    border.append(piece)
+                    if side in ('top','bottom','left','right'):
+                        x,y,w,h = (int(piece.get(k)) for k in ('x','y','width','height'))
+                        if side == 'right': x += w-1
+                        if side == 'bottom': y += h-1
+                        if side in ('left','right'): w = 1
+                        else: h = 1
+                        ET.SubElement(border,'rect',x=str(x),y=str(y),width=str(w),height=str(h),
+                                      fill='#ffffff',**{'fill-opacity':'0.23'})
+                    else:
+                        dx = -1 if side.endswith('left') else 1
+                        dy = -1 if side.startswith('top') else 1
+                        x,y = (14 if dx < 0 else 34),(14 if dy < 0 else 34)
+                        arc = f'M{x+13.5*dx} {y} A13.5 13.5 0 0 {int(dx==dy)} {x} {y+13.5*dy}'
+                        ET.SubElement(border,'path',d=arc,stroke='#ffffff',fill='none',**{'stroke-opacity':'0.23'})
+                    continue
                 if piece.get('id') != 'lucenttab-toggled-bottom':
                     continue
                 group.remove(piece)

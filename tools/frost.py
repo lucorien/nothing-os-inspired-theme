@@ -40,14 +40,14 @@ def ink(accent):
 def dolphin_fade(opts):
     if opts.get('amoled'):
         return 0
-    return min(opts.get('dolphin',36),opts.get('fade',14))
+    return min(opts.get('dolphin',24),opts.get('fade',10))
 
 
 def generate(root, accent, *, dolphin=False):
     opts = settings.read()
     black = bool(opts.get('amoled'))
-    name = ('NothingDolphin080-' if dolphin else 'NothingLucent080-') + accent[1:]
-    reduction = 0 if black else opts.get('dolphin',36)
+    name = ('NothingDolphin085-' if dolphin else 'NothingLucent080-') + accent[1:]
+    reduction = 0 if black else opts.get('dolphin',24 if dolphin else 36)
     if dolphin:
         # The compositor multiplies client alpha by window alpha.
         fade = dolphin_fade(opts)
@@ -164,8 +164,8 @@ def enable(required=False, rollback=False, splash=False):
         strength = ('kwinrc', 'Effect-blur', 'BlurStrength')
         current = read(strength)
         custom = settings.read().get('blur')
-        if settings.prefs.exists() or custom is not None or current == missing or (current.isdigit() and int(current) > 8):
-            changes[strength] = str(custom or 8)
+        if settings.prefs.exists() or custom is not None or current == missing or (current.isdigit() and int(current) > 11):
+            changes[strength] = str(custom or 11)
         changes[('ksplashrc','KSplash','Theme')] = 'None'
         changes[('ksplashrc','KSplash','Engine')] = 'None'
     available = any(Path('/usr').glob('lib*/qt6/plugins/styles/*kvantum*.so')) or any(

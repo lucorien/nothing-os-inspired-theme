@@ -34,3 +34,19 @@ icon("network-workgroup network-server",dot(32,32,24,fg)+dot(32,32,20,ink)+line(
 icon("user-trash",line("M12 17H52M25 10H39M17 24L20 53H44L47 24M27 27V44M37 27V44",4.2,fg))
 icon("user-trash-full",line("M11 19L50 10M23 9L35 6",4.3,fg)+fill("M16 23H48L45 54H19Z",fg)+line("M27 31V45M37 31V45",3.8))
 icon("document-open-recent folder-recent",dot(32,32,24,fg)+dot(32,32,19,ink)+line("M32 18V32L42 39",4.4,fg))
+
+// MIME fallback artwork only. Leave file associations and thumbnail handling to KDE.
+const mime=join(base,"../mimetypes")
+mkdirSync(mime,{recursive:true})
+const page=fill("M17 5H37L53 21V53Q53 59 47 59H17Q11 59 11 53V11Q11 5 17 5Z",fg)
+    +fill("M37 5V16Q37 21 42 21H53Z","#909197")
+function documentIcon(names,art) {
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">\n'+page+art+'</svg>\n'
+    for(const name of names.split(" ")) writeFileSync(join(mime,name+".svg"),svg)
+}
+documentIcon("unknown application-x-generic application-x-zerosize",line("M21 33H43M21 41H35",3))
+documentIcon("application-octet-stream application-x-binary",line("M21 31h5v7h-5zM32 31v7M39 31h4v7h-4zM22 44v5M29 44h5v5h-5zM42 44v5",2.5))
+documentIcon("text-plain text-x-generic",line("M21 28H43M21 36H43M21 44H34",3))
+documentIcon("application-zip application-x-7z-compressed application-x-tar application-x-compressed-tar application-x-rar",line("M30 14h3M27 19h3M30 24h3M27 29h3M26 35h9v10h-9Z",3))
+documentIcon("application-json application-xml text-x-script",line("M25 29l-7 8 7 8M39 29l7 8-7 8M35 26l-6 22",3))
+documentIcon("application-x-executable application-x-ms-dos-executable",fill("M25 26L44 37L25 48Z"))

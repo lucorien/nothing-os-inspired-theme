@@ -10,7 +10,7 @@
         for (let i=0; i<2; ++i) {
             const rect = cards[i].geometry;
             rect.x = screen.width - 434;
-            rect.y = 24 + i*224;
+            rect.y = 24 + i*244;
             rect.width = 410;
             rect.height = 212;
             cards[i].geometry = rect;

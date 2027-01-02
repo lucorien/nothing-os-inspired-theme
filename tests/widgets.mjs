@@ -35,7 +35,7 @@ assert.deepEqual(widgets,[old])
 desktop.addWidget = add
 run()
 assert.deepEqual(widgets.map(w=>w.type),['org.nothinginspired.monitor','org.nothinginspired.clock'])
-assert.deepEqual(widgets.map(w=>[w.x,w.y,w.w,w.h]),[[1486,24,410,212],[1486,248,410,212]])
+assert.deepEqual(widgets.map(w=>[w.x,w.y,w.w,w.h]),[[1486,24,410,212],[1486,268,410,212]])
 const saved = widgets.slice()
 desktop.addWidget(saved[0].type)
 run()
@@ -44,6 +44,6 @@ const arrange=fs.readFileSync(new URL('../tools/arrange.js', import.meta.url),'u
 const other=desktop.addWidget('third-party')
 for(const w of widgets) w.geometry={x:1,y:2,width:3,height:4}
 vm.runInNewContext(arrange,{desktopForScreen:()=>desktop,screenGeometry:()=>({width:1920,height:1080}),print(){}})
-assert.equal(saved[1].geometry.y-saved[0].geometry.y-saved[0].geometry.height,12)
+assert.equal(saved[1].geometry.y-saved[0].geometry.y-saved[0].geometry.height,32)
 assert.deepEqual(other.geometry,{x:1,y:2,width:3,height:4})
 assert.equal(widgets.length,3)

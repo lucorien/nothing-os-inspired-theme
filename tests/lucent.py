@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory() as tmp:
     frost.root = root
     frost.previous = root/'previous.txt'
     frost.read = lambda key: '50,139,255'
-    dolphin = 'NothingDolphin080-328bff-26'
+    dolphin = 'NothingDolphin085-328bff-16'
     old = 'NothingLucent053-d71920'
     new = 'NothingLucent080-328bff'
     (root/old).mkdir()
@@ -26,6 +26,10 @@ with tempfile.TemporaryDirectory() as tmp:
     assert frost.profile() == changes
     glass = root/dolphin
     parts = {el.get('id'): el for el in ET.parse(glass/(dolphin+'.svg')).iter() if el.get('id')}
+    assert parts['lucentwindow-normal-left'][1].get('width') == '1'
+    assert parts['lucentwindow-normal-bottomright'][1].get('stroke-opacity') == '0.23'
+    assert parts['lucentscrollbarslider-normal'].get('fill-opacity') == '0.42'
+    assert parts['lucenttoolbar-normal'].get('fill-opacity') == '0.60'
     assert parts['lucenttab-toggled-bottom'][1].get('height') == '2'
     assert parts['lucenttab-toggled-bottom'][1].get('fill') == '#328bff'
     assert parts['lucenttab-toggled'].get('fill-opacity') == '0.22'
@@ -96,8 +100,8 @@ with tempfile.TemporaryDirectory() as tmp:
     key = ('kwinrc', 'Script-nothingglass', 'WindowMode')
     assert config[key] == 'kvantum'
     fade = ('kwinrc','Script-nothingglass','DolphinFade')
-    assert config[fade] == '14'
-    assert 'reduce_window_opacity=26' in (glass/(dolphin+'.kvconfig')).read_text()
+    assert config[fade] == '10'
+    assert 'reduce_window_opacity=16' in (glass/(dolphin+'.kvconfig')).read_text()
     assert frost.dolphin_fade({'amoled':1}) == 0
     assert frost.dolphin_fade({'dolphin':5}) == 5
     frost.restore()

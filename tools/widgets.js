@@ -13,7 +13,7 @@
     try {
         for (const [i, type] of types.entries()) {
             if (keep[i]) continue;
-            const widget = desk.addWidget(type, screen.width - 434, 24 + i * 224, 410, 212);
+            const widget = desk.addWidget(type, screen.width - 434, 24 + i * 244, 410, 212);
             if (!widget || widget.type !== type) throw Error("Could not load " + type);
             added.push(widget);
         }
