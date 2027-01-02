@@ -1,4 +1,4 @@
-# Nothing OS Inspired Theme
+# Nothing OS Inspired Theme for KDE Plasma (Linux)
 
 **Work in progress** · KDE Plasma 6 · Wayland · Bazzite
 
