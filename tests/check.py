@@ -68,7 +68,7 @@ def validate_assets():
     assert {'firefox','steam','org.kde.dolphin','folder-download','nothing-menu'} <= names
     # KIconLoader can shorten network-* names before consulting inherited themes.
     assert {name for name in names if name == 'network' or name.startswith('network-')} == {
-        'network-server', 'network-workgroup'}
+        'network-server', 'network-workgroup', 'network-connect'}
     assert 'breeze-dark' in icon_config['Icon Theme']['Inherits'].split(',')
     favorites = ("firefox steam net.lutris.Lutris systemsettings io.github.kolunmi.Bazaar "
                  "bazzite-portal org.kde.konsole org.kde.dolphin io.github.flattool.Ignition "
@@ -76,9 +76,13 @@ def validate_assets():
     panel = ("nothing-menu nothing-start-classic start-here-kde-symbolic jellyfin discord messenger krita code "
              "youtube-music antigravity transmission org.kde.spectacle nothing-gamepad nothing-bomb")
     assert set((favorites+" "+panel).split()) <= names
-    # Broad aliases cause KIconLoader to show sliders for unrelated KCMs.
-    assert not {'preferences-system', 'preferences-desktop'} & names
+    # KDE landing page and workspace behavior both request preferences-desktop.
+    assert 'preferences-system' not in names
     categories = icon_dir/'scalable/categories'
+    sidebar = 'preferences-desktop preferences-online-accounts ktip network-connect system-run system-log-out tools-report-bug'.split()
+    symbols = [(categories/f'{name}.svg').read_text() for name in sidebar]
+    assert len(set(symbols)) == len(sidebar)
+    assert all('stroke="#f5f6fa"' in svg and 'viewBox="0 0 20 20"' in svg for svg in symbols)
     modules = 'mouse keyboard sound display accessibility wallpaper font animations activities locale feedback'.split()
     assert len({(categories/f'preferences-desktop-{m}.svg').read_bytes() for m in modules}) == len(modules)
     app_icons = icon_dir/'scalable/apps'
